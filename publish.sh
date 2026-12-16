@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Pack and publish the Popmundo Utils extension to the Chrome Web Store and to
-# addons.mozilla.org (AMO, Firefox).
+# Pack and publish the Popmundo Utils extension to the Chrome Web Store, to
+# addons.mozilla.org (AMO, Firefox) and to Microsoft Edge Add-ons.
 #
 # Dependencies: curl, zip, jq, openssl, python3 (for version parsing)
 #   macOS:  brew install jq
 #   Linux:  apt install jq / dnf install jq
 #
-# Use --target chrome|firefox|all (default: all) to choose the store. With
-# "all", Firefox is skipped with a warning when no AMO credentials are
-# configured, and a failure on one store does not prevent the other from being
+# Use --target chrome|firefox|edge|all (default: all) to choose the store. With
+# "all", Firefox and Edge are skipped with a warning when no credentials are
+# configured, and a failure on one store does not prevent the others from being
 # attempted.
 #
 # Chrome Web Store: uses the Chrome Web Store API v2 (the v1.1 API is retired
@@ -23,6 +23,14 @@
 # review, like on the Chrome Web Store. --skip-review has no AMO equivalent and
 # is ignored for Firefox.
 #
+# Microsoft Edge Add-ons: uses the Edge Add-ons API v1.1. Only NEW VERSIONS of an
+# existing listing can be published: the very first listing must be created by
+# hand in Partner Center. The API has no endpoint to read the status of the
+# listing, so --get-status only reminds you to check Partner Center; after a
+# publish the script waits for the answer of the publish operation. --skip-review
+# has no Edge equivalent and is ignored for Edge. --release-notes is sent as the
+# "notes for certification".
+#
 # Chrome Web Store credentials (env vars or .cws_credentials.json):
 #   CWS_EXTENSION_ID   — Chrome Web Store extension ID
 #   CWS_PUBLISHER_ID   — publisher ID, from Developer Dashboard > Publisher > Settings
@@ -36,14 +44,19 @@
 #   AMO_JWT_SECRET     — API secret ("JWT secret"), from the same page
 #   AMO_ADDON_ID       — optional; add-on id or slug. Defaults to the gecko id in manifest.json
 #
+# Edge credentials (env vars or .edge_credentials.json, keys: client_id, api_key, product_id):
+#   EDGE_CLIENT_ID     — Client ID, from Partner Center > Microsoft Edge > Publish API
+#   EDGE_API_KEY       — API key, from the same page (it has an expiry date)
+#   EDGE_PRODUCT_ID    — Product ID (GUID), shown in the extension overview in Partner Center
+#
 # Usage:
-#   ./publish.sh                        pack + upload + publish to both stores
-#   ./publish.sh --target firefox       only AMO (--target chrome: only the Chrome Web Store)
+#   ./publish.sh                        pack + upload + publish to all the configured stores
+#   ./publish.sh --target firefox       only AMO (--target chrome: only the Chrome Web Store, --target edge: only Edge)
 #   ./publish.sh --pack-only
 #   ./publish.sh --publish-only file.zip
 #   ./publish.sh --get-status
 #   ./publish.sh --skip-review          publish with skipReview=true (Chrome only)
-#   ./publish.sh --release-notes "text" release notes for the AMO version (Firefox only)
+#   ./publish.sh --release-notes "text" release notes for the AMO version, notes for certification for Edge
 
 set -euo pipefail
 
@@ -59,6 +72,11 @@ AMO_CREDENTIALS_FILE=".amo_credentials.json"
 AMO_API_BASE="https://addons.mozilla.org/api/v5"
 AMO_POLL_INTERVAL_SECONDS=3
 AMO_POLL_TIMEOUT_SECONDS=300
+
+EDGE_CREDENTIALS_FILE=".edge_credentials.json"
+EDGE_API_BASE="https://api.addons.microsoftedge.microsoft.com/v1"
+EDGE_POLL_INTERVAL_SECONDS=5
+EDGE_POLL_TIMEOUT_SECONDS=300
 
 # ---------------------------------------------------------------------------
 # Argument parsing
@@ -86,14 +104,16 @@ while [[ $# -gt 0 ]]; do
 done
 
 case "$TARGET" in
-    chrome|firefox|all) ;;
-    *) echo "Invalid --target '$TARGET' (use chrome, firefox or all)"; exit 1 ;;
+    chrome|firefox|edge|all) ;;
+    *) echo "Invalid --target '$TARGET' (use chrome, firefox, edge or all)"; exit 1 ;;
 esac
 
 WANT_CHROME=false
 WANT_FIREFOX=false
+WANT_EDGE=false
 [[ "$TARGET" == "chrome"  || "$TARGET" == "all" ]] && WANT_CHROME=true
 [[ "$TARGET" == "firefox" || "$TARGET" == "all" ]] && WANT_FIREFOX=true
+[[ "$TARGET" == "edge"    || "$TARGET" == "all" ]] && WANT_EDGE=true
 
 # ---------------------------------------------------------------------------
 # Get refresh token (one-time OAuth flow)
@@ -229,6 +249,7 @@ pack() {
         --exclude "*.DS_Store" \
         --exclude ".cws_credentials.json" \
         --exclude ".amo_credentials.json" \
+        --exclude ".edge_credentials.json" \
         --exclude "*.md" \
         --exclude "*.ps1" \
         --exclude "*.py" \
@@ -598,6 +619,141 @@ amo_get_status() {
 }
 
 # ---------------------------------------------------------------------------
+# Edge Add-ons operations
+# ---------------------------------------------------------------------------
+
+# Returns 0 when the Edge credentials are complete, 1 (with a message in EDGE_CREDENTIALS_ERROR) when they are not.
+load_edge_credentials() {
+    if [[ -z "${EDGE_CLIENT_ID:-}" && -f "$EDGE_CREDENTIALS_FILE" ]]; then
+        EDGE_CLIENT_ID=$(jq -r '.client_id // empty' "$EDGE_CREDENTIALS_FILE")
+    fi
+    if [[ -z "${EDGE_API_KEY:-}" && -f "$EDGE_CREDENTIALS_FILE" ]]; then
+        EDGE_API_KEY=$(jq -r '.api_key // empty' "$EDGE_CREDENTIALS_FILE")
+    fi
+    if [[ -z "${EDGE_PRODUCT_ID:-}" && -f "$EDGE_CREDENTIALS_FILE" ]]; then
+        EDGE_PRODUCT_ID=$(jq -r '.product_id // empty' "$EDGE_CREDENTIALS_FILE")
+    fi
+
+    local missing=()
+    [[ -z "${EDGE_CLIENT_ID:-}"  ]] && missing+=(EDGE_CLIENT_ID)
+    [[ -z "${EDGE_API_KEY:-}"    ]] && missing+=(EDGE_API_KEY)
+    [[ -z "${EDGE_PRODUCT_ID:-}" ]] && missing+=(EDGE_PRODUCT_ID)
+
+    if [[ ${#missing[@]} -gt 0 ]]; then
+        EDGE_CREDENTIALS_ERROR="Missing Edge credentials: ${missing[*]}. Set env vars or create ${EDGE_CREDENTIALS_FILE} (Client ID and API key from Partner Center > Microsoft Edge > Publish API)."
+        return 1
+    fi
+}
+
+# Prints an Edge failed operation (answer of the upload or of the publish operation).
+edge_report_failure() {
+    local what="$1" body="$2" error_code
+    error_code=$(echo "$body" | jq -r '.errorCode // empty')
+    echo "Edge ${what} failed [${error_code:-no error code}]: $(echo "$body" | jq -r '.message // empty')"
+    echo "$body" | jq -r '(.errors // [])[] | "  - " + (if type == "object" then (.message // tostring) else tostring end)' 2>/dev/null || true
+    if [[ "$error_code" == "NoModulesUpdated" ]]; then
+        echo "Edge refuses a publish with no changes: bump the version in manifest.json and pack again."
+    elif [[ "$error_code" == "InProgressSubmission" ]]; then
+        echo "A previous submission is still in review: wait for its certification before publishing again."
+    fi
+}
+
+# Polls an Edge operation until it is no longer in progress. The answer is left in EDGE_OPERATION_BODY.
+edge_wait_for_operation() {
+    local url="$1" what="$2"
+
+    local deadline=$(( $(date +%s) + EDGE_POLL_TIMEOUT_SECONDS ))
+    local response http_code body
+    while true; do
+        response=$(curl -s -w '\n%{http_code}' -X GET "$url" \
+            -H "Authorization: ApiKey ${EDGE_API_KEY}" \
+            -H "X-ClientID: ${EDGE_CLIENT_ID}")
+        http_code=$(echo "$response" | tail -n1)
+        body=$(echo "$response" | sed '$d')
+
+        if [[ "$http_code" != "200" ]]; then
+            echo "Edge ${what} check failed (HTTP ${http_code}): ${body}"
+            exit 1
+        fi
+
+        [[ "$(echo "$body" | jq -r '.status // empty')" != "InProgress" ]] && break
+
+        if (( $(date +%s) > deadline )); then
+            echo "Edge ${what} did not finish in time; check Partner Center and retry."
+            exit 1
+        fi
+        sleep "$EDGE_POLL_INTERVAL_SECONDS"
+    done
+
+    EDGE_OPERATION_BODY="$body"
+}
+
+# POSTs to an Edge endpoint that answers 202 with the operation id in the Location header (left in EDGE_OPERATION_ID).
+edge_post() {
+    local url="$1" what="$2"
+    shift 2
+
+    local headers_file body_file http_code location
+    headers_file=$(mktemp)
+    body_file=$(mktemp)
+    http_code=$(curl -s -D "$headers_file" -o "$body_file" -w '%{http_code}' -X POST "$url" \
+        -H "Authorization: ApiKey ${EDGE_API_KEY}" \
+        -H "X-ClientID: ${EDGE_CLIENT_ID}" \
+        "$@")
+
+    if [[ "$http_code" != "202" ]]; then
+        echo "Edge ${what} failed (HTTP ${http_code}): $(head -c 500 "$body_file")"
+        if [[ "$http_code" == "404" ]]; then
+            echo "The product was not found: the first listing must be created by hand in Partner Center."
+        fi
+        rm -f "$headers_file" "$body_file"
+        exit 1
+    fi
+
+    # The Location header holds the operation id, either alone or as the last part of a path
+    location=$(grep -i '^location:' "$headers_file" | head -n1 | tr -d '\r' | sed 's/^[Ll]ocation:[[:space:]]*//')
+    rm -f "$headers_file" "$body_file"
+    location="${location%/}"
+    EDGE_OPERATION_ID="${location##*/}"
+}
+
+edge_upload() {
+    local zip_path="$1"
+
+    edge_post "${EDGE_API_BASE}/products/${EDGE_PRODUCT_ID}/submissions/draft/package" "upload" \
+        -H "Content-Type: application/zip" --data-binary "@${zip_path}"
+    echo "Uploaded:  $(basename "$zip_path")  (operation ${EDGE_OPERATION_ID}), waiting for Edge to process it..."
+
+    edge_wait_for_operation \
+        "${EDGE_API_BASE}/products/${EDGE_PRODUCT_ID}/submissions/draft/package/operations/${EDGE_OPERATION_ID}" "upload"
+    if [[ "$(echo "$EDGE_OPERATION_BODY" | jq -r '.status // empty')" != "Succeeded" ]]; then
+        edge_report_failure "upload" "$EDGE_OPERATION_BODY"
+        exit 1
+    fi
+
+    echo "Processed: $(echo "$EDGE_OPERATION_BODY" | jq -r '.message // "Edge accepted the package"')"
+}
+
+edge_publish() {
+    edge_post "${EDGE_API_BASE}/products/${EDGE_PRODUCT_ID}/submissions" "publish" \
+        -H "Content-Type: text/plain; charset=utf-8" --data-binary "$RELEASE_NOTES"
+
+    edge_wait_for_operation \
+        "${EDGE_API_BASE}/products/${EDGE_PRODUCT_ID}/submissions/operations/${EDGE_OPERATION_ID}" "publish"
+    if [[ "$(echo "$EDGE_OPERATION_BODY" | jq -r '.status // empty')" != "Succeeded" ]]; then
+        edge_report_failure "publish" "$EDGE_OPERATION_BODY"
+        exit 1
+    fi
+
+    echo "Published: Edge $(echo "$EDGE_OPERATION_BODY" | jq -r '.message // "submitted for certification"') (submitted for review)"
+}
+
+edge_get_status() {
+    echo "Edge status: the Edge Add-ons API cannot read the status of a listing, check Partner Center" \
+         "(https://partner.microsoft.com/dashboard/microsoftedge/overview)."
+}
+
+# ---------------------------------------------------------------------------
 # Per-store steps
 # ---------------------------------------------------------------------------
 
@@ -635,6 +791,14 @@ firefox_publish() {
     amo_publish "$AMO_UPLOAD_UUID"
 }
 
+edge_publish_all() {
+    echo "Uploading..."
+    edge_upload "$ZIP_PATH"
+
+    echo "Publishing..."
+    edge_publish
+}
+
 # Runs one store's steps in a subshell: the helpers call "exit 1" on failure, which must not stop the other store.
 RESULTS=()
 run_store() {
@@ -670,7 +834,7 @@ if [[ "$GET_TOKEN" == true ]]; then
 fi
 
 # Credentials are checked before packing/uploading anything. A store that is explicitly requested must have them,
-# with "all" Firefox is optional so that Chrome-only setups keep working.
+# with "all" Firefox and Edge are optional so that Chrome-only setups keep working.
 AMO_READY=false
 if [[ "$WANT_FIREFOX" == true && "$PACK_ONLY" != true ]]; then
     if load_amo_credentials; then
@@ -683,9 +847,22 @@ if [[ "$WANT_FIREFOX" == true && "$PACK_ONLY" != true ]]; then
     fi
 fi
 
+EDGE_READY=false
+if [[ "$WANT_EDGE" == true && "$PACK_ONLY" != true ]]; then
+    if load_edge_credentials; then
+        EDGE_READY=true
+    elif [[ "$TARGET" == "edge" ]]; then
+        echo "$EDGE_CREDENTIALS_ERROR"
+        exit 1
+    else
+        echo "Skipping Edge: $EDGE_CREDENTIALS_ERROR"
+    fi
+fi
+
 if [[ "$GET_STATUS" == true ]]; then
     [[ "$WANT_CHROME" == true ]] && run_store "Chrome Web Store" chrome_status
     [[ "$AMO_READY" == true ]] && run_store "AMO" amo_get_status
+    [[ "$EDGE_READY" == true ]] && run_store "Edge" edge_get_status
     any_failed && exit 1
     exit 0
 fi
@@ -704,12 +881,13 @@ if [[ "$PACK_ONLY" == true ]]; then
     exit 0
 fi
 
-if [[ "$SKIP_REVIEW" == true && "$AMO_READY" == true ]]; then
+if [[ "$SKIP_REVIEW" == true && ( "$AMO_READY" == true || "$EDGE_READY" == true ) ]]; then
     echo "Note: --skip-review only applies to the Chrome Web Store."
 fi
 
 [[ "$WANT_CHROME" == true ]] && run_store "Chrome Web Store" chrome_publish
 [[ "$AMO_READY" == true ]] && run_store "AMO" firefox_publish
+[[ "$EDGE_READY" == true ]] && run_store "Edge" edge_publish_all
 
 echo
 echo "Summary: $(IFS=,; echo "${RESULTS[*]}" | sed 's/,/, /g')"
