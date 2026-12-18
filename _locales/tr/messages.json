@@ -801,6 +801,174 @@
         "message": "Rota rezerve edilmeden önce tetikleyici olaydan sonra geçmesi gereken saat sayısı.",
         "description": "Tooltip for the hour range input"
     },
+    "optTbBatchTitle": {
+        "message": "Tur Otobüsü Toplu Planlayıcı",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: card title"
+    },
+    "optTbBatchDescription": {
+        "message": "Grubun Program sayfasından, önümüzdeki günlerin etkinlikleri arasındaki tur otobüsü yolculuklarını planlar ve hepsini tek seferde rezerve eder. Bu özellik yalnızca VIP hesaplar için çalışır.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: description"
+    },
+    "optTbBatchEnable": {
+        "message": "Toplu planlayıcıyı etkinleştir",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch that shows the batch scheduler box"
+    },
+    "optTbBatchMode": {
+        "message": "Çalışma modu",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the run mode select"
+    },
+    "optTbBatchModeTooltip": {
+        "message": "Önizleme, hiçbir şey değişmeden önce neyin rezerve edilip neyin iptal edileceğini gösterir. Doğrudan uygula, tek bir düğmeyle planlar ve uygular.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the run mode select"
+    },
+    "optTbBatchModePreview": {
+        "message": "Önce önizle",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: run mode where the plan is shown before it is applied"
+    },
+    "optTbBatchModeApply": {
+        "message": "Doğrudan uygula",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: run mode where a single button plans and applies"
+    },
+    "optTbBatchHideNotifications": {
+        "message": "Uygula sonrasında oyun bildirimlerini gizle",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: dismiss the game notifications of the bookings and cancellations after Apply"
+    },
+    "optTbBatchHideNotificationsTooltip": {
+        "message": "Etkinleştirildiğinde (varsayılan), Uygula işleminin tüm adımları başarılı olduğunda oyunun rezervasyon ve iptal mesajları kapatılır, böylece sonraki sayfayı doldurmazlar. Bir hata olursa saklanırlar, böylece sonraki sayfa oyunun gerekçesini gösterir.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the switch that dismisses the game notifications after Apply"
+    },
+    "optTbBatchAutoReload": {
+        "message": "Uygula bitince sayfayı yenile",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: reload the Schedule page when Apply is done"
+    },
+    "optTbBatchAutoReloadTooltip": {
+        "message": "Etkinleştirildiğinde (varsayılan), Uygula biter bitmez sayfa yenilenir ve kutu özetini gösterir. Devre dışıyken sonuçlar Sayfayı yenile düğmesiyle sayfada kalır.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the switch that reloads the page when Apply is done"
+    },
+    "optTbBatchGroupPlanning": {
+        "message": "Planlama",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the planning options group"
+    },
+    "optTbBatchDays": {
+        "message": "Planlanacak gün (1–60)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the number of days to plan"
+    },
+    "optTbBatchDaysTooltip": {
+        "message": "Yolculukların kaç gün ilerisi için planlanacağı. Bu günlerden sonraki ilk etkinliğe giden yolculuk da planlanır.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the number of days to plan"
+    },
+    "optTbBatchStrategy": {
+        "message": "Kalkış saati",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the select that picks the departure hour of each trip"
+    },
+    "optTbBatchStrategyTooltip": {
+        "message": "Bir yolculuğun kalkabileceği saatlerden hangisinin rezerve edileceği: en erken, en geç ya da ortadaki.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the departure hour select"
+    },
+    "optTbBatchStrategyEarliest": {
+        "message": "En erken",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: departure hour choice: the earliest possible"
+    },
+    "optTbBatchStrategyLatest": {
+        "message": "En geç",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: departure hour choice: the latest possible"
+    },
+    "optTbBatchStrategyMiddle": {
+        "message": "Ortada",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: departure hour choice: the one in the middle of the possible hours"
+    },
+    "optTbBatchMinAfter": {
+        "message": "Etkinlikten sonra saat (0–12)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the minimum hours between a commitment and the next departure"
+    },
+    "optTbBatchMinAfterTooltip": {
+        "message": "Bir etkinliğin bitişi ile sonraki yolculuğun kalkışı arasındaki en az saat.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the minimum hours after a commitment"
+    },
+    "optTbBatchMinBefore": {
+        "message": "Etkinlikten önce saat (0–12)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the minimum hours between an arrival and the next commitment"
+    },
+    "optTbBatchMinBeforeTooltip": {
+        "message": "Bir yolculuğun varışı ile sonraki etkinliğin başlangıcı arasındaki en az saat.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the minimum hours before a commitment"
+    },
+    "optTbBatchGroupAvoid": {
+        "message": "Kaçınılacak kalkış saatleri",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the group of the departure hours to avoid"
+    },
+    "optTbBatchAvoidEnable": {
+        "message": "Bu saatlerde kalkıştan kaçın",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch that turns on the departure hours to avoid"
+    },
+    "optTbBatchAvoidFrom": {
+        "message": "Başlangıç (dahil)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: first hour to avoid (included)"
+    },
+    "optTbBatchAvoidTo": {
+        "message": "Bitiş (hariç)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: hour where the hours to avoid end (excluded)"
+    },
+    "optTbBatchAvoidTooltip": {
+        "message": "Kalkış şehrinin yerel saatine göre. Saatler gece yarısını geçebilir, örneğin 22:00'den 06:00'ya.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the departure hours to avoid"
+    },
+    "optTbBatchGroupCommitments": {
+        "message": "Etkinlikler",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the group of the schedule items that count as commitments"
+    },
+    "optTbBatchCommitmentsDescription": {
+        "message": "Yolculuklar etkinliklerin etrafında planlanır ve grup onların şehrinde olmalıdır. Konserler ve bilinmeyen türdeki öğeler her zaman sayılır; başka hangi öğelerin de sayılacağını seçin.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: description of the commitments group"
+    },
+    "optTbBatchCommitTv": {
+        "message": "TV programları",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: TV shows count as commitments"
+    },
+    "optTbBatchCommitJam": {
+        "message": "Jam seansları",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: jam sessions count as commitments"
+    },
+    "optTbBatchCommitRecording": {
+        "message": "Kayıt seansları",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: recording sessions count as commitments"
+    },
+    "optTbBatchCommitVideo": {
+        "message": "Video çekimleri",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: video sessions count as commitments"
+    },
+    "optTbBatchCommitReleaseParty": {
+        "message": "Çıkış partileri",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: release parties count as commitments"
+    },
+    "optTbBatchCommitFlight": {
+        "message": "Uçuşlar (kalkışlar ve varışlar)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: flight departures and arrivals count as commitments"
+    },
+    "optTbBatchCommitManual": {
+        "message": "Manuel girişler",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: manual schedule entries count as commitments"
+    },
+    "optTbBatchGroupViews": {
+        "message": "Plan görünümleri",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the group of the views that show the plan"
+    },
+    "optTbBatchViewsDescription": {
+        "message": "Planın nasıl gösterileceği. Üçü de kapalıysa plan listeler halinde gösterilir.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: description of the plan views group"
+    },
+    "optTbBatchViewRoute": {
+        "message": "Rota şeridi: şehirler ve aralarındaki yolculuklar",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch of the route strip view"
+    },
+    "optTbBatchViewItinerary": {
+        "message": "Güzergâh: gün gün etkinlikler ve yolculuklar",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch of the itinerary view"
+    },
+    "optTbBatchViewTable": {
+        "message": "Değişiklikleri program tablosunda işaretle",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch of the view that marks the plan in the schedule table of the page"
+    },
     "navDeveloper": {
         "message": "Geliştirici",
         "description": "Sidebar navigation label for the Developer section (shown in development builds or with ?debug=true)"
@@ -828,6 +996,10 @@
     "optDevAchievementDbBuilder": {
         "message": "Başarım Veritabanı Oluşturucu'yu etkinleştir",
         "description": "Label for the checkbox that shows the Achievement Database Builder box in the character achievements page"
+    },
+    "optDevTourBusRoutesDbBuilder": {
+        "message": "Tur Otobüsü Rotaları Veritabanı Oluşturucu'yu etkinleştir",
+        "description": "Label for the checkbox that shows the Tour Bus Routes Database Builder box in the artist schedule page"
     },
     "optDevExportInteractionNames": {
         "message": "Toplanan etkileşim adlarını dışa aktar",
@@ -1556,6 +1728,678 @@
                 "example": "20:00"
             }
         }
+    },
+    "tbBatchTitle": {
+        "message": "Tur Otobüsü Toplu Planlayıcı",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title"
+    },
+    "tbBatchInfo": {
+        "message": "Grubun aracının rota sürelerini kullanarak, önümüzdeki $DAYS$ gün içindeki grup etkinlikleri arasındaki tur otobüsü yolculuklarını planlar. Bu süre içinde kalkan ve plana dahil olmayan her ulaşım, kimin rezerve ettiğine bakılmaksızın iptal edilir.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: explanation at the top of the box",
+        "placeholders": {
+            "days": {
+                "content": "$1",
+                "example": "14"
+            }
+        }
+    },
+    "tbBatchInfoPreview": {
+        "message": "Planla değişiklikleri gösterir: Uygula'ya basana kadar hiçbir şey rezerve edilmez veya iptal edilmez.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: explanation of the preview run mode, after the box explanation"
+    },
+    "tbBatchInfoApply": {
+        "message": "Planla ve uygula, ulaşımları hemen rezerve eder ve iptal eder: seçeneklerden önce önizleme yapılması sağlanabilir.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: explanation of the apply run mode, after the box explanation"
+    },
+    "tbBatchPlan": {
+        "message": "Planla",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that plans the trips without changing anything"
+    },
+    "tbBatchApply": {
+        "message": "Uygula",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that books and cancels the transports of the plan"
+    },
+    "tbBatchPlanAndApply": {
+        "message": "Planla ve uygula",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that plans the trips and books and cancels the transports at once"
+    },
+    "tbBatchReload": {
+        "message": "Sayfayı yenile",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that reloads the page after the plan was applied"
+    },
+    "tbBatchPageLost": {
+        "message": "Oyun Program sayfasıyla yanıt vermedi: oturumunuz kapanmış olabilir.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the game answers with something else than the Schedule page"
+    },
+    "tbBatchDateFormat": {
+        "message": "Bu sayfadaki tarihler okunamıyor ($ERROR$): oyunun dil ayarlarında başka bir biçimlendirme ülkesi deneyin.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the dates of the Schedule page are in a format it cannot read",
+        "placeholders": {
+            "error": {
+                "content": "$1",
+                "example": "Unknown date format"
+            }
+        }
+    },
+    "tbBatchReadingSchedule": {
+        "message": "Program okunuyor...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the schedule is read"
+    },
+    "tbBatchReadingVehicle": {
+        "message": "Grubun aracı okunuyor...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the band vehicle is read from its Transport page"
+    },
+    "tbBatchReadingTime": {
+        "message": "$CITY$ yerel saati okunuyor...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the local time is read from a City page",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Johannesburg"
+            }
+        }
+    },
+    "tbBatchNoVehicle": {
+        "message": "Grubun aracı ve bulunduğu şehir Ulaşım sayfasından okunamıyor.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the band vehicle cannot be read"
+    },
+    "tbBatchNoSpeedTable": {
+        "message": "$SPEED$ km/sa hızındaki bir araç ($VEHICLE$) için rota süreleri yok: hiçbir şey planlanamaz.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when there are no route durations for the speed of the band vehicle",
+        "placeholders": {
+            "speed": {
+                "content": "$1",
+                "example": "750"
+            },
+            "vehicle": {
+                "content": "$2",
+                "example": "Bowing 666 Private Jet"
+            }
+        }
+    },
+    "tbBatchEmptySchedule": {
+        "message": "Program boş: planlanacak bir şey yok.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the schedule has no rows"
+    },
+    "tbBatchNoTime": {
+        "message": "$CITY$ yerel saati şehir sayfasından okunamıyor.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the local time cannot be read from a City page",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Johannesburg"
+            }
+        }
+    },
+    "tbBatchWarnAutoMove": {
+        "message": "Grubun tercihlerinde Otomatik Ulaşım Hareketi etkin: oyun aracı kendi başına hareket ettirip planı bozabilir.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: warning shown when the Automatic Transport Movement band preference is Activated"
+    },
+    "tbBatchSetInactive": {
+        "message": "Devre dışı bırak",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that sets the Automatic Transport Movement band preference to Inactive"
+    },
+    "tbBatchAutoMoveInactive": {
+        "message": "Otomatik Ulaşım Hareketi artık devre dışı.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the Automatic Transport Movement band preference was set to Inactive"
+    },
+    "tbBatchAutoMoveFailed": {
+        "message": "Otomatik Ulaşım Hareketi devre dışı bırakılamadı: grubun tercihlerinden değiştirin.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the Automatic Transport Movement band preference could not be set to Inactive"
+    },
+    "tbBatchPlanned": {
+        "message": "Plan hazır: rezerve edilecek $BOOK$, iptal edilecek $CANCEL$, korunacak $KEEP$, yolculuğu olmayan $FLAGS$ aralık.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status when a plan is ready",
+        "placeholders": {
+            "book": {
+                "content": "$1",
+                "example": "5"
+            },
+            "cancel": {
+                "content": "$2",
+                "example": "2"
+            },
+            "keep": {
+                "content": "$3",
+                "example": "1"
+            },
+            "flags": {
+                "content": "$4",
+                "example": "0"
+            }
+        }
+    },
+    "tbBatchNothingToChange": {
+        "message": "Rezerve edilecek veya iptal edilecek bir şey yok: rezerve edilmiş ulaşımlar zaten plana uyuyor.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status when the plan books and cancels nothing"
+    },
+    "tbBatchStepCancel": {
+        "message": "$STEP$/$TOTAL$: $FROM$ → $TO$ iptal ediliyor, kalkış $DATE$...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while a transport is cancelled",
+        "placeholders": {
+            "step": {
+                "content": "$1",
+                "example": "1"
+            },
+            "total": {
+                "content": "$2",
+                "example": "6"
+            },
+            "from": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$4",
+                "example": "Cairo"
+            },
+            "date": {
+                "content": "$5",
+                "example": "19/12/2026, 08:00"
+            }
+        }
+    },
+    "tbBatchStepBook": {
+        "message": "$STEP$/$TOTAL$: $FROM$ → $TO$ rezerve ediliyor, kalkış $DATE$...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while a transport is booked",
+        "placeholders": {
+            "step": {
+                "content": "$1",
+                "example": "3"
+            },
+            "total": {
+                "content": "$2",
+                "example": "6"
+            },
+            "from": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$4",
+                "example": "Cairo"
+            },
+            "date": {
+                "content": "$5",
+                "example": "19/12/2026, 08:00"
+            }
+        }
+    },
+    "tbBatchResultMissing": {
+        "message": "Artık programda değil",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a transport to cancel that is not in the schedule anymore"
+    },
+    "tbBatchResultCancelled": {
+        "message": "İptal edildi",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a cancelled transport"
+    },
+    "tbBatchResultNotCancelled": {
+        "message": "İptal edilmedi",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a transport still in the schedule after its cancellation"
+    },
+    "tbBatchResultBooked": {
+        "message": "Rezerve edildi",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport"
+    },
+    "tbBatchResultRefused": {
+        "message": "Oyun tarafından reddedildi",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a transport the game did not book"
+    },
+    "tbBatchVerifying": {
+        "message": "Varışlar kontrol ediliyor...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the arrivals of the booked transports are checked"
+    },
+    "tbBatchResultNotFoundAfter": {
+        "message": "Rezerve edildi, ancak kontrolde bulunamadı",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport missing from the schedule when the arrivals are checked"
+    },
+    "tbBatchResultArrivalMismatch": {
+        "message": "Rezerve edildi, $EXPECTED$ yerine $ACTUAL$ varıyor",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport that arrives at another time than planned",
+        "placeholders": {
+            "actual": {
+                "content": "$1",
+                "example": "19/12/2026, 15:00"
+            },
+            "expected": {
+                "content": "$2",
+                "example": "19/12/2026, 14:00"
+            }
+        }
+    },
+    "tbBatchResultArrivalOk": {
+        "message": "Rezerve edildi, varış doğrulandı",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport that arrives as planned"
+    },
+    "tbBatchApplied": {
+        "message": "Tamamlandı: $BOOKED$ rezerve edildi, $CANCELLED$ iptal edildi, $FAILED$ başarısız.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status when the plan was applied",
+        "placeholders": {
+            "booked": {
+                "content": "$1",
+                "example": "5"
+            },
+            "cancelled": {
+                "content": "$2",
+                "example": "2"
+            },
+            "failed": {
+                "content": "$3",
+                "example": "0"
+            }
+        }
+    },
+    "tbBatchMismatches": {
+        "message": "$COUNT$ varış plandan farklı: programda kontrol edin.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: added to the applied status when some arrivals differ from the plan",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tbBatchHours": {
+        "message": "$HOURS$ sa",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: a duration in hours",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "6"
+            }
+        }
+    },
+    "tbBatchCommitment": {
+        "message": "$NAME$ ($DATE$)",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: a commitment: its name and its date and time",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Live at the Stadium"
+            },
+            "date": {
+                "content": "$2",
+                "example": "18/12/2026, 16:00"
+            }
+        }
+    },
+    "tbBatchResultNotDone": {
+        "message": "Yapılmadı",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a step that was not done because of an error"
+    },
+    "tbBatchResultKept": {
+        "message": "Korundu",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport that follows the plan"
+    },
+    "tbBatchReplaces": {
+        "message": "$DATE$ kalkışlı olanın yerine",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: added to a transport to book that replaces one to cancel between the same cities",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "19/12/2026, 08:00"
+            }
+        }
+    },
+    "tbBatchSummary": {
+        "message": "Araç: $VEHICLE$, $SPEED$ km/sa, $DATE$ itibarıyla $CITY$ şehrinde hazır. Önümüzdeki $DAYS$ gündeki etkinlikler ve sonrasındaki ilki: $COUNT$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: first line of a plan",
+        "placeholders": {
+            "vehicle": {
+                "content": "$1",
+                "example": "Bowing 666 Private Jet"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "750"
+            },
+            "city": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "date": {
+                "content": "$4",
+                "example": "18/12/2026, 04:00"
+            },
+            "days": {
+                "content": "$5",
+                "example": "14"
+            },
+            "count": {
+                "content": "$6",
+                "example": "12"
+            }
+        }
+    },
+    "tbBatchTravelling": {
+        "message": "Araç yolda: $DATE$ tarihinde $CITY$ şehrine varıyor ve plan oradan başlıyor.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the vehicle is travelling: the plan starts where and when it arrives",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Cairo"
+            },
+            "date": {
+                "content": "$2",
+                "example": "18/12/2026, 09:00"
+            }
+        }
+    },
+    "tbBatchWarnUnknownType": {
+        "message": "Bilinmeyen türde program öğesi, etkinlik olarak sayıldı: $CITY$ şehrinde $ITEM$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: warning about a schedule item of an unknown type",
+        "placeholders": {
+            "item": {
+                "content": "$1",
+                "example": "Party (20/12/2026, 21:00)"
+            },
+            "city": {
+                "content": "$2",
+                "example": "Cairo"
+            }
+        }
+    },
+    "tbBatchSectionBook": {
+        "message": "Rezerve edilecek",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the transports to book"
+    },
+    "tbBatchSectionCancel": {
+        "message": "İptal edilecek",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the transports to cancel"
+    },
+    "tbBatchSectionKeep": {
+        "message": "Korunacak",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the booked transports that follow the plan"
+    },
+    "tbBatchSectionFlags": {
+        "message": "Yolculuğu olmayan aralıklar",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the commitments that no trip can reach"
+    },
+    "tbBatchNone": {
+        "message": "Yok.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown by an empty list"
+    },
+    "tbBatchReasonNotFeasible": {
+        "message": "yolculuk $HOURS$ saat sürüyor ve seçeneklere uyan bir kalkış saati yok",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: no departure hour fits",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "6"
+            }
+        }
+    },
+    "tbBatchReasonRouteUnknown": {
+        "message": "rotanın $SPEED$ km/sa için süresi yok",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the route has no duration",
+        "placeholders": {
+            "speed": {
+                "content": "$1",
+                "example": "750"
+            }
+        }
+    },
+    "tbBatchReasonRouteRefused": {
+        "message": "süreler ölçülürken oyun bu rotayı reddetti",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the game refused the route when it was measured"
+    },
+    "tbBatchReasonNoOffset": {
+        "message": "$CITY$ yerel saati bilinmiyor",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the local time of the departure city is unknown",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Cairo"
+            }
+        }
+    },
+    "tbBatchReasonDateNotOffered": {
+        "message": "$DATE$ kalkacaktı, rezervasyon formunun henüz sunmadığı bir tarih",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the booking form does not offer its departure date yet",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "20/02/2027, 08:00"
+            }
+        }
+    },
+    "tbBatchGap": {
+        "message": "$FROM$ → $TO$, $AFTER$ ile $BEFORE$ arasında: $REASON$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: a gap between two commitments without a trip, and why",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Cairo"
+            },
+            "after": {
+                "content": "$3",
+                "example": "Live at the Stadium (18/12/2026, 16:00)"
+            },
+            "before": {
+                "content": "$4",
+                "example": "Live at the Pyramids (19/12/2026, 16:00)"
+            },
+            "reason": {
+                "content": "$5",
+                "example": "the route has no duration for 750 km/h"
+            }
+        }
+    },
+    "tbBatchGapFirst": {
+        "message": "$FROM$ → $TO$, $BEFORE$ öncesinde: $REASON$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: the first trip, from where the vehicle is, that cannot be planned, and why",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Cairo"
+            },
+            "before": {
+                "content": "$3",
+                "example": "Live at the Pyramids (19/12/2026, 16:00)"
+            },
+            "reason": {
+                "content": "$4",
+                "example": "the route has no duration for 750 km/h"
+            }
+        }
+    },
+    "tbBatchColumnFrom": {
+        "message": "Nereden",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: departure city"
+    },
+    "tbBatchColumnDeparture": {
+        "message": "Kalkış",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: departure date and time"
+    },
+    "tbBatchColumnTo": {
+        "message": "Nereye",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: arrival city"
+    },
+    "tbBatchColumnArrival": {
+        "message": "Varış",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: arrival date and time"
+    },
+    "tbBatchColumnDuration": {
+        "message": "Süre",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: trip duration"
+    },
+    "tbBatchColumnResult": {
+        "message": "Sonuç",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: what happened when the plan was applied"
+    },
+    "tbBatchClearingNotifications": {
+        "message": "Oyun bildirimleri gizleniyor…",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the game notifications of the bookings and cancellations are dismissed"
+    },
+    "tbBatchLastApply": {
+        "message": "Son uygulama: $SUMMARY$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status after the automatic reload: the summary of the Apply that ran before it",
+        "placeholders": {
+            "summary": {
+                "content": "$1",
+                "example": "Done: 13 booked, 0 cancelled, 0 failed."
+            }
+        }
+    },
+    "tbBatchBadgeBook": {
+        "message": "Rezerve et",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a transport to book"
+    },
+    "tbBatchBadgeCancel": {
+        "message": "İptal et",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a transport to cancel"
+    },
+    "tbBatchBadgeKeep": {
+        "message": "Koru",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a booked transport that follows the plan"
+    },
+    "tbBatchBadgeGap": {
+        "message": "Boşluk",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a gap between commitments that no trip can fill"
+    },
+    "tbBatchCountBook": {
+        "message": "Rezerve edilecek: $COUNT$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the transports to book",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "5"
+            }
+        }
+    },
+    "tbBatchCountCancel": {
+        "message": "İptal edilecek: $COUNT$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the transports to cancel",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            }
+        }
+    },
+    "tbBatchCountKeep": {
+        "message": "Korunacak: $COUNT$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the booked transports that follow the plan",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tbBatchCountGap": {
+        "message": "Yolculuğu olmayan aralık: $COUNT$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the gaps without a trip",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "0"
+            }
+        }
+    },
+    "tbBatchRouteHeading": {
+        "message": "Rota",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the route strip view"
+    },
+    "tbBatchItineraryHeading": {
+        "message": "Güzergâh",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the itinerary view"
+    },
+    "tbBatchRouteVehicle": {
+        "message": "araç $DATE$ itibarıyla burada",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: route strip, first stop: where the vehicle is and from when it can leave",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "18/12/2026, 04:00"
+            }
+        }
+    },
+    "tbBatchRouteArrives": {
+        "message": "araç $DATE$ varıyor",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: route strip, first stop: where and when the travelling vehicle arrives",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "18/12/2026, 09:00"
+            }
+        }
+    },
+    "tbBatchRouteMore": {
+        "message": "$DATE$ ve $COUNT$ tane daha",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: route strip: a stop with several commitments, the date of the first one and how many more",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "18/12/2026, 16:00"
+            },
+            "count": {
+                "content": "$2",
+                "example": "2"
+            }
+        }
+    },
+    "tbBatchItinCommitment": {
+        "message": "$CITY$: $NAME$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: itinerary: a commitment, its name and its city",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Live at the Stadium"
+            },
+            "city": {
+                "content": "$2",
+                "example": "Johannesburg"
+            }
+        }
+    },
+    "tbBatchItinTrip": {
+        "message": "$FROM$ → $TO$, varış $ARRIVAL$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: itinerary: a trip and its arrival, in the local time of the arrival city",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Rio de Janeiro"
+            },
+            "arrival": {
+                "content": "$3",
+                "example": "17:00"
+            }
+        }
+    },
+    "tbBatchItinGap": {
+        "message": "$FROM$ → $TO$: $REASON$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: itinerary: a gap without a trip, and why",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "São Paulo"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Buenos Aires"
+            },
+            "reason": {
+                "content": "$3",
+                "example": "the route has no duration for 750 km/h"
+            }
+        }
+    },
+    "tbBatchTableMarked": {
+        "message": "Değişiklikler aşağıdaki program tablosunda da işaretlendi.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the plan is also marked in the schedule table of the page"
     },
     "misPickItemsPlaceholder": {
         "message": "Birden fazla eşya teklif etmek istiyorsanız buraya tıklayın ve listeden seçin.",
@@ -2708,5 +3552,369 @@
     "achievementDbBuilderGameNone": {
         "message": "oyun tespit edilemedi",
         "description": "Shown by the achievement database builder instead of the game name when the game of the character cannot be detected"
+    },
+    "tourBusRoutesDbBuilderTitle": {
+        "message": "Tur Otobüsü Rotaları Veritabanı Oluşturucu (geliştirici)",
+        "description": "Title of the developer-only box of the Artist Schedule page that measures the duration of every tour bus route"
+    },
+    "tourBusRoutesDbBuilderInfo": {
+        "message": "Her rotanın grubun aracıyla kaç saat sürdüğünü ölçer: işaretli her kalkış şehri ve diğer her şehir için tarama zamanında bir test ulaşımı rezerve edilir, programdan okunur ve hemen iptal edilir. Süreler araç hızına göre kaydedilir. İlerleme tarama sırasında kaydedilir: Başlat, yarıda kalan bir taramaya kaldığı yerden devam eder. Tam bir tarama bir saatten uzun sürer.",
+        "description": "Explanation shown at the top of the tour bus routes database builder box"
+    },
+    "tourBusRoutesDbBuilderDepartures": {
+        "message": "Kalkış şehirleri",
+        "description": "Title of the departure city checklist of the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderCheckAll": {
+        "message": "Tümünü işaretle",
+        "description": "Button of the tour bus routes database builder that checks every departure city"
+    },
+    "tourBusRoutesDbBuilderCheckNone": {
+        "message": "Tümünün işaretini kaldır",
+        "description": "Button of the tour bus routes database builder that unchecks every departure city"
+    },
+    "tourBusRoutesDbBuilderSlot": {
+        "message": "Tarama zamanı (kalkış şehrinin yerel saati)",
+        "description": "Title of the date and hour selects of the tour bus routes database builder: when the test transports leave"
+    },
+    "tourBusRoutesDbBuilderSlotFree": {
+        "message": "Boş: bu zamanın 26 saat öncesi ile 36 saat sonrası arasında programda hiçbir öğe yok.",
+        "description": "Shown by the tour bus routes database builder when no schedule item can clash with the test transports"
+    },
+    "tourBusRoutesDbBuilderSlotBusy": {
+        "message": "Boş değil: programdaki $COUNT$ öğe bu zamanın 26 saat öncesi ile 36 saat sonrası arasına denk geliyor. Tarama yine de başlatılabilir.",
+        "description": "Shown by the tour bus routes database builder when some schedule items can clash with the test transports",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderNoFreeSlot": {
+        "message": "Oyunun sunduğu tarihlerde boş bir zaman bulunamadı: elle bir zaman seçin.",
+        "description": "Shown by the tour bus routes database builder when none of the dates offered by the game has a free slot"
+    },
+    "tourBusRoutesDbBuilderSlotExpired": {
+        "message": "Kaydedilen ilerlemenin zamanı ($SLOT$) artık oyun tarafından sunulmuyor: yeni bir tarama başlatmak için kaydedilen ilerlemeyi silin.",
+        "description": "Shown by the tour bus routes database builder when the booking form no longer offers the date of the saved crawl slot",
+        "placeholders": {
+            "slot": {
+                "content": "$1",
+                "example": "2027-02-15 00:00"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderDateFormat": {
+        "message": "Bu sayfadaki tarihler okunamıyor ($ERROR$): oyunun dil ayarlarında başka bir biçimlendirme ülkesi deneyin.",
+        "description": "Shown by the tour bus routes database builder when the dates of the Schedule page are in a format it cannot read",
+        "placeholders": {
+            "error": {
+                "content": "$1",
+                "example": "Unknown date format"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderMerge": {
+        "message": "Mevcut verilerle birleştir",
+        "description": "Checkbox of the tour bus routes database builder: the downloaded file keeps the existing routes, overridden by the crawled ones"
+    },
+    "tourBusRoutesDbBuilderStart": {
+        "message": "Başlat",
+        "description": "Button that starts (or resumes) a crawl of the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderStop": {
+        "message": "Durdur",
+        "description": "Button that stops a crawl of the tour bus routes database builder after the current route"
+    },
+    "tourBusRoutesDbBuilderDownload": {
+        "message": "Veritabanı dosyasını indir",
+        "description": "Button that downloads the generated tour bus routes data as a JavaScript file"
+    },
+    "tourBusRoutesDbBuilderStopping": {
+        "message": "Geçerli rotadan sonra durduruluyor...",
+        "description": "Shown when the tour bus routes database builder was asked to stop and is finishing the current route"
+    },
+    "tourBusRoutesDbBuilderStopped": {
+        "message": "Tarama durduruldu: Başlat ile kaldığı yerden devam eder.",
+        "description": "Shown when a crawl of the tour bus routes database builder was stopped before the end"
+    },
+    "tourBusRoutesDbBuilderReadingVehicle": {
+        "message": "Grubun aracı okunuyor...",
+        "description": "Shown while the tour bus routes database builder reads the band vehicle from its Transport page"
+    },
+    "tourBusRoutesDbBuilderNoVehicle": {
+        "message": "Grubun aracının hızı Ulaşım sayfasından okunamıyor.",
+        "description": "Shown when the tour bus routes database builder cannot read the speed of the band vehicle"
+    },
+    "tourBusRoutesDbBuilderSpeedMismatch": {
+        "message": "Kaydedilen ilerleme $SAVED$ km/sa hızla tarandı, ancak bu grubun aracı $SPEED$ km/sa hızında: ikisi karıştırılamaz. Gerekirse kaydedilen sonuçları indirin, ardından kaydedilen ilerlemeyi silin.",
+        "description": "Shown when the band vehicle speed differs from the speed of the saved crawl progress",
+        "placeholders": {
+            "saved": {
+                "content": "$1",
+                "example": "750"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "900"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderSaved": {
+        "message": "Kaydedilen ilerleme: $SPEED$ km/sa hızında $DONE$ rota ($VEHICLE$), zaman $SLOT$, başlangıç $DATE$.",
+        "description": "Describes the saved crawl progress of the tour bus routes database builder",
+        "placeholders": {
+            "done": {
+                "content": "$1",
+                "example": "120"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "750"
+            },
+            "vehicle": {
+                "content": "$3",
+                "example": "Bowing 666 Private Jet"
+            },
+            "slot": {
+                "content": "$4",
+                "example": "2027-02-15 00:00"
+            },
+            "date": {
+                "content": "$5",
+                "example": "2026-12-17"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderSavedFinished": {
+        "message": "Tarama tamamlandı: $SPEED$ km/sa hızında $DONE$ rotanın tümü ($VEHICLE$), zaman $SLOT$, başlangıç $DATE$.",
+        "description": "Describes the saved crawl progress of the tour bus routes database builder when every route is crawled",
+        "placeholders": {
+            "done": {
+                "content": "$1",
+                "example": "120"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "750"
+            },
+            "vehicle": {
+                "content": "$3",
+                "example": "Bowing 666 Private Jet"
+            },
+            "slot": {
+                "content": "$4",
+                "example": "2027-02-15 00:00"
+            },
+            "date": {
+                "content": "$5",
+                "example": "2026-12-17"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderDiscard": {
+        "message": "Kaydedilen ilerlemeyi sil",
+        "description": "Button that deletes the saved crawl progress of the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderDiscarded": {
+        "message": "Kaydedilen ilerleme silindi.",
+        "description": "Shown when the saved crawl progress of the tour bus routes database builder was deleted"
+    },
+    "tourBusRoutesDbBuilderNoneChecked": {
+        "message": "En az bir kalkış şehri işaretleyin.",
+        "description": "Shown when a crawl of the tour bus routes database builder is started without any departure city checked"
+    },
+    "tourBusRoutesDbBuilderNothingToDo": {
+        "message": "İşaretli şehirlerin tüm rotaları zaten tarandı.",
+        "description": "Shown when every route of the checked departure cities is already in the saved crawl progress"
+    },
+    "tourBusRoutesDbBuilderProgress": {
+        "message": "Rota $INDEX$ / $TOTAL$: $FROM$ → $TO$ ($RESULT$)",
+        "description": "Status line of the tour bus routes database builder for the route being crawled; the result is a duration, \"not available\" or an error",
+        "placeholders": {
+            "index": {
+                "content": "$1",
+                "example": "123"
+            },
+            "total": {
+                "content": "$2",
+                "example": "2,352"
+            },
+            "from": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$4",
+                "example": "Rio de Janeiro"
+            },
+            "result": {
+                "content": "$5",
+                "example": "3 h"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderHours": {
+        "message": "$HOURS$ sa",
+        "description": "Duration of a tour bus route in hours, shown by the tour bus routes database builder",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderNotAvailable": {
+        "message": "kullanılamıyor",
+        "description": "Result of a tour bus route that the game refused to book"
+    },
+    "tourBusRoutesDbBuilderUnexpectedRows": {
+        "message": "kullanılamıyor: programda beklenmeyen satırlar",
+        "description": "Result of a tour bus route whose booking added schedule rows that do not match the test transport"
+    },
+    "tourBusRoutesDbBuilderNoDelete": {
+        "message": "kullanılamıyor: test rezervasyonunun Sil düğmesi yok",
+        "description": "Result of a tour bus route whose test transport has no Delete button, so it was not cancelled"
+    },
+    "tourBusRoutesDbBuilderNotCancelled": {
+        "message": "kullanılamıyor: test rezervasyonu iptal edilmedi",
+        "description": "Result of a tour bus route whose test transport is still in the schedule after the cancellation"
+    },
+    "tourBusRoutesDbBuilderMismatch": {
+        "message": "süre sütunu: $HOURS$ sa",
+        "description": "Added to the duration of a tour bus route when the duration column of the schedule says something else",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderEstimate": {
+        "message": "Yaklaşık $MINUTES$ dakika kaldı (rota başına $SECONDS$ saniye).",
+        "description": "Time left estimate of the tour bus routes database builder, from the average time per route",
+        "placeholders": {
+            "minutes": {
+                "content": "$1",
+                "example": "75"
+            },
+            "seconds": {
+                "content": "$2",
+                "example": "2.4"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderFinished": {
+        "message": "Bu çalıştırmada $CRAWLED$ rota tarandı: işaretli şehirlerin $TOTAL$ rotasından $DONE$ tanesi tamamlandı.",
+        "description": "Shown when a crawl of the tour bus routes database builder ends",
+        "placeholders": {
+            "crawled": {
+                "content": "$1",
+                "example": "48"
+            },
+            "done": {
+                "content": "$2",
+                "example": "96"
+            },
+            "total": {
+                "content": "$3",
+                "example": "2,352"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderFailedRoutes": {
+        "message": "$COUNT$ rota kullanılamıyor olarak kaydedildi: $LIST$",
+        "description": "Lists the routes recorded as not available by a crawl of the tour bus routes database builder",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            },
+            "list": {
+                "content": "$2",
+                "example": "Johannesburg → Antalya (not available)"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderMismatches": {
+        "message": "$COUNT$ süre programın süre sütunundan farklı: $LIST$",
+        "description": "Lists the routes whose measured duration differs from the duration column of the schedule",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            },
+            "list": {
+                "content": "$2",
+                "example": "Johannesburg → Rio de Janeiro (3 h, duration column: 4 h)"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderLeftoverInfo": {
+        "message": "Bu test rezervasyonları hâlâ programda olabilir (bir tarama yarıda kesildi veya bir iptal başarısız oldu). Tarama başlatmadan önce bunları iptal edin:",
+        "description": "Shown above the list of the test transports that may have been left in the schedule by the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderLeftover": {
+        "message": "$FROM$ → $TO$, $SLOT$ (sanatçı $ARTIST$)",
+        "description": "Describes a test transport that may have been left in the schedule by the tour bus routes database builder",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Rio de Janeiro"
+            },
+            "slot": {
+                "content": "$3",
+                "example": "2027-02-15 00:00"
+            },
+            "artist": {
+                "content": "$4",
+                "example": "2759578"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderCancelLeftover": {
+        "message": "Kalan test rezervasyonunu iptal et",
+        "description": "Button that cancels a test transport left in the schedule by the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderLeftoverCancelled": {
+        "message": "Test rezervasyonu iptal edildi.",
+        "description": "Shown when a leftover test transport of the tour bus routes database builder was cancelled"
+    },
+    "tourBusRoutesDbBuilderLeftoverNotFound": {
+        "message": "Bu test rezervasyonu programda yok: iptal edilecek bir şey yok.",
+        "description": "Shown when a leftover test transport of the tour bus routes database builder is not in the schedule anymore"
+    },
+    "tourBusRoutesDbBuilderLeftoverUnclear": {
+        "message": "Test rezervasyonu programda ayırt edilemiyor: program tablosundan elle iptal edin, ardından bu düğmeye tekrar basın.",
+        "description": "Shown when the rows of a leftover test transport of the tour bus routes database builder cannot be told apart in the schedule"
+    },
+    "tourBusRoutesDbBuilderLeftoverFailed": {
+        "message": "Test rezervasyonu iptal edilemedi: tekrar deneyin veya program tablosundan elle iptal edin.",
+        "description": "Shown when a leftover test transport of the tour bus routes database builder could not be cancelled"
+    },
+    "tourBusRoutesDbBuilderLeftoversFirst": {
+        "message": "Önce kalan test rezervasyonlarını iptal edin.",
+        "description": "Shown when a crawl of the tour bus routes database builder is started while leftover test transports are listed"
+    },
+    "tourBusRoutesDbBuilderPageLost": {
+        "message": "Oyun Program sayfasını döndürmedi (oturum kapandı mı?). Bekleyen test rezervasyonları bu kutuda listelenmeye devam eder.",
+        "description": "Shown when the game answers the tour bus routes database builder with something else than the Schedule page"
+    },
+    "tourBusRoutesDbBuilderColumnDeparture": {
+        "message": "Kalkış",
+        "description": "Column header of the live table of the tour bus routes database builder: departure city"
+    },
+    "tourBusRoutesDbBuilderColumnArrival": {
+        "message": "Varış",
+        "description": "Column header of the live table of the tour bus routes database builder: arrival city"
+    },
+    "tourBusRoutesDbBuilderColumnDuration": {
+        "message": "Süre",
+        "description": "Column header of the live table of the tour bus routes database builder: duration, \"not available\" or the error"
     }
 }

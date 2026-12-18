@@ -762,6 +762,257 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-i18n="optTbBatchTitle">Tour Bus Batch Scheduler</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3" data-i18n="optTbBatchDescription">Plans the tour bus trips between the commitments
+                                of the next days, from the band's Schedule page, and books them in one go. This feature only works for VIP
+                                accounts.</p>
+
+                            <div class="option-group-title" data-i18n="optTbGroupGeneral">General</div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_enable">
+                                        <label class="form-check-label" for="tb_batch_enable" data-i18n="optTbBatchEnable">Enable the batch scheduler</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label for="tb_batch_mode" class="form-label">
+                                        <span data-i18n="optTbBatchMode">Run mode</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="Preview shows what will be booked and cancelled before anything changes. Apply plans and applies with a single button."
+                                            data-i18n-title="optTbBatchModeTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <select class="form-select form-select-sm" id="tb_batch_mode">
+                                        <option value="preview" data-i18n="optTbBatchModePreview">Preview first</option>
+                                        <option value="apply" data-i18n="optTbBatchModeApply">Apply directly</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_hide_notifications" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_hide_notifications" data-i18n="optTbBatchHideNotifications">Hide the game notifications after Apply</label>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="When enabled (default), the game's messages for the bookings and cancellations are dismissed once every step of Apply has worked, so they don't fill the next page. After a failure they are kept, so the next page shows the game's reason."
+                                            data-i18n-title="optTbBatchHideNotificationsTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_auto_reload" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_auto_reload" data-i18n="optTbBatchAutoReload">Reload the page when Apply is done</label>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="When enabled (default), the page reloads as soon as Apply is done and the box shows its summary. When disabled, the results stay on the page with a Reload button."
+                                            data-i18n-title="optTbBatchAutoReloadTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="option-group-title" data-i18n="optTbBatchGroupViews">Plan views</div>
+                            <p class="text-muted mb-2" data-i18n="optTbBatchViewsDescription">How the plan is shown. With all three
+                                off, the plan is shown as lists.</p>
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_view_route" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_view_route" data-i18n="optTbBatchViewRoute">Route strip: the cities and the trips between them</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_view_itinerary" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_view_itinerary" data-i18n="optTbBatchViewItinerary">Itinerary: the commitments and the trips, day by day</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_view_table" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_view_table" data-i18n="optTbBatchViewTable">Mark the changes in the schedule table</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="option-group-title" data-i18n="optTbBatchGroupPlanning">Planning</div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-3">
+                                    <label for="tb_batch_days" class="form-label">
+                                        <span data-i18n="optTbBatchDays">Days to plan (1&#8211;60)</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="How many days ahead the trips are planned. The trip to the first commitment after them is planned too."
+                                            data-i18n-title="optTbBatchDaysTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <input type="number" class="form-control form-control-sm" id="tb_batch_days" min="1" max="60">
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="tb_batch_strategy" class="form-label">
+                                        <span data-i18n="optTbBatchStrategy">Departure hour</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="Which of the hours a trip can leave at is booked: the earliest, the latest or the one in the middle."
+                                            data-i18n-title="optTbBatchStrategyTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <select class="form-select form-select-sm" id="tb_batch_strategy">
+                                        <option value="earliest" data-i18n="optTbBatchStrategyEarliest">Earliest</option>
+                                        <option value="latest" data-i18n="optTbBatchStrategyLatest">Latest</option>
+                                        <option value="middle" data-i18n="optTbBatchStrategyMiddle">Middle</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="tb_batch_min_after" class="form-label">
+                                        <span data-i18n="optTbBatchMinAfter">Hours after a commitment (0&#8211;12)</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="Minimum hours between the end of a commitment and the departure of the next trip."
+                                            data-i18n-title="optTbBatchMinAfterTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <input type="number" class="form-control form-control-sm" id="tb_batch_min_after" min="0" max="12">
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="tb_batch_min_before" class="form-label">
+                                        <span data-i18n="optTbBatchMinBefore">Hours before a commitment (0&#8211;12)</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="Minimum hours between the arrival of a trip and the start of the next commitment."
+                                            data-i18n-title="optTbBatchMinBeforeTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <input type="number" class="form-control form-control-sm" id="tb_batch_min_before" min="0" max="12">
+                                </div>
+                            </div>
+
+                            <div class="option-group-title" data-i18n="optTbBatchGroupAvoid">Departure hours to avoid</div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_avoid_enable" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_avoid_enable" data-i18n="optTbBatchAvoidEnable">Avoid departures in these hours</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label for="tb_batch_avoid_from" class="form-label">
+                                        <span data-i18n="optTbBatchAvoidFrom">From (included)</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="In the local time of the departure city. The hours can go past midnight, e.g. from 22:00 to 06:00."
+                                            data-i18n-title="optTbBatchAvoidTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <select class="form-select form-select-sm" id="tb_batch_avoid_from">
+                                        <option value="0">00:00</option>
+                                        <option value="1">01:00</option>
+                                        <option value="2">02:00</option>
+                                        <option value="3">03:00</option>
+                                        <option value="4">04:00</option>
+                                        <option value="5">05:00</option>
+                                        <option value="6">06:00</option>
+                                        <option value="7">07:00</option>
+                                        <option value="8">08:00</option>
+                                        <option value="9">09:00</option>
+                                        <option value="10">10:00</option>
+                                        <option value="11">11:00</option>
+                                        <option value="12">12:00</option>
+                                        <option value="13">13:00</option>
+                                        <option value="14">14:00</option>
+                                        <option value="15">15:00</option>
+                                        <option value="16">16:00</option>
+                                        <option value="17">17:00</option>
+                                        <option value="18">18:00</option>
+                                        <option value="19">19:00</option>
+                                        <option value="20">20:00</option>
+                                        <option value="21">21:00</option>
+                                        <option value="22">22:00</option>
+                                        <option value="23">23:00</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label for="tb_batch_avoid_to" class="form-label">
+                                        <span data-i18n="optTbBatchAvoidTo">To (excluded)</span>
+                                    </label>
+                                    <select class="form-select form-select-sm" id="tb_batch_avoid_to">
+                                        <option value="0">00:00</option>
+                                        <option value="1">01:00</option>
+                                        <option value="2">02:00</option>
+                                        <option value="3">03:00</option>
+                                        <option value="4">04:00</option>
+                                        <option value="5">05:00</option>
+                                        <option value="6">06:00</option>
+                                        <option value="7">07:00</option>
+                                        <option value="8">08:00</option>
+                                        <option value="9">09:00</option>
+                                        <option value="10">10:00</option>
+                                        <option value="11">11:00</option>
+                                        <option value="12">12:00</option>
+                                        <option value="13">13:00</option>
+                                        <option value="14">14:00</option>
+                                        <option value="15">15:00</option>
+                                        <option value="16">16:00</option>
+                                        <option value="17">17:00</option>
+                                        <option value="18">18:00</option>
+                                        <option value="19">19:00</option>
+                                        <option value="20">20:00</option>
+                                        <option value="21">21:00</option>
+                                        <option value="22">22:00</option>
+                                        <option value="23">23:00</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="option-group-title" data-i18n="optTbBatchGroupCommitments">Commitments</div>
+                            <p class="text-muted mb-2" data-i18n="optTbBatchCommitmentsDescription">Trips are planned around the commitments,
+                                and the band must be in their city. Shows and items of an unknown type always count; choose which other items
+                                count too.</p>
+                            <div class="row g-2">
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_commit_tv" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_commit_tv" data-i18n="optTbBatchCommitTv">TV shows</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_commit_jam" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_commit_jam" data-i18n="optTbBatchCommitJam">Jam sessions</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_commit_recording" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_commit_recording" data-i18n="optTbBatchCommitRecording">Recording sessions</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_commit_video" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_commit_video" data-i18n="optTbBatchCommitVideo">Video sessions</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_commit_release_party" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_commit_release_party" data-i18n="optTbBatchCommitReleaseParty">Release parties</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_commit_flight" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_commit_flight" data-i18n="optTbBatchCommitFlight">Flights (departures and arrivals)</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tb_batch_commit_manual" data-no-count>
+                                        <label class="form-check-label" for="tb_batch_commit_manual" data-i18n="optTbBatchCommitManual">Manual entries</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ── Developer (development builds only) ── -->
@@ -800,6 +1051,13 @@
                                         <input class="form-check-input" type="checkbox" id="achievement_db_builder">
                                         <label class="form-check-label" for="achievement_db_builder"
                                             data-i18n="optDevAchievementDbBuilder">Enable Achievement Database Builder</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tour_bus_routes_db_builder">
+                                        <label class="form-check-label" for="tour_bus_routes_db_builder"
+                                            data-i18n="optDevTourBusRoutesDbBuilder">Enable Tour Bus Routes Database Builder</label>
                                     </div>
                                 </div>
                                 <div class="col-12">

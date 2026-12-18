@@ -28,3 +28,6 @@ wrangler.local.toml
 .wrangler/
 .dev.vars
 node_modules/
+
+# Throwaway probe scripts used while developing (never committed)
+probes/

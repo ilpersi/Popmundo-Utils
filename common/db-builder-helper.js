@@ -1,6 +1,8 @@
 /**
  * Helpers shared by the developer-only database builders (features/item-category-db-builder.js,
- * features/achievement-db-builder.js): game language switching, page fetching and file download.
+ * features/achievement-db-builder.js, features/tour-bus-routes-db-builder.js): game language switching,
+ * page fetching and file download. The tour bus batch scheduler (features/bus-schedule-helper.js) uses the page
+ * fetching, the form selector and the UI helpers too.
  *
  * @class DbBuilderHelper
  */

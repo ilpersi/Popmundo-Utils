@@ -801,6 +801,174 @@
         "message": "Number of hours after the trigger event before the route is booked.",
         "description": "Tooltip for the hour range input"
     },
+    "optTbBatchTitle": {
+        "message": "Tour Bus Batch Scheduler",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: card title"
+    },
+    "optTbBatchDescription": {
+        "message": "Plans the tour bus trips between the commitments of the next days, from the band's Schedule page, and books them in one go. This feature only works for VIP accounts.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: description"
+    },
+    "optTbBatchEnable": {
+        "message": "Enable the batch scheduler",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch that shows the batch scheduler box"
+    },
+    "optTbBatchMode": {
+        "message": "Run mode",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the run mode select"
+    },
+    "optTbBatchModeTooltip": {
+        "message": "Preview shows what will be booked and cancelled before anything changes. Apply plans and applies with a single button.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the run mode select"
+    },
+    "optTbBatchModePreview": {
+        "message": "Preview first",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: run mode where the plan is shown before it is applied"
+    },
+    "optTbBatchModeApply": {
+        "message": "Apply directly",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: run mode where a single button plans and applies"
+    },
+    "optTbBatchHideNotifications": {
+        "message": "Hide the game notifications after Apply",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: dismiss the game notifications of the bookings and cancellations after Apply"
+    },
+    "optTbBatchHideNotificationsTooltip": {
+        "message": "When enabled (default), the game's messages for the bookings and cancellations are dismissed once every step of Apply has worked, so they don't fill the next page. After a failure they are kept, so the next page shows the game's reason.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the switch that dismisses the game notifications after Apply"
+    },
+    "optTbBatchAutoReload": {
+        "message": "Reload the page when Apply is done",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: reload the Schedule page when Apply is done"
+    },
+    "optTbBatchAutoReloadTooltip": {
+        "message": "When enabled (default), the page reloads as soon as Apply is done and the box shows its summary. When disabled, the results stay on the page with a Reload button.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the switch that reloads the page when Apply is done"
+    },
+    "optTbBatchGroupPlanning": {
+        "message": "Planning",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the planning options group"
+    },
+    "optTbBatchDays": {
+        "message": "Days to plan (1–60)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the number of days to plan"
+    },
+    "optTbBatchDaysTooltip": {
+        "message": "How many days ahead the trips are planned. The trip to the first commitment after them is planned too.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the number of days to plan"
+    },
+    "optTbBatchStrategy": {
+        "message": "Departure hour",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the select that picks the departure hour of each trip"
+    },
+    "optTbBatchStrategyTooltip": {
+        "message": "Which of the hours a trip can leave at is booked: the earliest, the latest or the one in the middle.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the departure hour select"
+    },
+    "optTbBatchStrategyEarliest": {
+        "message": "Earliest",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: departure hour choice: the earliest possible"
+    },
+    "optTbBatchStrategyLatest": {
+        "message": "Latest",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: departure hour choice: the latest possible"
+    },
+    "optTbBatchStrategyMiddle": {
+        "message": "Middle",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: departure hour choice: the one in the middle of the possible hours"
+    },
+    "optTbBatchMinAfter": {
+        "message": "Hours after a commitment (0–12)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the minimum hours between a commitment and the next departure"
+    },
+    "optTbBatchMinAfterTooltip": {
+        "message": "Minimum hours between the end of a commitment and the departure of the next trip.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the minimum hours after a commitment"
+    },
+    "optTbBatchMinBefore": {
+        "message": "Hours before a commitment (0–12)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: label of the minimum hours between an arrival and the next commitment"
+    },
+    "optTbBatchMinBeforeTooltip": {
+        "message": "Minimum hours between the arrival of a trip and the start of the next commitment.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the minimum hours before a commitment"
+    },
+    "optTbBatchGroupAvoid": {
+        "message": "Departure hours to avoid",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the group of the departure hours to avoid"
+    },
+    "optTbBatchAvoidEnable": {
+        "message": "Avoid departures in these hours",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch that turns on the departure hours to avoid"
+    },
+    "optTbBatchAvoidFrom": {
+        "message": "From (included)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: first hour to avoid (included)"
+    },
+    "optTbBatchAvoidTo": {
+        "message": "To (excluded)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: hour where the hours to avoid end (excluded)"
+    },
+    "optTbBatchAvoidTooltip": {
+        "message": "In the local time of the departure city. The hours can go past midnight, e.g. from 22:00 to 06:00.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: tooltip of the departure hours to avoid"
+    },
+    "optTbBatchGroupCommitments": {
+        "message": "Commitments",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the group of the schedule items that count as commitments"
+    },
+    "optTbBatchCommitmentsDescription": {
+        "message": "Trips are planned around the commitments, and the band must be in their city. Shows and items of an unknown type always count; choose which other items count too.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: description of the commitments group"
+    },
+    "optTbBatchCommitTv": {
+        "message": "TV shows",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: TV shows count as commitments"
+    },
+    "optTbBatchCommitJam": {
+        "message": "Jam sessions",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: jam sessions count as commitments"
+    },
+    "optTbBatchCommitRecording": {
+        "message": "Recording sessions",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: recording sessions count as commitments"
+    },
+    "optTbBatchCommitVideo": {
+        "message": "Video sessions",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: video sessions count as commitments"
+    },
+    "optTbBatchCommitReleaseParty": {
+        "message": "Release parties",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: release parties count as commitments"
+    },
+    "optTbBatchCommitFlight": {
+        "message": "Flights (departures and arrivals)",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: flight departures and arrivals count as commitments"
+    },
+    "optTbBatchCommitManual": {
+        "message": "Manual entries",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch: manual schedule entries count as commitments"
+    },
+    "optTbBatchGroupViews": {
+        "message": "Plan views",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: title of the group of the views that show the plan"
+    },
+    "optTbBatchViewsDescription": {
+        "message": "How the plan is shown. With all three off, the plan is shown as lists.",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: description of the plan views group"
+    },
+    "optTbBatchViewRoute": {
+        "message": "Route strip: the cities and the trips between them",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch of the route strip view"
+    },
+    "optTbBatchViewItinerary": {
+        "message": "Itinerary: the commitments and the trips, day by day",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch of the itinerary view"
+    },
+    "optTbBatchViewTable": {
+        "message": "Mark the changes in the schedule table",
+        "description": "Options page, Tour Bus Helper tab, Batch Scheduler card: switch of the view that marks the plan in the schedule table of the page"
+    },
     "navDeveloper": {
         "message": "Developer",
         "description": "Sidebar navigation label for the Developer section (shown in development builds or with ?debug=true)"
@@ -828,6 +996,10 @@
     "optDevAchievementDbBuilder": {
         "message": "Enable Achievement Database Builder",
         "description": "Label for the checkbox that shows the Achievement Database Builder box in the character achievements page"
+    },
+    "optDevTourBusRoutesDbBuilder": {
+        "message": "Enable Tour Bus Routes Database Builder",
+        "description": "Label for the checkbox that shows the Tour Bus Routes Database Builder box in the artist schedule page"
     },
     "optDevExportInteractionNames": {
         "message": "Export collected interaction names",
@@ -1556,6 +1728,678 @@
                 "example": "20:00"
             }
         }
+    },
+    "tbBatchTitle": {
+        "message": "Tour Bus Batch Scheduler",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title"
+    },
+    "tbBatchInfo": {
+        "message": "Plans the tour bus trips between the band's commitments of the next $DAYS$ days, with the route durations of the band's vehicle. Every transport leaving in that time that is not part of the plan is cancelled, whoever booked it.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: explanation at the top of the box",
+        "placeholders": {
+            "days": {
+                "content": "$1",
+                "example": "14"
+            }
+        }
+    },
+    "tbBatchInfoPreview": {
+        "message": "Plan shows the changes: nothing is booked or cancelled until you press Apply.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: explanation of the preview run mode, after the box explanation"
+    },
+    "tbBatchInfoApply": {
+        "message": "Plan and apply books and cancels the transports right away: the options can make it preview them first.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: explanation of the apply run mode, after the box explanation"
+    },
+    "tbBatchPlan": {
+        "message": "Plan",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that plans the trips without changing anything"
+    },
+    "tbBatchApply": {
+        "message": "Apply",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that books and cancels the transports of the plan"
+    },
+    "tbBatchPlanAndApply": {
+        "message": "Plan and apply",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that plans the trips and books and cancels the transports at once"
+    },
+    "tbBatchReload": {
+        "message": "Reload the page",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that reloads the page after the plan was applied"
+    },
+    "tbBatchPageLost": {
+        "message": "The game did not answer with the Schedule page: you may have been logged out.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the game answers with something else than the Schedule page"
+    },
+    "tbBatchDateFormat": {
+        "message": "The dates of this page can't be read ($ERROR$): try another Formatting Country in the game's language settings.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the dates of the Schedule page are in a format it cannot read",
+        "placeholders": {
+            "error": {
+                "content": "$1",
+                "example": "Unknown date format"
+            }
+        }
+    },
+    "tbBatchReadingSchedule": {
+        "message": "Reading the schedule...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the schedule is read"
+    },
+    "tbBatchReadingVehicle": {
+        "message": "Reading the band's vehicle...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the band vehicle is read from its Transport page"
+    },
+    "tbBatchReadingTime": {
+        "message": "Reading the local time of $CITY$...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the local time is read from a City page",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Johannesburg"
+            }
+        }
+    },
+    "tbBatchNoVehicle": {
+        "message": "The band's vehicle and its city can't be read from its Transport page.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the band vehicle cannot be read"
+    },
+    "tbBatchNoSpeedTable": {
+        "message": "There are no route durations for a vehicle that goes $SPEED$ km/h ($VEHICLE$): nothing can be planned.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when there are no route durations for the speed of the band vehicle",
+        "placeholders": {
+            "speed": {
+                "content": "$1",
+                "example": "750"
+            },
+            "vehicle": {
+                "content": "$2",
+                "example": "Bowing 666 Private Jet"
+            }
+        }
+    },
+    "tbBatchEmptySchedule": {
+        "message": "The schedule is empty: there is nothing to plan.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the schedule has no rows"
+    },
+    "tbBatchNoTime": {
+        "message": "The local time of $CITY$ can't be read from its City page.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: error shown when the local time cannot be read from a City page",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Johannesburg"
+            }
+        }
+    },
+    "tbBatchWarnAutoMove": {
+        "message": "Automatic Transport Movement is Activated in the band's preferences: the game can move the vehicle on its own and upset the plan.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: warning shown when the Automatic Transport Movement band preference is Activated"
+    },
+    "tbBatchSetInactive": {
+        "message": "Set to Inactive",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: button that sets the Automatic Transport Movement band preference to Inactive"
+    },
+    "tbBatchAutoMoveInactive": {
+        "message": "Automatic Transport Movement is now Inactive.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the Automatic Transport Movement band preference was set to Inactive"
+    },
+    "tbBatchAutoMoveFailed": {
+        "message": "Automatic Transport Movement could not be set to Inactive: change it in the band's preferences.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the Automatic Transport Movement band preference could not be set to Inactive"
+    },
+    "tbBatchPlanned": {
+        "message": "Plan ready: $BOOK$ to book, $CANCEL$ to cancel, $KEEP$ to keep, $FLAGS$ gaps without a trip.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status when a plan is ready",
+        "placeholders": {
+            "book": {
+                "content": "$1",
+                "example": "5"
+            },
+            "cancel": {
+                "content": "$2",
+                "example": "2"
+            },
+            "keep": {
+                "content": "$3",
+                "example": "1"
+            },
+            "flags": {
+                "content": "$4",
+                "example": "0"
+            }
+        }
+    },
+    "tbBatchNothingToChange": {
+        "message": "Nothing to book or cancel: the booked transports already follow the plan.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status when the plan books and cancels nothing"
+    },
+    "tbBatchStepCancel": {
+        "message": "$STEP$/$TOTAL$: cancelling $FROM$ → $TO$, leaving $DATE$...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while a transport is cancelled",
+        "placeholders": {
+            "step": {
+                "content": "$1",
+                "example": "1"
+            },
+            "total": {
+                "content": "$2",
+                "example": "6"
+            },
+            "from": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$4",
+                "example": "Cairo"
+            },
+            "date": {
+                "content": "$5",
+                "example": "19/12/2026, 08:00"
+            }
+        }
+    },
+    "tbBatchStepBook": {
+        "message": "$STEP$/$TOTAL$: booking $FROM$ → $TO$, leaving $DATE$...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while a transport is booked",
+        "placeholders": {
+            "step": {
+                "content": "$1",
+                "example": "3"
+            },
+            "total": {
+                "content": "$2",
+                "example": "6"
+            },
+            "from": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$4",
+                "example": "Cairo"
+            },
+            "date": {
+                "content": "$5",
+                "example": "19/12/2026, 08:00"
+            }
+        }
+    },
+    "tbBatchResultMissing": {
+        "message": "Not in the schedule anymore",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a transport to cancel that is not in the schedule anymore"
+    },
+    "tbBatchResultCancelled": {
+        "message": "Cancelled",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a cancelled transport"
+    },
+    "tbBatchResultNotCancelled": {
+        "message": "Not cancelled",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a transport still in the schedule after its cancellation"
+    },
+    "tbBatchResultBooked": {
+        "message": "Booked",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport"
+    },
+    "tbBatchResultRefused": {
+        "message": "Refused by the game",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a transport the game did not book"
+    },
+    "tbBatchVerifying": {
+        "message": "Checking the arrivals...",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the arrivals of the booked transports are checked"
+    },
+    "tbBatchResultNotFoundAfter": {
+        "message": "Booked, but missing when checked",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport missing from the schedule when the arrivals are checked"
+    },
+    "tbBatchResultArrivalMismatch": {
+        "message": "Booked, arrives $ACTUAL$ instead of $EXPECTED$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport that arrives at another time than planned",
+        "placeholders": {
+            "actual": {
+                "content": "$1",
+                "example": "19/12/2026, 15:00"
+            },
+            "expected": {
+                "content": "$2",
+                "example": "19/12/2026, 14:00"
+            }
+        }
+    },
+    "tbBatchResultArrivalOk": {
+        "message": "Booked, arrival checked",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport that arrives as planned"
+    },
+    "tbBatchApplied": {
+        "message": "Done: $BOOKED$ booked, $CANCELLED$ cancelled, $FAILED$ failed.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status when the plan was applied",
+        "placeholders": {
+            "booked": {
+                "content": "$1",
+                "example": "5"
+            },
+            "cancelled": {
+                "content": "$2",
+                "example": "2"
+            },
+            "failed": {
+                "content": "$3",
+                "example": "0"
+            }
+        }
+    },
+    "tbBatchMismatches": {
+        "message": "$COUNT$ arrivals differ from the plan: check them in the schedule.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: added to the applied status when some arrivals differ from the plan",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tbBatchHours": {
+        "message": "$HOURS$ h",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: a duration in hours",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "6"
+            }
+        }
+    },
+    "tbBatchCommitment": {
+        "message": "$NAME$ ($DATE$)",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: a commitment: its name and its date and time",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Live at the Stadium"
+            },
+            "date": {
+                "content": "$2",
+                "example": "18/12/2026, 16:00"
+            }
+        }
+    },
+    "tbBatchResultNotDone": {
+        "message": "Not done",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a step that was not done because of an error"
+    },
+    "tbBatchResultKept": {
+        "message": "Kept",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: result of a booked transport that follows the plan"
+    },
+    "tbBatchReplaces": {
+        "message": "replaces the one leaving $DATE$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: added to a transport to book that replaces one to cancel between the same cities",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "19/12/2026, 08:00"
+            }
+        }
+    },
+    "tbBatchSummary": {
+        "message": "Vehicle: $VEHICLE$, $SPEED$ km/h, available in $CITY$ from $DATE$. Commitments in the next $DAYS$ days and the first one after them: $COUNT$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: first line of a plan",
+        "placeholders": {
+            "vehicle": {
+                "content": "$1",
+                "example": "Bowing 666 Private Jet"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "750"
+            },
+            "city": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "date": {
+                "content": "$4",
+                "example": "18/12/2026, 04:00"
+            },
+            "days": {
+                "content": "$5",
+                "example": "14"
+            },
+            "count": {
+                "content": "$6",
+                "example": "12"
+            }
+        }
+    },
+    "tbBatchTravelling": {
+        "message": "The vehicle is travelling: it arrives in $CITY$ on $DATE$, and the plan starts from there.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the vehicle is travelling: the plan starts where and when it arrives",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Cairo"
+            },
+            "date": {
+                "content": "$2",
+                "example": "18/12/2026, 09:00"
+            }
+        }
+    },
+    "tbBatchWarnUnknownType": {
+        "message": "Schedule item of an unknown type, counted as a commitment: $ITEM$ in $CITY$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: warning about a schedule item of an unknown type",
+        "placeholders": {
+            "item": {
+                "content": "$1",
+                "example": "Party (20/12/2026, 21:00)"
+            },
+            "city": {
+                "content": "$2",
+                "example": "Cairo"
+            }
+        }
+    },
+    "tbBatchSectionBook": {
+        "message": "To book",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the transports to book"
+    },
+    "tbBatchSectionCancel": {
+        "message": "To cancel",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the transports to cancel"
+    },
+    "tbBatchSectionKeep": {
+        "message": "To keep",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the booked transports that follow the plan"
+    },
+    "tbBatchSectionFlags": {
+        "message": "Gaps without a trip",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the list of the commitments that no trip can reach"
+    },
+    "tbBatchNone": {
+        "message": "None.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown by an empty list"
+    },
+    "tbBatchReasonNotFeasible": {
+        "message": "the trip takes $HOURS$ h and no departure hour fits the options",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: no departure hour fits",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "6"
+            }
+        }
+    },
+    "tbBatchReasonRouteUnknown": {
+        "message": "the route has no duration for $SPEED$ km/h",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the route has no duration",
+        "placeholders": {
+            "speed": {
+                "content": "$1",
+                "example": "750"
+            }
+        }
+    },
+    "tbBatchReasonRouteRefused": {
+        "message": "the game refused this route when the durations were measured",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the game refused the route when it was measured"
+    },
+    "tbBatchReasonNoOffset": {
+        "message": "the local time of $CITY$ is unknown",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the local time of the departure city is unknown",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Cairo"
+            }
+        }
+    },
+    "tbBatchReasonDateNotOffered": {
+        "message": "it would leave $DATE$, a date the booking form does not offer yet",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: why a gap has no trip: the booking form does not offer its departure date yet",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "20/02/2027, 08:00"
+            }
+        }
+    },
+    "tbBatchGap": {
+        "message": "$FROM$ → $TO$, between $AFTER$ and $BEFORE$: $REASON$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: a gap between two commitments without a trip, and why",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Cairo"
+            },
+            "after": {
+                "content": "$3",
+                "example": "Live at the Stadium (18/12/2026, 16:00)"
+            },
+            "before": {
+                "content": "$4",
+                "example": "Live at the Pyramids (19/12/2026, 16:00)"
+            },
+            "reason": {
+                "content": "$5",
+                "example": "the route has no duration for 750 km/h"
+            }
+        }
+    },
+    "tbBatchGapFirst": {
+        "message": "$FROM$ → $TO$, before $BEFORE$: $REASON$.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: the first trip, from where the vehicle is, that cannot be planned, and why",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Cairo"
+            },
+            "before": {
+                "content": "$3",
+                "example": "Live at the Pyramids (19/12/2026, 16:00)"
+            },
+            "reason": {
+                "content": "$4",
+                "example": "the route has no duration for 750 km/h"
+            }
+        }
+    },
+    "tbBatchColumnFrom": {
+        "message": "From",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: departure city"
+    },
+    "tbBatchColumnDeparture": {
+        "message": "Leaves",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: departure date and time"
+    },
+    "tbBatchColumnTo": {
+        "message": "To",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: arrival city"
+    },
+    "tbBatchColumnArrival": {
+        "message": "Arrives",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: arrival date and time"
+    },
+    "tbBatchColumnDuration": {
+        "message": "Duration",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: trip duration"
+    },
+    "tbBatchColumnResult": {
+        "message": "Result",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: column header: what happened when the plan was applied"
+    },
+    "tbBatchClearingNotifications": {
+        "message": "Hiding the game notifications…",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status while the game notifications of the bookings and cancellations are dismissed"
+    },
+    "tbBatchLastApply": {
+        "message": "Last Apply: $SUMMARY$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: status after the automatic reload: the summary of the Apply that ran before it",
+        "placeholders": {
+            "summary": {
+                "content": "$1",
+                "example": "Done: 13 booked, 0 cancelled, 0 failed."
+            }
+        }
+    },
+    "tbBatchBadgeBook": {
+        "message": "Book",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a transport to book"
+    },
+    "tbBatchBadgeCancel": {
+        "message": "Cancel",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a transport to cancel"
+    },
+    "tbBatchBadgeKeep": {
+        "message": "Keep",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a booked transport that follows the plan"
+    },
+    "tbBatchBadgeGap": {
+        "message": "Gap",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: tag of a gap between commitments that no trip can fill"
+    },
+    "tbBatchCountBook": {
+        "message": "$COUNT$ to book",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the transports to book",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "5"
+            }
+        }
+    },
+    "tbBatchCountCancel": {
+        "message": "$COUNT$ to cancel",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the transports to cancel",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            }
+        }
+    },
+    "tbBatchCountKeep": {
+        "message": "$COUNT$ to keep",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the booked transports that follow the plan",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tbBatchCountGap": {
+        "message": "$COUNT$ gaps without a trip",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: count of the gaps without a trip",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "0"
+            }
+        }
+    },
+    "tbBatchRouteHeading": {
+        "message": "Route",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the route strip view"
+    },
+    "tbBatchItineraryHeading": {
+        "message": "Itinerary",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: title of the itinerary view"
+    },
+    "tbBatchRouteVehicle": {
+        "message": "vehicle here from $DATE$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: route strip, first stop: where the vehicle is and from when it can leave",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "18/12/2026, 04:00"
+            }
+        }
+    },
+    "tbBatchRouteArrives": {
+        "message": "vehicle arrives $DATE$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: route strip, first stop: where and when the travelling vehicle arrives",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "18/12/2026, 09:00"
+            }
+        }
+    },
+    "tbBatchRouteMore": {
+        "message": "$DATE$ and $COUNT$ more",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: route strip: a stop with several commitments, the date of the first one and how many more",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "18/12/2026, 16:00"
+            },
+            "count": {
+                "content": "$2",
+                "example": "2"
+            }
+        }
+    },
+    "tbBatchItinCommitment": {
+        "message": "$NAME$ in $CITY$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: itinerary: a commitment, its name and its city",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Live at the Stadium"
+            },
+            "city": {
+                "content": "$2",
+                "example": "Johannesburg"
+            }
+        }
+    },
+    "tbBatchItinTrip": {
+        "message": "$FROM$ → $TO$, arrives $ARRIVAL$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: itinerary: a trip and its arrival, in the local time of the arrival city",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Rio de Janeiro"
+            },
+            "arrival": {
+                "content": "$3",
+                "example": "17:00"
+            }
+        }
+    },
+    "tbBatchItinGap": {
+        "message": "$FROM$ → $TO$: $REASON$",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: itinerary: a gap without a trip, and why",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "São Paulo"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Buenos Aires"
+            },
+            "reason": {
+                "content": "$3",
+                "example": "the route has no duration for 750 km/h"
+            }
+        }
+    },
+    "tbBatchTableMarked": {
+        "message": "The changes are also marked in the schedule table below.",
+        "description": "Tour bus batch scheduler box of the Artist Schedule page: shown when the plan is also marked in the schedule table of the page"
     },
     "misPickItemsPlaceholder": {
         "message": "If you want to offer multiple items, click here and select them from the list.",
@@ -2711,5 +3555,369 @@
     "achievementDbBuilderGameNone": {
         "message": "game not detected",
         "description": "Shown by the achievement database builder instead of the game name when the game of the character cannot be detected"
+    },
+    "tourBusRoutesDbBuilderTitle": {
+        "message": "Tour Bus Routes Database Builder (developer)",
+        "description": "Title of the developer-only box of the Artist Schedule page that measures the duration of every tour bus route"
+    },
+    "tourBusRoutesDbBuilderInfo": {
+        "message": "Measures how many hours every route takes with the band's vehicle: for each checked departure city and every other city, a test transport is booked at the crawl slot, read from the schedule and cancelled at once. The durations are saved by vehicle speed. The progress is saved as the crawl goes: Start resumes an interrupted crawl. A full crawl takes more than an hour.",
+        "description": "Explanation shown at the top of the tour bus routes database builder box"
+    },
+    "tourBusRoutesDbBuilderDepartures": {
+        "message": "Departure cities",
+        "description": "Title of the departure city checklist of the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderCheckAll": {
+        "message": "Check all",
+        "description": "Button of the tour bus routes database builder that checks every departure city"
+    },
+    "tourBusRoutesDbBuilderCheckNone": {
+        "message": "Uncheck all",
+        "description": "Button of the tour bus routes database builder that unchecks every departure city"
+    },
+    "tourBusRoutesDbBuilderSlot": {
+        "message": "Crawl slot (departure city local time)",
+        "description": "Title of the date and hour selects of the tour bus routes database builder: when the test transports leave"
+    },
+    "tourBusRoutesDbBuilderSlotFree": {
+        "message": "Free: no schedule item between 26 hours before and 36 hours after this slot.",
+        "description": "Shown by the tour bus routes database builder when no schedule item can clash with the test transports"
+    },
+    "tourBusRoutesDbBuilderSlotBusy": {
+        "message": "Not free: $COUNT$ schedule items fall between 26 hours before and 36 hours after this slot. A crawl can still start.",
+        "description": "Shown by the tour bus routes database builder when some schedule items can clash with the test transports",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderNoFreeSlot": {
+        "message": "No free slot was found on the dates the game offers: choose one by hand.",
+        "description": "Shown by the tour bus routes database builder when none of the dates offered by the game has a free slot"
+    },
+    "tourBusRoutesDbBuilderSlotExpired": {
+        "message": "The slot of the saved progress ($SLOT$) is no longer offered by the game: discard the saved progress to start a new crawl.",
+        "description": "Shown by the tour bus routes database builder when the booking form no longer offers the date of the saved crawl slot",
+        "placeholders": {
+            "slot": {
+                "content": "$1",
+                "example": "2027-02-15 00:00"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderDateFormat": {
+        "message": "The dates of this page can't be read ($ERROR$): try another Formatting Country in the game's language settings.",
+        "description": "Shown by the tour bus routes database builder when the dates of the Schedule page are in a format it cannot read",
+        "placeholders": {
+            "error": {
+                "content": "$1",
+                "example": "Unknown date format"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderMerge": {
+        "message": "Merge with existing data",
+        "description": "Checkbox of the tour bus routes database builder: the downloaded file keeps the existing routes, overridden by the crawled ones"
+    },
+    "tourBusRoutesDbBuilderStart": {
+        "message": "Start",
+        "description": "Button that starts (or resumes) a crawl of the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderStop": {
+        "message": "Stop",
+        "description": "Button that stops a crawl of the tour bus routes database builder after the current route"
+    },
+    "tourBusRoutesDbBuilderDownload": {
+        "message": "Download database file",
+        "description": "Button that downloads the generated tour bus routes data as a JavaScript file"
+    },
+    "tourBusRoutesDbBuilderStopping": {
+        "message": "Stopping after the current route...",
+        "description": "Shown when the tour bus routes database builder was asked to stop and is finishing the current route"
+    },
+    "tourBusRoutesDbBuilderStopped": {
+        "message": "The crawl was stopped: Start resumes it.",
+        "description": "Shown when a crawl of the tour bus routes database builder was stopped before the end"
+    },
+    "tourBusRoutesDbBuilderReadingVehicle": {
+        "message": "Reading the band's vehicle...",
+        "description": "Shown while the tour bus routes database builder reads the band vehicle from its Transport page"
+    },
+    "tourBusRoutesDbBuilderNoVehicle": {
+        "message": "The speed of the band's vehicle can't be read from its Transport page.",
+        "description": "Shown when the tour bus routes database builder cannot read the speed of the band vehicle"
+    },
+    "tourBusRoutesDbBuilderSpeedMismatch": {
+        "message": "The saved progress was crawled at $SAVED$ km/h, but this band's vehicle goes $SPEED$ km/h: they can't be mixed. Download the saved results if you need them, then discard the saved progress.",
+        "description": "Shown when the band vehicle speed differs from the speed of the saved crawl progress",
+        "placeholders": {
+            "saved": {
+                "content": "$1",
+                "example": "750"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "900"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderSaved": {
+        "message": "Saved progress: $DONE$ routes at $SPEED$ km/h ($VEHICLE$), slot $SLOT$, started on $DATE$.",
+        "description": "Describes the saved crawl progress of the tour bus routes database builder",
+        "placeholders": {
+            "done": {
+                "content": "$1",
+                "example": "120"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "750"
+            },
+            "vehicle": {
+                "content": "$3",
+                "example": "Bowing 666 Private Jet"
+            },
+            "slot": {
+                "content": "$4",
+                "example": "2027-02-15 00:00"
+            },
+            "date": {
+                "content": "$5",
+                "example": "2026-12-17"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderSavedFinished": {
+        "message": "Crawl finished: all the $DONE$ routes at $SPEED$ km/h ($VEHICLE$), slot $SLOT$, started on $DATE$.",
+        "description": "Describes the saved crawl progress of the tour bus routes database builder when every route is crawled",
+        "placeholders": {
+            "done": {
+                "content": "$1",
+                "example": "120"
+            },
+            "speed": {
+                "content": "$2",
+                "example": "750"
+            },
+            "vehicle": {
+                "content": "$3",
+                "example": "Bowing 666 Private Jet"
+            },
+            "slot": {
+                "content": "$4",
+                "example": "2027-02-15 00:00"
+            },
+            "date": {
+                "content": "$5",
+                "example": "2026-12-17"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderDiscard": {
+        "message": "Discard saved progress",
+        "description": "Button that deletes the saved crawl progress of the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderDiscarded": {
+        "message": "Saved progress discarded.",
+        "description": "Shown when the saved crawl progress of the tour bus routes database builder was deleted"
+    },
+    "tourBusRoutesDbBuilderNoneChecked": {
+        "message": "Check at least one departure city.",
+        "description": "Shown when a crawl of the tour bus routes database builder is started without any departure city checked"
+    },
+    "tourBusRoutesDbBuilderNothingToDo": {
+        "message": "All the routes of the checked cities are already crawled.",
+        "description": "Shown when every route of the checked departure cities is already in the saved crawl progress"
+    },
+    "tourBusRoutesDbBuilderProgress": {
+        "message": "Route $INDEX$ of $TOTAL$: $FROM$ → $TO$ ($RESULT$)",
+        "description": "Status line of the tour bus routes database builder for the route being crawled; the result is a duration, \"not available\" or an error",
+        "placeholders": {
+            "index": {
+                "content": "$1",
+                "example": "123"
+            },
+            "total": {
+                "content": "$2",
+                "example": "2,352"
+            },
+            "from": {
+                "content": "$3",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$4",
+                "example": "Rio de Janeiro"
+            },
+            "result": {
+                "content": "$5",
+                "example": "3 h"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderHours": {
+        "message": "$HOURS$ h",
+        "description": "Duration of a tour bus route in hours, shown by the tour bus routes database builder",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderNotAvailable": {
+        "message": "not available",
+        "description": "Result of a tour bus route that the game refused to book"
+    },
+    "tourBusRoutesDbBuilderUnexpectedRows": {
+        "message": "not available: unexpected schedule rows",
+        "description": "Result of a tour bus route whose booking added schedule rows that do not match the test transport"
+    },
+    "tourBusRoutesDbBuilderNoDelete": {
+        "message": "not available: the test booking has no Delete button",
+        "description": "Result of a tour bus route whose test transport has no Delete button, so it was not cancelled"
+    },
+    "tourBusRoutesDbBuilderNotCancelled": {
+        "message": "not available: the test booking was not cancelled",
+        "description": "Result of a tour bus route whose test transport is still in the schedule after the cancellation"
+    },
+    "tourBusRoutesDbBuilderMismatch": {
+        "message": "duration column: $HOURS$ h",
+        "description": "Added to the duration of a tour bus route when the duration column of the schedule says something else",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderEstimate": {
+        "message": "About $MINUTES$ minutes left ($SECONDS$ seconds per route).",
+        "description": "Time left estimate of the tour bus routes database builder, from the average time per route",
+        "placeholders": {
+            "minutes": {
+                "content": "$1",
+                "example": "75"
+            },
+            "seconds": {
+                "content": "$2",
+                "example": "2.4"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderFinished": {
+        "message": "Crawled $CRAWLED$ routes in this run: $DONE$ of the $TOTAL$ routes of the checked cities are done.",
+        "description": "Shown when a crawl of the tour bus routes database builder ends",
+        "placeholders": {
+            "crawled": {
+                "content": "$1",
+                "example": "48"
+            },
+            "done": {
+                "content": "$2",
+                "example": "96"
+            },
+            "total": {
+                "content": "$3",
+                "example": "2,352"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderFailedRoutes": {
+        "message": "$COUNT$ routes are recorded as not available: $LIST$",
+        "description": "Lists the routes recorded as not available by a crawl of the tour bus routes database builder",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            },
+            "list": {
+                "content": "$2",
+                "example": "Johannesburg → Antalya (not available)"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderMismatches": {
+        "message": "$COUNT$ durations differ from the duration column of the schedule: $LIST$",
+        "description": "Lists the routes whose measured duration differs from the duration column of the schedule",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            },
+            "list": {
+                "content": "$2",
+                "example": "Johannesburg → Rio de Janeiro (3 h, duration column: 4 h)"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderLeftoverInfo": {
+        "message": "These test bookings may still be in the schedule (a crawl was interrupted, or a cancellation failed). Cancel them before starting a crawl:",
+        "description": "Shown above the list of the test transports that may have been left in the schedule by the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderLeftover": {
+        "message": "$FROM$ → $TO$, $SLOT$ (artist $ARTIST$)",
+        "description": "Describes a test transport that may have been left in the schedule by the tour bus routes database builder",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "Johannesburg"
+            },
+            "to": {
+                "content": "$2",
+                "example": "Rio de Janeiro"
+            },
+            "slot": {
+                "content": "$3",
+                "example": "2027-02-15 00:00"
+            },
+            "artist": {
+                "content": "$4",
+                "example": "2759578"
+            }
+        }
+    },
+    "tourBusRoutesDbBuilderCancelLeftover": {
+        "message": "Cancel leftover test booking",
+        "description": "Button that cancels a test transport left in the schedule by the tour bus routes database builder"
+    },
+    "tourBusRoutesDbBuilderLeftoverCancelled": {
+        "message": "The test booking was cancelled.",
+        "description": "Shown when a leftover test transport of the tour bus routes database builder was cancelled"
+    },
+    "tourBusRoutesDbBuilderLeftoverNotFound": {
+        "message": "That test booking is not in the schedule: there is nothing to cancel.",
+        "description": "Shown when a leftover test transport of the tour bus routes database builder is not in the schedule anymore"
+    },
+    "tourBusRoutesDbBuilderLeftoverUnclear": {
+        "message": "The test booking can't be told apart in the schedule: cancel it by hand from the schedule table, then press this button again.",
+        "description": "Shown when the rows of a leftover test transport of the tour bus routes database builder cannot be told apart in the schedule"
+    },
+    "tourBusRoutesDbBuilderLeftoverFailed": {
+        "message": "The test booking could not be cancelled: try again, or cancel it by hand from the schedule table.",
+        "description": "Shown when a leftover test transport of the tour bus routes database builder could not be cancelled"
+    },
+    "tourBusRoutesDbBuilderLeftoversFirst": {
+        "message": "Cancel the leftover test bookings first.",
+        "description": "Shown when a crawl of the tour bus routes database builder is started while leftover test transports are listed"
+    },
+    "tourBusRoutesDbBuilderPageLost": {
+        "message": "The game did not return the Schedule page (logged out?). Pending test bookings stay listed in this box.",
+        "description": "Shown when the game answers the tour bus routes database builder with something else than the Schedule page"
+    },
+    "tourBusRoutesDbBuilderColumnDeparture": {
+        "message": "Departure",
+        "description": "Column header of the live table of the tour bus routes database builder: departure city"
+    },
+    "tourBusRoutesDbBuilderColumnArrival": {
+        "message": "Arrival",
+        "description": "Column header of the live table of the tour bus routes database builder: arrival city"
+    },
+    "tourBusRoutesDbBuilderColumnDuration": {
+        "message": "Duration",
+        "description": "Column header of the live table of the tour bus routes database builder: duration, \"not available\" or the error"
     }
 }

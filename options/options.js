@@ -67,6 +67,29 @@ const optionDetails = [
     { 'name': 'tb_book_after', 'default': 'previous_event', 'save_cb': saveSelect, 'load_cb': loadSelect },
     { 'name': 'tb_hour_range', 'default': 2, 'save_cb': saveInteger, 'load_cb': loadInteger },
 
+    // tour bus batch scheduler options (the content script keeps the numbers in their ranges)
+    { 'name': 'tb_batch_enable', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_mode', 'default': 'preview', 'save_cb': saveSelect, 'load_cb': loadSelect },
+    { 'name': 'tb_batch_days', 'default': 14, 'save_cb': saveInteger, 'load_cb': loadInteger },
+    { 'name': 'tb_batch_strategy', 'default': 'earliest', 'save_cb': saveSelect, 'load_cb': loadSelect },
+    { 'name': 'tb_batch_min_after', 'default': 2, 'save_cb': saveInteger, 'load_cb': loadInteger },
+    { 'name': 'tb_batch_min_before', 'default': 1, 'save_cb': saveInteger, 'load_cb': loadInteger },
+    { 'name': 'tb_batch_avoid_enable', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_avoid_from', 'default': 0, 'save_cb': saveInteger, 'load_cb': loadInteger },
+    { 'name': 'tb_batch_avoid_to', 'default': 6, 'save_cb': saveInteger, 'load_cb': loadInteger },
+    { 'name': 'tb_batch_commit_tv', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_commit_jam', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_commit_recording', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_commit_video', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_commit_release_party', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_commit_flight', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_commit_manual', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_view_route', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_view_itinerary', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_view_table', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_hide_notifications', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tb_batch_auto_reload', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+
     // call all options
     { 'name': 'call_all_friends_enable', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'call_all_hide_notifications', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
@@ -152,6 +175,7 @@ const optionDetails = [
     { 'name': 'log_level', 'default': 3, 'save_cb': saveInteger, 'load_cb': loadInteger },
     { 'name': 'item_category_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'achievement_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tour_bus_routes_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
 ]
 
 /**

@@ -167,6 +167,14 @@ Fills in tour bus routes automatically based on your artist's schedule *(VIP acc
 
 - Analyses your existing schedule to suggest the next booking.
 - Configurable: trigger after your previous event or your previous show, and set how many hours before it should book.
+- **Batch scheduler**: a box on the band's Schedule page plans the tour bus trips between the commitments of the next days (14 by default) and books them in one go, with the measured duration of every route for the band's vehicle.
+  - Commitments are the shows, plus the schedule items you choose: TV shows, jam, recording and video sessions, release parties, flights and manual entries.
+  - Each trip leaves at the earliest, latest or middle hour that keeps the minimum hours you set after the previous commitment and before the next one, and can avoid some departure hours (in the departure city's local time).
+  - Transports already booked that follow the plan are kept; every other transport leaving in the planned days is cancelled. Trips that cannot fit are listed with the reason.
+  - Preview first (the default) lists what will be booked and cancelled before you press Apply, or plan and apply with a single button.
+  - The plan is shown as a route strip of the cities and as a day-by-day itinerary, with coloured Book, Cancel, Keep and Gap tags; it can also be marked inside the schedule table itself. Each view can be turned on or off in the options.
+  - When Apply is done the page reloads by itself and shows a summary, and the game's notifications for the bookings are dismissed when every step worked. Both can be turned off in the options.
+  - Warns when the band's Automatic Transport Movement preference is on, with a button to turn it off.
 
 ---
 

@@ -283,6 +283,10 @@
                 "https://*.popmundo.com/World/Popmundo.aspx/Artist/Schedule/*"
             ],
             "js": [
+                "common/db-builder-helper.js",
+                "features/bus-schedule-helper-data.js",
+                "features/tour-bus-routes-db-builder.js",
+                "common/notifications.js",
                 "features/bus-schedule-helper.js"
             ]
         },
