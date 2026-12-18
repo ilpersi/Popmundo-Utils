@@ -1,0 +1,89 @@
+---
+title: Hatırlatıcılar
+description: Popmundo günleri ve haftanın günleri için hatırlatıcılar, ayrıca bir eşya yeniden kullanılabildiğinde bildirimler.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Hatırlatıcılar, seçtiğiniz günlerde karakterinizin ana sayfasında bir mesaj gösterir: Popmundo yılının bir günü ya da
+haftanın bir günü. Aynı sayfa, kullandığınız bir eşyanın yeniden kullanılmaya hazır olduğunu da size bildirir.
+
+## Hatırlatıcılar nerede görünür
+
+Hatırlatıcılar, karakterinizin ana sayfasının (**Karakter**) üstündeki oyun bildirim alanında görünür. Her hatırlatıcı
+*Bugün Y. yılın D. günü.* ile başlar ve bir **Bildirimi Kapat** bağlantısıyla biter.
+
+{/* PHASE 2 IMAGE: a reminder and an item-ready notification on the Character page. */}
+
+- **Bildirimi Kapat**, o hatırlatıcıyı günün geri kalanında gizler. Günü bir sonraki gelişinde geri gelir.
+- Popmundo günü, uzantı tarafından bilgisayarınızın tarihinden hesaplanır. Bir Popmundo yılı 56 gündür.
+- Haftanın günü hatırlatıcıları bilgisayarınızın saatini izler.
+
+## Eşya zamanlayıcı bildirimleri
+
+Ancak belirli bir süre sonra yeniden kullanılabilen bir eşyayı kullandığınızda, uzantı onun ne zaman hazır olacağını
+hatırlar. Süre dolduğunda karakterinizin ana sayfasında iki bağlantıyla birlikte *… eşyanız kullanıma hazır.* yazar:
+
+- **Kullan**, eşyayı yeniden kullanabilmeniz için açar;
+- **Bildirimi Kapat**, bildirimi kaldırır.
+
+Uzantının bekleme süresini nasıl öğrendiği
+[Her zaman açık → Eşya zamanlayıcı araçları](../always-on/#eşya-zamanlayıcı-araçları) bölümünde açıklanmıştır.
+
+## Seçenekler
+
+Seçenekler, seçenekler sayfasının **Hatırlatıcılar** sekmesindedir.
+
+### Zamanlayıcı Bildirimleri
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Eşya zamanlayıcı bildirimlerini göster** | Karakterinizin ana sayfasında "eşya hazır" bildirimlerini gösterir. Eşyalar sayfalarındaki zamanlayıcı araçlarını kapatmaz. | Açık |
+
+### Özel Hatırlatıcılar
+
+Sekme, hatırlatıcılarınızı listeler. Her biri gününü, hangi oyunlar için olduğunu, açıklamasını ve metnini, kapalıysa da
+bir **Etkin Değil** etiketini gösterir. Bir hatırlatıcıyı değiştirmek için **Düzenle**'yi, kaldırmak için **Sil**'i
+kullanın.
+
+Uzantı, özel Popmundo günleri (örneğin Noel ve Ölüler Günü) için birkaç hazır hatırlatıcıyla ve perşembe günleri için
+The Great Heist'e yönelik bir hatırlatıcıyla gelir. Bunları kendi hatırlatıcılarınız gibi düzenleyebilir, kapatabilir ya
+da silebilirsiniz.
+
+<Steps>
+
+1. **Hatırlatıcı Ekle**'ye tıklayın. Bir pencere açılır.
+2. Alanları doldurun (aşağıdaki tabloya bakın).
+3. Pencereyi kapatmak için **Ekle**'ye tıklayın.
+4. Seçenekler sayfasının altındaki çubukta **Kaydet**'e tıklayın. Hatırlatıcılar yalnızca kaydettiğinizde saklanır.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Add Reminder window. */}
+
+| Alan | Anlamı | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **Tetikleyici Türü** | **Popmundo Yılının Günü (1–56)**, hatırlatıcıyı her Popmundo yılının o gününde gösterir. **Haftanın Günü**, onu her hafta o gün gösterir. | – | Birini seçin. |
+| **Popmundo Yıl Günü (1–56)** | Popmundo yılının günü (birinci tür için). | – | 1 ile 56 arası |
+| **Haftanın Günü** | Pazartesiden pazara (ikinci tür için). | – | – |
+| **Oyun** | Hatırlatıcıyı **Popmundo**'da, **The Great Heist**'te ya da her ikisinde gösterin. | Her ikisi | En az biri. |
+| **Etkin** | Hatırlatıcıyı göstermeden saklamak için kapatın. | Açık | – |
+| **Hatırlatıcı Metni** | Gösterilecek mesaj. | – | Zorunlu. |
+| **Açıklama (isteğe bağlı)** | Kendiniz için kısa bir not; seçenekler sayfasındaki listede gösterilir. | – | – |
+
+#### Metinde kullanabileceğiniz etiketler
+
+| Etiket | Gösterilen |
+|---|---|
+| `[year]` | Geçerli Popmundo yılı. |
+| `[yearday]` | Popmundo yılının geçerli günü (1–56). |
+| `[localeid=NNN name=SSS]` | NNN numaralı mekana, SSS metniyle bir bağlantı. |
+| `[itemdetailsid=NNN name=SSS]` | Bir mekandaki NNN numaralı eşyaya, SSS metniyle bir bağlantı. |
+
+Boşluk içeren adları tırnak içine alın, örneğin `[localeid=4141 name="Stockholm's Graveyard"]`.
+
+<Aside type="note">
+Hazır olanlar dahil tüm hatırlatıcılarınızı silip kaydederseniz, hazır hatırlatıcılar tarayıcı bir sonraki açılışında ya
+da uzantı güncellendiğinde yeniden eklenir. Onlardan kalıcı olarak kurtulmak için en az bir hatırlatıcı tutun (etkin
+olmayabilir).
+</Aside>

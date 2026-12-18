@@ -1,0 +1,61 @@
+---
+title: Opções de desenvolvedor
+description: As opções da aba Desenvolvedor e a página de hot reload.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A aba **Desenvolvedor** da página de opções fica escondida, a não ser que a extensão esteja rodando no modo desenvolvedor,
+ou que o endereço da página de opções termine com `?debug=true` (veja [Modo desenvolvedor](../developer-mode/)). Como nas
+outras abas, as opções dela só são guardadas quando você clica em **Salvar**.
+
+{/* PHASE 2 IMAGE: the Developer tab of the options page. */}
+
+## Registro de Logs
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Nível de Log** | Quanto a extensão escreve no console de desenvolvedor do navegador: **Depuração** (tudo), **Informação**, **Aviso** ou **Erro** (só erros). Em **Depuração**, as páginas do jogo também mostram o painel de depuração. | **Erro** para instalações da loja, **Depuração** quando a extensão foi instalada pela primeira vez no modo desenvolvedor. |
+
+O **painel de depuração** é uma barra escura na parte de baixo da página do jogo, com o título **PM Debug Log**. Ele lista
+as mensagens de depuração da extensão com a hora. Os botões dele limpam a lista, copiam-na para a área de transferência ou
+fecham o painel (ele volta com a próxima mensagem).
+
+Os avisos e erros também são guardados, qualquer que seja o nível de log, para o **Copiar diagnóstico** da aba
+[Opções Diversas](../../features/misc-options/#diagnóstico).
+
+## Ferramentas
+
+Os construtores de banco de dados coletam dados do jogo que vêm junto com a extensão. Eles são feitos para as pessoas que
+mantêm a extensão. Cada um adiciona uma caixa a uma página do jogo e, quando termina, baixa um arquivo que substitui um dos
+arquivos de dados da extensão. Eles só rodam no modo desenvolvedor. Todos estão desligados por padrão.
+
+| Opção | Onde roda | O que faz |
+|---|---|---|
+| **Ativar o Construtor do Banco de Dados de Categorias de Itens** | Página do Assistente de Compras | Lê os tipos de item de cada categoria de loja, opcionalmente em vários idiomas do jogo (ele troca o idioma da conta e depois o restaura), e baixa os dados do **Buscador de Categorias de Itens**. |
+| **Ativar o Construtor do Banco de Dados de Conquistas** | Página de Conquistas | Lê os nomes e os pontos das conquistas, do personagem da página ou de todos os personagens do ranking *Mais Pontos de Conquistas*, opcionalmente em vários idiomas, e baixa os dados de **Mostrar conquistas faltantes**. |
+| **Ativar o Construtor do Banco de Dados de Rotas do Ônibus de Turnê** | A página de Agenda de uma banda (VIP, membro da banda) | Reserva um transporte de teste para cada par de cidades e o cancela na hora, para medir os tempos de viagem. Ele baixa os dados de rotas do **Agendador em Lote do Ônibus de Turnê**. Uma execução completa leva mais de uma hora e pode ser retomada. |
+| **Ativar o Construtor do Banco de Dados de Formatos de Data** | A página de Configurações de idioma do jogo | Salva cada **País de formatação** por vez na sua conta e lê o formato de data e hora do formulário de reserva de uma banda VIP, depois restaura as suas configurações. Ele baixa os dados de formato de data usados pelo agendador em lote e pelo Verificador de aparições na TV. Leva cerca de 5 minutos. |
+
+<Aside type="caution">
+Os construtores de ônibus de turnê e de formatos de data realmente mudam coisas na sua conta do jogo enquanto rodam: eles
+reservam e cancelam transportes, ou mudam o seu País de formatação. Eles restauram tudo quando terminam, e têm uma forma de
+se recuperar se forem interrompidos, mas só os use se você entender o que eles fazem.
+</Aside>
+
+| Botão | O que faz |
+|---|---|
+| **Exportar nomes de interações coletados** | Baixa `interaction-names.collected.json`: todos os nomes de interações que a extensão leu no jogo, para todos os idiomas do jogo. É só um arquivo local; nada é enviado. Se nada tiver sido coletado ainda, ele pede que você visite primeiro uma página de interação. |
+
+## Página de hot reload
+
+No modo desenvolvedor, a caixa **Popmundo Utils** da barra lateral do jogo tem um link **Desenvolvedor**. Ele abre a
+página de hot reload em uma aba em segundo plano.
+
+Enquanto essa página está aberta, ela confere a pasta da extensão a cada segundo. Quando um arquivo muda, ela recarrega a
+extensão, e as abas abertas do Popmundo se recarregam sozinhas, então você vê sua alteração na hora. Mantenha a aba de hot
+reload aberta enquanto trabalha; ela abre de novo depois de cada recarregamento.
+
+<Aside type="note">
+O hot reload só funciona no Google Chrome. No Firefox, use o botão **Recarregar** em `about:debugging`.
+</Aside>

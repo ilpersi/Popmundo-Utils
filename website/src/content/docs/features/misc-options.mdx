@@ -1,0 +1,124 @@
+---
+title: Misc Options
+description: Display, navigation, shopping, achievement and export helpers, plus diagnostics and community translations.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+The **Misc Options** tab collects many small features. Each section below matches a group on the tab. The tab also has
+two extra cards: **Diagnostics** and **Community translations**.
+
+{/* PHASE 2 IMAGE: the Misc Options tab. */}
+
+## Achievements
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Show missing achievements** | Adds a list of the achievements you do not have yet to the Achievements page. | Off |
+
+On the Achievements page, a box called **Missing achievements** appears above the list of achievements, with the number
+of missing ones in its title. Click the title to open or close it.
+
+- The box lists each missing achievement with its icon, its name and its points.
+- The **Show:** check boxes choose which kinds are listed: **Popmundo**, **The Great Heist**, **Generic** and
+  **Passive**. Passive achievements are hidden until you tick them. Your choice is kept at once.
+- An achievement that you can no longer get, because you already have its opposite, is crossed out.
+- The box works on any character's Achievements page and shows what that character is missing.
+
+{/* PHASE 2 IMAGE: the Missing achievements box, open. */}
+
+## Display
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Progress bar percentages** | Writes the percentage on top of the game's progress bars, so you can read it without pointing at the bar. Works on character, band, city, locale, chart and similar pages, and inside the popups. | On |
+| **Strip text from progress %** | Shows only the number (for example *75%*) on the bars instead of the bar's full text. Only has an effect when **Progress bar percentages** is on. | Off |
+| **Score highlight** | Adds a coloured number next to the game's word scores (such as the quality of a song or a show), in rainbow colours from red for the lowest score to orange for the best. Works on character, band, song, locale and chart pages, and inside the popups. | On |
+| **Searchable tables** | Adds a search box to the game's data tables and lets you sort them by clicking a column title. The original order is kept until you sort. | On |
+| **Searchable selects** | Replaces the game's drop-down lists with a box where you type to filter the choices. Choose an entry from the suggestions to select it. The character switcher at the top of the page is not changed. | Off |
+| **Message helper** | Despite its name, this is about shows. On the details page of a future show of your own band, it adds a ready-made text you can copy and send to the venue owner, asking them to set the ticket price. The suggested price depends on the band's fame. The text is in English. | Off |
+
+## Mass Item Sender
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Enable mass item sender** | Lets you offer several items to a character at once from the game's Offer item page. | On |
+
+<Steps>
+
+1. Open the **Offer item** page for the character you want to give items to.
+2. Above the item list, click the box that says *If you want to offer multiple items, click here and select them from
+   the list.*
+3. Tick the items you want to offer. Items that are already in one of your open offers are greyed out.
+4. The game's Give button is replaced by **Offer multiple items**. Click it.
+5. The items are offered one at a time. The page shows *Sending 2 of 5…* and then how many offers were sent. If the game
+   refuses one, the sending stops there.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Offer item page with the multiple-item list open and the Offer multiple items button. */}
+
+## Navigation
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Auto-switch character** | When you choose another of your characters in the switcher at the top of the game page, the switch happens straight away, without clicking the extra button. | On |
+| **Redirect to standard login** | If you land on the login page of a numbered game server (for example after logging out), you are taken to the normal Popmundo login page after a second. | On |
+
+## Popmundo Bible Integration
+
+[Popmundo Bible](https://popmundo-bible.net) is a fan website. These options add buttons that save your character's
+data in a file you can import there.
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Export skills to JSON (Popmundo Bible)** | On the Skills page, adds an **Export skills (JSON)** button. It downloads a file with your skills and their levels. | Off |
+| **Export attributes to JSON (Popmundo Bible)** | On the Health page, adds an **Export attributes (JSON)** button below the attributes. It downloads a file with your attributes and their scores. | Off |
+
+## Scoring
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Score Scale** | The numbers shown by **Score highlight**. **From 0 to 26** shows the game's own number. **From 1 to 27** adds 1, so the lowest score is 1. | From 0 to 26 |
+
+## Shopping
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Show item category searcher in Shopping Assistant** | Adds an **Item Category Searcher** box to the Shopping Assistant page, to find in which shop category an item is sold. | Off |
+
+<Steps>
+
+1. Open the **Shopping Assistant** page.
+2. In the **Item Category Searcher** box, type at least two letters of the item name. The results appear as you type.
+3. Tick **Regular expression** if you want to use a search pattern instead of plain text.
+4. Use **Max results:** to change how many results are listed (1 to 100, 25 by default).
+5. Click a result. The extension selects its category and item type in the game's search form for you.
+
+</Steps>
+
+Item names follow your game language. If they are not available in your language, English names are used and the box
+says so.
+
+{/* PHASE 2 IMAGE: the Item Category Searcher box with results. */}
+
+## Diagnostics
+
+Use this card when you report a problem.
+
+| Button | What it does |
+|---|---|
+| **Copy diagnostics** | Copies a technical report to the clipboard, ready to paste into a bug report on GitHub. It contains the extension version, your browser version, how much storage the extension uses, the latest warnings and errors of the extension with the address of the page where each happened, and the id and name of your current character. It does not contain passwords or the values of your options. |
+| **Clear log** | Empties the list of recent warnings and errors that **Copy diagnostics** includes. Nothing else is deleted. |
+
+You can also report a problem with the **Report an Issue** link in the **Popmundo Utils** box of the game's sidebar.
+
+## Community translations
+
+The names of the interactions in Popmundo depend on your game language. To show them correctly in every language (see
+[Mass Interact](../mass-interact/)), the extension can share the names it sees in the game with its developers.
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Share interaction names with the community** | When on, the interaction names and group names that the extension reads on the game's interaction pages (also the ones Mass Interact and Call All Friends open) are sent, together with your game language and an anonymous random code. No character, account or personal data is sent. When off, nothing is sent. | On |
+| **View last submission** | Opens a window that shows exactly what was sent the last time; click **Close** to close it. The line next to it says when that was and how many names were sent, or *Nothing sent yet.* | – |

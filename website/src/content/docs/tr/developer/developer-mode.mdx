@@ -1,0 +1,77 @@
+---
+title: Geliştirici modu
+description: Popmundo Utils'i kaynak kodundan çalıştırın ve seçenekler sayfasının Geliştirici sekmesini gösterin.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Bu bölüm, Popmundo Utils'te değişiklikleri denemek ya da bir sorunun nedenini bulmaya yardım etmek isteyenler içindir.
+Uzantıyla oynamak için bunların hiçbirine ihtiyacınız yoktur.
+
+Uzantının bir **geliştirici modu** vardır. Uzantıyı bir mağazadan kurmak yerine kaynak kodundan yüklediğinizde
+kendiliğinden açılır. Geliştirici modunda:
+
+- seçenekler sayfasında ek bir **Geliştirici** sekmesi bulunur (bkz. [Geliştirici seçenekleri](../developer-options/));
+- oyunun kenar çubuğundaki **Popmundo Utils** kutusunda, anında yeniden yükleme sayfasını açan bir **Geliştirici**
+  bağlantısı bulunur;
+- günlük düzeyi **Hata Ayıklama** olarak başlar; bu yüzden oyun sayfalarında uzantının mesajlarını içeren bir hata
+  ayıklama paneli gösterilir.
+
+## Uzantıyı kaynak kodundan yükleyin
+
+Önce kaynak kodunu edinin: [projenin GitHub sayfasında](https://github.com/ilpersi/Popmundo-Utils)
+**Code → Download ZIP**'e tıklayıp dosyayı açın ya da depoyu Git ile klonlayın. İçinde `manifest.json` adlı bir dosya
+bulunan bir klasör elde edersiniz.
+
+<Aside type="caution">
+Mağaza sürümü de kuruluysa, iki kopyanın oyun sayfalarında aynı anda çalışmaması için önce onu kapatın.
+</Aside>
+
+<Tabs>
+<TabItem label="Google Chrome">
+
+<Steps>
+
+1. Yeni bir sekme açın ve `chrome://extensions/` adresine gidin.
+2. Sağ üstteki **Geliştirici modu**'nu açın.
+3. **Paketlenmemiş öğe yükle**'ye tıklayın ve `manifest.json` dosyasını içeren klasörü seçin.
+4. Popmundo Utils listede görünür. Bir dosyayı değiştirdikten sonra kartındaki yeniden yükleme simgesine tıklayın ya da
+   [anında yeniden yükleme sayfasını](../developer-options/#anında-yeniden-yükleme-sayfası) kullanın.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Mozilla Firefox">
+
+<Steps>
+
+1. Yeni bir sekme açın ve `about:debugging#/runtime/this-firefox` adresine gidin.
+2. **Geçici eklenti yükle…**'ye tıklayın ve kaynak klasöründeki `manifest.json` dosyasını seçin.
+3. Popmundo Utils **Geçici uzantılar** altında görünür. Bir dosyayı değiştirdikten sonra o girdideki **Yeniden yükle**'ye
+   tıklayın.
+
+</Steps>
+
+Firefox geçici eklentileri kapanırken kaldırır; bu yüzden Firefox'u her başlattığınızda uzantıyı yeniden yüklemeniz
+gerekir. Anında yeniden yükleme sayfası Firefox'ta çalışmaz.
+
+</TabItem>
+</Tabs>
+
+## Geliştirici sekmesini geliştirici modu olmadan gösterin
+
+**Geliştirici** sekmesini bir mağaza kurulumunda da gösterebilirsiniz; örneğin bir sorunu incelerken günlük düzeyini
+değiştirmek için:
+
+<Steps>
+
+1. Seçenekler sayfasını açın.
+2. Adres çubuğunda, adresin sonuna (`options.html` ile biter) `?debug=true` ekleyin ve Enter'a basın.
+3. **Geliştirici** sekmesi kenar çubuğunda görünür.
+
+</Steps>
+
+Bir mağaza kurulumunda, o sekmedeki veritabanı oluşturucular siz açsanız bile kapalı kalır: yalnızca geliştirici
+modunda çalışırlar. **Günlük Düzeyi** ve **Toplanan etkileşim adlarını dışa aktar** her ikisinde de çalışır.
+
+Bir **oyun sayfasının** adresine `?debug=true` eklemek, o sayfada sayfa içi hata ayıklama panelini gösterir.

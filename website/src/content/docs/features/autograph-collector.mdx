@@ -1,0 +1,80 @@
+---
+title: Autograph Collector
+description: Collect autographs from the famous people in your city with all your autograph books, automatically.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The Autograph Collector uses the autograph books in your inventory to collect autographs from the famous characters who
+are in your city. You press **Start** once. The extension finds an available famous character, takes your character to
+the locale where they are, uses a book on them, and moves on to the next one. While all your books are resting, it waits
+and then carries on.
+
+## Where to find it
+
+On your inventory page (**Character → Items**), a box called **Collect Autographs** appears above the list of your items.
+
+{/* PHASE 2 IMAGE: the Collect Autographs box on the Items page, with the Start button, the counter and the log. */}
+
+The box contains:
+
+- a short description, and a **How to use?** link that opens the steps in a small window;
+- a line with the total number of autographs you have collected with this tool;
+- the **Clear blocked chars** and **Start** buttons;
+- a waiting line, shown while all your books are resting, such as *Waiting: 3 minutes and 20 seconds remaining...*;
+- a log of everything the collector does, with the time, the type of message and the message.
+
+## Before you start
+
+- You need one or more autograph books in your inventory.
+- Your character must be in a city, not travelling, and not busy (for example recording, rehearsing or on a date).
+- The **Autograph book item name** option must match the name of the book exactly as your inventory shows it, in your
+  game language. If it does not match, the **Start** button shows **No books** and cannot be clicked.
+
+## How to use it
+
+<Steps>
+
+1. Check the **Autograph book item name** option (see below) for your game language, and save.
+2. Open your inventory page. The log says how many books were found.
+3. Click **Start**.
+4. Leave the page open. The log shows each character the collector visits and each autograph it gets.
+5. To stop, leave the page or reload it. There is no Stop button.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the log while the collector runs, with a waiting line. */}
+
+- Each book is used at most once every 6 minutes. When all your books are resting, the collector waits until the first
+  one is ready again.
+- If nobody can be visited right now, the collector tries again after a minute.
+- Some characters do not accept items. The collector puts them on a **blocked** list for the current browser session so
+  it does not try them again and again. Click **Clear blocked chars** to empty that list and let it try them again.
+
+<Aside type="note">
+The help text inside the game box says the book name is under **Misc Options**. It is actually on the **Autograph
+Collector** tab of the options page.
+</Aside>
+
+## Options
+
+The options are on the **Autograph Collector** tab of the options page.
+
+### General
+
+| Option | What it changes | Default | Limits |
+|---|---|---|---|
+| **Enable autograph collection** | Shows the Collect Autographs box on your inventory page. Turn it off to hide the box. | On | – |
+| **Scroll view to the last log line.** | While the collector runs, the page scrolls so that the newest log line is always visible. | On | – |
+| **Autograph book item name** | The name of the autograph book item in your game language. The collector looks for items with this name in your inventory. Upper and lower case letters must match. | Autograph book | Must match the name in your inventory. |
+| **Log Max Rows** | How many lines the log keeps. When the log is full, the oldest line is removed. 0 keeps every line. | 0 (no limit) | 0 or more |
+
+### Keep-Alive
+
+The game can log you out during a long collection. The keep-alive option reloads the page from time to time to keep you
+logged in. After the reload the collector carries on by itself where it stopped.
+
+| Option | What it changes | Default | Limits |
+|---|---|---|---|
+| **Enable keep-alive page reload** | Reloads the inventory page now and then while the collector runs. | Off | – |
+| **Reload interval (minutes)** | How many minutes between two reloads. The reload happens between two autographs, so while the collector is waiting for a book it can be a little later. | 5 | At least 5. Smaller numbers are treated as 5. |

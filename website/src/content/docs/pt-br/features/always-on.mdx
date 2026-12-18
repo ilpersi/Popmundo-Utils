@@ -1,0 +1,55 @@
+---
+title: Sempre ativo
+description: Funcionalidades que funcionam assim que a extensão é instalada e não têm opção.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Estas funcionalidades não têm opção na página de opções: estão sempre ativas.
+
+## Open Houses
+
+Nas páginas de Cidade, um menu chamado **Open Houses** aparece na barra lateral esquerda quando a cidade que você está
+vendo tem open houses conhecidas. O menu as lista em ordem alfabética; clique em um nome para abrir aquele local.
+
+A lista de open houses vem embutida na extensão, a partir de listas compartilhadas por jogadores no fórum do jogo, e só
+muda com novas versões da extensão. Cidades sem nenhuma open house conhecida não mostram o menu.
+
+{/* PHASE 2 IMAGE: the Open Houses menu in the sidebar of a City page. */}
+
+## Ajudante de jam
+
+Na página de **Repertório** da sua banda, um botão **Check not 100% Jammed** aparece ao lado dos botões do jogo. Clique
+nele para marcar todas as músicas que ainda não estão totalmente ensaiadas na jam e desmarcar as outras, assim você pode
+fazer jam com todas elas sem percorrer a lista à mão.
+
+O botão só aparece na página de Repertório de uma banda da qual você é membro.
+
+{/* PHASE 2 IMAGE: the Repertoire page with the Check not 100% Jammed button and the songs ticked. */}
+
+## Ferramentas de cronômetro dos itens
+
+Muitos itens só podem ser usados de novo depois de algum tempo. Quando você usa um cedo demais, o jogo diz quanto tempo
+você precisa esperar. O Popmundo Utils lê essa mensagem e lembra quando o item vai estar pronto.
+
+- Na **página de detalhes de um item**, ao lado do botão de usar do jogo, há um segundo botão com **e Cronômetro** no fim
+  do nome. Ele usa o item e depois faz o jogo dizer o tempo de espera, para que a extensão possa lembrá-lo.
+- Na sua página de **Itens**, um ícone ⚡ ao lado do ícone de usar de um item faz a mesma coisa.
+- Quando você usa um item na sua página de Itens com o próprio ícone de usar do jogo, o tempo de espera que o jogo mostra
+  também é lembrado.
+- Na sua página de **Itens**, os itens com cronômetro ganham um ícone ⏳ enquanto você precisa esperar, e um ícone ⏰
+  quando o item está pronto. Aponte para o ícone para ver a data e a hora.
+
+Quando o tempo passa, a página principal do seu personagem também avisa que o item está pronto. Você pode desligar essas
+notificações com **Mostrar notificações de cronômetro dos itens** na aba [Lembretes](../reminders/), mas as ferramentas
+desta página continuam ativas.
+
+<Steps>
+
+1. Abra a página de detalhes de um item que você quer usar, ou sua página de Itens.
+2. Use o item com o botão **e Cronômetro** ou com o ícone ⚡.
+3. Mais tarde, olhe os ícones ⏳ / ⏰ na sua página de Itens, ou espere a notificação na página principal do seu personagem.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the & Timer button on an item details page, and the ⚡ and ⏳/⏰ icons on the Items page. */}

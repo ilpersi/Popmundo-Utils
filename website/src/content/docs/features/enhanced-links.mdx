@@ -1,0 +1,89 @@
+---
+title: Enhanced Links
+description: Small icons next to band, character, city and locale links that take you straight to a common action.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Enhanced Links adds small icons right after the names of bands, characters, cities and locales on any Popmundo page.
+Each icon is a shortcut: one click takes you straight to a page you would otherwise reach in two or three clicks, for
+example the flight booking page of a city or the "move to" page of a locale.
+
+{/* PHASE 2 IMAGE: a game page with quick-link icons next to a character name, a city name and a locale name. */}
+
+## Where the icons appear
+
+- The icons appear on every game page that shows a link to a band, a character, a city or a locale.
+- Point at an icon to see what it does. Click it to go to that page.
+- An icon is left out when you are already on the page it leads to.
+- Character icons are not shown on the Conversations list, and not next to the character whose page you are viewing.
+- Band icons only appear in Popmundo. Crew icons and the Reconnaissance icon only appear in The Great Heist.
+- No icons are added to the shortcut bar at the top of the game page.
+
+## How to use it
+
+<Steps>
+
+1. Open the options page and go to the **Enhanced Links** tab.
+2. Click a link name to turn it on. A highlighted name means that link is on.
+3. If you like, type a different icon in the small box next to the link name.
+4. Click **Save** in the bar at the bottom of the page.
+5. Reload the game page. The icons appear next to the matching links.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Enhanced Links tab with one link turned on and its icon box. */}
+
+## The quick links
+
+Every link can be turned on or off on its own. All of them are off by default, except **Move to Locale link**.
+
+### Band
+
+| Option | Where the icon appears | Where it takes you | Default | Icon |
+|---|---|---|---|---|
+| **Popularity link** | Next to band names (Popmundo only) | The band's popularity page | Off | ⭐ |
+| **Upcoming Shows link** | Next to band names (Popmundo only) | The band's upcoming shows | Off | 📅 |
+
+### Character
+
+| Option | Where the icon appears | Where it takes you | Default | Icon |
+|---|---|---|---|---|
+| **Send Message link** | Next to character names | A new conversation with that character | Off | ✉️ |
+| **Call link** | Next to character names | The page to phone that character | Off | 📱 |
+| **Offer an Item link** | Next to character names | The page to offer that character an item | Off | 📦 |
+
+### City
+
+| Option | Where the icon appears | Where it takes you | Default | Icon |
+|---|---|---|---|---|
+| **Book Regular Flight link** | Next to city names | The flight booking page for that city | Off | ✈️ |
+| **Charter VIP Jet link** | Next to city names | The private jet page for that city | Off | 🛩️ |
+| **Other Vehicles link** | Next to city names | The road trip page for that city | Off | 🚗 |
+| **Find Locales link** | Next to city names | The list of locales in that city | Off | 🔍 |
+
+### Locale
+
+| Option | Where the icon appears | Where it takes you | Default | Icon |
+|---|---|---|---|---|
+| **Characters Present link** | Next to locale names | The list of characters in that locale | Off | 🧑‍🤝‍🧑 |
+| **Move to Locale link** | Next to locale names | The page to move to that locale | **On** | 🚶 |
+| **Reconnaissance link** | Next to locale names (The Great Heist only) | The reconnaissance page of that locale | Off | 👀 |
+
+### Crew
+
+| Option | Where the icon appears | Where it takes you | Default | Icon |
+|---|---|---|---|---|
+| **Top Heists link** | Next to crew names (The Great Heist only) | The crew's top heists page | Off | ⭐ |
+
+### Choosing your own icon
+
+The box next to each link name holds the icon that is shown in the game. You can replace it with any emoji or short
+text, up to 10 characters. If you empty the box, the built-in icon is used.
+
+## General
+
+| Option | What it changes | Default | Limits |
+|---|---|---|---|
+| **Icons Font Size** | The size of the icons, in pixels. It also sets the size of the icons added by other features: the Tour Bus Helper bus icon, the item timer icons and the include/exclude icons of Call All Friends and Mass Interact. | 16 | No minimum or maximum. Do not leave the box empty. |
+| **Reset Icons to Default** | A button. It puts every icon box back to its built-in icon. It does not change which links are on, or the font size. Click **Save** afterwards to keep the change. | – | – |

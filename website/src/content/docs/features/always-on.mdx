@@ -1,0 +1,55 @@
+---
+title: Always on
+description: Features that work as soon as the extension is installed and have no option.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+These features have no option on the options page: they are always on.
+
+## Open Houses
+
+On the City pages, a menu called **Open Houses** appears in the left sidebar when the city you are looking at has known
+open houses. The menu lists them in alphabetical order; click a name to open that locale.
+
+The list of open houses is built into the extension from lists shared by players on the game forum, and changes only
+with new versions of the extension. Cities with no known open house show no menu.
+
+{/* PHASE 2 IMAGE: the Open Houses menu in the sidebar of a City page. */}
+
+## Jam Helper
+
+On your band's **Repertoire** page, a **Check not 100% Jammed** button appears next to the game's buttons. Click it to
+tick every song that is not yet fully jammed and untick the others, so you can jam them all without going through the
+list by hand.
+
+The button only appears on the Repertoire page of a band you are a member of.
+
+{/* PHASE 2 IMAGE: the Repertoire page with the Check not 100% Jammed button and the songs ticked. */}
+
+## Item timer tools
+
+Many items can only be used again after some time. When you use one too early, the game tells you how long you must
+wait. Popmundo Utils reads that message and remembers when the item will be ready.
+
+- On an **item's details page**, next to the game's use button, there is a second button with **& Timer** at the end of
+  its name. It uses the item and then makes the game tell you the waiting time, so the extension can remember it.
+- On your **Items** page, a ⚡ icon next to the use icon of an item does the same.
+- When you use an item from your Items page with the game's own use icon, the waiting time the game shows is remembered
+  too.
+- On your **Items** page, items with a timer get a ⏳ icon while you must wait, and a ⏰ icon when the item is ready.
+  Point at the icon to see the date and time.
+
+When the time has passed, your character's main page also tells you that the item is ready. You can turn those
+notifications off with **Show item timer notifications** on the [Reminders](../reminders/) tab, but the tools on this
+page stay on.
+
+<Steps>
+
+1. Open the details page of an item you want to use, or your Items page.
+2. Use the item with the **& Timer** button or the ⚡ icon.
+3. Later, look at the ⏳ / ⏰ icons on your Items page, or wait for the notification on your character's main page.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the & Timer button on an item details page, and the ⚡ and ⏳/⏰ icons on the Items page. */}

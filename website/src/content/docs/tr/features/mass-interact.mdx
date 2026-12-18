@@ -1,0 +1,188 @@
+---
+title: Toplu Etkileşim
+description: Bir mekanda bulunan her karakterle tek tıkla etkileşime girin.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Toplu Etkileşim, bir mekanda bulunan karakterleri sırayla dolaşır ve sizin yerinize her biriyle etkileşime girer. Hangi
+etkileşimleri kullanabileceğini siz seçersiniz. Her karakter için, listenizdeki etkileşimlerden hiçbiri o karakter için
+artık kullanılamayana kadar rastgele etkileşimler yapmaya devam eder.
+
+## Nerede bulunur
+
+Bir mekanın **Mevcut Karakterler** sayfasında, filtrelerin altında, **Toplu Etkileşim** düğmesini içeren
+**Mevcut karakterlerle Toplu Etkileşim** adlı bir kutu belirir.
+
+{/* PHASE 2 IMAGE: the Mass Interact box on the Characters present page, with the button and the status line. */}
+
+Etkileşime girebileceğiniz her karakterin yanında küçük bir simge vardır:
+
+- ✅ karakter dahil. Bu karakteri dışarıda bırakmak için tıklayın.
+- 🚫 karakter dışarıda bırakıldı. Onu yeniden dahil etmek için tıklayın.
+
+Tıklamanız hemen kaydedilir. Aynı listeyi seçenekler sayfasında görebilir ve değiştirebilirsiniz (aşağıdaki **Ayarlar**
+bölümüne bakın).
+
+## Nasıl kullanılır
+
+<Steps>
+
+1. Seçenekler sayfasında **Toplu Etkileşim** sekmesine gidin, istediğiniz etkileşimleri açın ve **Kaydet**'e tıklayın.
+2. Bir mekana gidin ve onun **Mevcut Karakterler** sayfasını açın.
+3. Bazı karakterleri atlamak istiyorsanız ✅ simgelerine tıklayarak 🚫 olmalarını sağlayın.
+4. **Toplu Etkileşim**'e tıklayın.
+5. Sayfayı açık tutun. Durum satırı hangi karakterin kontrol edildiğini ve kaç etkileşim yapıldığını gösterir.
+6. Sonunda kaç karakterle kaç etkileşim yapıldığını söyler.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the status line during a run and at the end. */}
+
+Bir çalıştırma sırasında olanlar:
+
+- Dışarıda bıraktığınız karakterler atlanır; etkileşime giremediğiniz karakterler de (siz dahil) atlanır.
+- **Yeni tanıdıkları yok say** açıkken, henüz ilişkilerinizde olmayan karakterler de atlanır. Uzantı, kim olduklarını
+  bilmek için önce tüm İlişkiler sayfalarınızı okur; bu biraz daha uzun sürer.
+- Uzantı her karakter için, açtığınız etkileşimlerden oyunun o karakter için sunduğu birini rastgele seçer, yapar ve hiç
+  kalmayana kadar tekrarlar. Bu yüzden bir karakter genellikle birkaç etkileşim alır.
+- Telefon etkileşimleri burada hiç kullanılmaz. Onlar için [Tüm Arkadaşları Ara](../call-all-friends/)'yı kullanın.
+- Uzantı bir istekle bir sonraki arasında biraz bekler, bu yüzden kalabalık bir mekan biraz zaman alır.
+- Bir çalıştırmayı durdurmak için sayfadan ayrılın ya da sayfayı yeniden yükleyin. Durdur düğmesi yoktur.
+- Aracı bir kez kullandıktan sonra kutu, onunla toplamda kaç etkileşim yaptığınızı da gösterir.
+
+## Seçenekler
+
+Seçenekler, seçenekler sayfasının **Toplu Etkileşim** sekmesindedir.
+
+### Genel
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Toplu Etkileşim'i etkinleştir** | Mevcut Karakterler sayfasında kutuyu ve ✅/🚫 simgelerini gösterir. | Açık |
+| **Etkileşimlerden sonra oyun içi bildirimleri gizle** | Etkileşimler, oyunun çok sayıda bildirim göstermesine neden olur (ilişki değişiklikleri, deneyim vb.). Bu açıkken, bildirimler çalıştırmadan sonra temizlenir ve bir sonraki sayfanız temiz kalır. Kapalıyken, açtığınız bir sonraki sayfanın üstünde görünürler. | Açık |
+
+### Etkileşimler
+
+Her etkileşim bir düğmedir: açmak ya da kapatmak için tıklayın. En az biri açık olmalıdır; aksi hâlde çalıştırma, birini
+açmanızı isteyen bir mesajla durur.
+
+Etkileşimler, oyunun etkileşim sayfasında gruplandırdığı gibi gruplandırılır ve oyun dilinizdeki adlarıyla gösterilir.
+Seçenekler sayfası, Popmundo'yu ziyaret ettiğinizde oyun dilinizi öğrenir. O zamana kadar grup adları İngilizcedir ve
+etkileşim adları tarayıcınızın dilini izler.
+Her grupta, o gruptaki tüm etkileşimleri açan ya da kapatan **Tümü** ve **Hiçbiri** düğmeleri ve kaçının açık olduğunu
+gösteren bir sayaç vardır.
+
+{/* PHASE 2 IMAGE: the interaction buttons on the Mass Interact tab, with a group's All/None buttons. */}
+
+### Temel
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Selamla | **Açık** |
+| Hakaret et | Kapalı |
+| Gülümse | **Açık** |
+| Göz kırp | Kapalı |
+
+### Sözlü
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Konuş | **Açık** |
+| Şakalaş | Kapalı |
+| İltifat et | Kapalı |
+| Ciddi konulardan bahset | Kapalı |
+| Yatıştır | Kapalı |
+| Arkadaşlık et | Kapalı |
+| Fikir alışverişinde bulun | Kapalı |
+| Dedikodu et | Kapalı |
+| Tavsiye ver | Kapalı |
+| Hey seksi şey, n'aber? | Kapalı |
+| Öv | Kapalı |
+| Belden aşağı bir fıkra anlat | Kapalı |
+| Yol göster | Kapalı |
+
+### Özel
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Fıkra anlat | Kapalı |
+| Şarkı söyle | Kapalı |
+| Öğrencilik talep et | Kapalı |
+| Komik büyü yap | Kapalı |
+| Serenat yap | Kapalı |
+
+### Tıbbî
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Masaj yap | Kapalı |
+
+### Fiziksel
+
+| Etkileşim | Varsayılan |
+|---|---|
+| İçki ısmarla | Kapalı |
+| Sarıl | Kapalı |
+| Gıdıkla | Kapalı |
+| Oyna | Kapalı |
+| Okşa | Kapalı |
+| Dansa kaldır | Kapalı |
+| El sıkış | Kapalı |
+| Kaynaş | Kapalı |
+| Sırtını sıvazla | Kapalı |
+| Saçını ör | Kapalı |
+| Bisepslerini aç | Kapalı |
+| El ele dolaş | Kapalı |
+| Agucuk | Kapalı |
+
+### Yakın Temas
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Yanaklarından öp | Kapalı |
+| Çak bi' beşlik | Kapalı |
+| Bağrına bas | Kapalı |
+| Bilek güreşi yap | Kapalı |
+| Kucağına al | Kapalı |
+| Altını değiştir | Kapalı |
+| Alnından öp | Kapalı |
+| Öp | Kapalı |
+| Tutkulu öp | Kapalı |
+
+### Cinsel
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Seviş | Kapalı |
+| Ayaküstü bi' posta | Kapalı |
+| Tantrik seks | Kapalı |
+| Kobe Sutra'nın Tadını Çıkar | Kapalı |
+
+### Ruhanî
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Kutsa | Kapalı |
+
+### En iyi arkadaş
+
+| Etkileşim | Varsayılan |
+|---|---|
+| Sırlarını paylaş | Kapalı |
+| Takıl | Kapalı |
+
+### Ayarlar
+
+| Seçenek | Neyi değiştirir | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **En fazla karakter (1–100)** | Bir çalıştırmada işlenen en fazla karakter sayısı. Oyun bir karakter için herhangi bir etkileşim sunduğu anda, sizinkilerden hiçbiri mevcut olmasa bile, o karakter sayılır. | 99 | 1 ile 100 arası |
+| **Yeni tanıdıkları yok say** | Henüz ilişkilerinizde olmayan karakterleri atlar. | Kapalı | – |
+| **Karakter** | Hangi karakterinizin hariç tutma listesinin gösterileceğini seçin. Geçerli karakteriniz sizin için seçilidir. | – | – |
+| **Hariç Tutulan Karakterler** | O karakter için dışarıda bırakılan karakterler, her biri için bir **Kaldır** düğmesiyle. Listeye karakter eklemek için Mevcut Karakterler sayfasında onların ✅ simgesine tıklayın. | Boş | – |
+| **Tümünü Kaldır** | Seçilen karakterin listesini boşaltır. Hiçbir karakter seçili değilse, **tüm** karakterlerinizin listelerini boşaltır. | – | – |
+
+<Aside type="caution">
+Hariç tutma listesinde seçenekler sayfasında yaptığınız değişiklikler, **Kaldır** ve **Tümünü Kaldır** dahil, yalnızca
+**Kaydet**'e tıkladıktan sonra geçerli olur.
+</Aside>

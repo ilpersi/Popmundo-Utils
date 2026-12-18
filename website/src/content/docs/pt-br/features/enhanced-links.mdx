@@ -1,0 +1,89 @@
+---
+title: Links Aprimorados
+description: Pequenos ícones ao lado dos links de bandas, personagens, cidades e locais que levam você direto a uma ação comum.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Os Links Aprimorados adicionam pequenos ícones logo depois dos nomes de bandas, personagens, cidades e locais em qualquer
+página do Popmundo. Cada ícone é um atalho: um clique leva você direto a uma página à qual você chegaria com dois ou três
+cliques, por exemplo a página de reserva de voo de uma cidade ou a página de "ir para" de um local.
+
+{/* PHASE 2 IMAGE: a game page with quick-link icons next to a character name, a city name and a locale name. */}
+
+## Onde os ícones aparecem
+
+- Os ícones aparecem em toda página do jogo que mostra um link para uma banda, um personagem, uma cidade ou um local.
+- Aponte para um ícone para ver o que ele faz. Clique nele para ir até aquela página.
+- Um ícone não é mostrado quando você já está na página para a qual ele leva.
+- Os ícones de personagem não aparecem na lista de Conversas, nem ao lado do personagem cuja página você está vendo.
+- Os ícones de banda só aparecem no Popmundo. Os ícones de equipe e o ícone de Reconhecimento só aparecem no The Great Heist.
+- Nenhum ícone é adicionado à barra de atalhos no topo da página do jogo.
+
+## Como usar
+
+<Steps>
+
+1. Abra a página de opções e vá até a aba **Links Aprimorados**.
+2. Clique no nome de um link para ligá-lo. Um nome destacado significa que aquele link está ligado.
+3. Se quiser, digite outro ícone na pequena caixa ao lado do nome do link.
+4. Clique em **Salvar** na barra na parte de baixo da página.
+5. Recarregue a página do jogo. Os ícones aparecem ao lado dos links correspondentes.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Enhanced Links tab with one link turned on and its icon box. */}
+
+## Os links rápidos
+
+Cada link pode ser ligado ou desligado separadamente. Todos estão desligados por padrão, exceto **Link de Ir para o Local**.
+
+### Banda
+
+| Opção | Onde o ícone aparece | Para onde leva você | Padrão | Ícone |
+|---|---|---|---|---|
+| **Link de Popularidade** | Ao lado de nomes de bandas (só no Popmundo) | A página de popularidade da banda | Desligado | ⭐ |
+| **Link de Próximos Shows** | Ao lado de nomes de bandas (só no Popmundo) | Os próximos shows da banda | Desligado | 📅 |
+
+### Personagem
+
+| Opção | Onde o ícone aparece | Para onde leva você | Padrão | Ícone |
+|---|---|---|---|---|
+| **Link de Enviar Mensagem** | Ao lado de nomes de personagens | Uma nova conversa com aquele personagem | Desligado | ✉️ |
+| **Link de Ligar** | Ao lado de nomes de personagens | A página para ligar para aquele personagem | Desligado | 📱 |
+| **Link de Oferecer um Item** | Ao lado de nomes de personagens | A página para oferecer um item àquele personagem | Desligado | 📦 |
+
+### Cidade
+
+| Opção | Onde o ícone aparece | Para onde leva você | Padrão | Ícone |
+|---|---|---|---|---|
+| **Link de Reservar Voo Comum** | Ao lado de nomes de cidades | A página de reserva de voo para aquela cidade | Desligado | ✈️ |
+| **Link de Fretar Jato VIP** | Ao lado de nomes de cidades | A página de jato particular para aquela cidade | Desligado | 🛩️ |
+| **Link de Outros Veículos** | Ao lado de nomes de cidades | A página de viagem por estrada para aquela cidade | Desligado | 🚗 |
+| **Link de Encontrar Locais** | Ao lado de nomes de cidades | A lista de locais daquela cidade | Desligado | 🔍 |
+
+### Local
+
+| Opção | Onde o ícone aparece | Para onde leva você | Padrão | Ícone |
+|---|---|---|---|---|
+| **Link de Personagens Presentes** | Ao lado de nomes de locais | A lista de personagens naquele local | Desligado | 🧑‍🤝‍🧑 |
+| **Link de Ir para o Local** | Ao lado de nomes de locais | A página para ir até aquele local | **Ligado** | 🚶 |
+| **Link de Reconhecimento** | Ao lado de nomes de locais (só no The Great Heist) | A página de reconhecimento daquele local | Desligado | 👀 |
+
+### Equipe
+
+| Opção | Onde o ícone aparece | Para onde leva você | Padrão | Ícone |
+|---|---|---|---|---|
+| **Link de Melhores Assaltos** | Ao lado de nomes de equipes (só no The Great Heist) | A página de melhores assaltos da equipe | Desligado | ⭐ |
+
+### Escolher seu próprio ícone
+
+A caixa ao lado de cada nome de link guarda o ícone mostrado no jogo. Você pode trocá-lo por qualquer emoji ou texto
+curto, de até 10 caracteres. Se você esvaziar a caixa, o ícone embutido é usado.
+
+## Geral
+
+| Opção | O que muda | Padrão | Limites |
+|---|---|---|---|
+| **Tamanho da Fonte dos Ícones** | O tamanho dos ícones, em pixels. Também define o tamanho dos ícones adicionados por outras funcionalidades: o ícone de ônibus do Assistente do Ônibus de Turnê, os ícones de cronômetro dos itens e os ícones de incluir/excluir de Ligar para Todos os Amigos e Interação em Massa. | 16 | Sem mínimo nem máximo. Não deixe a caixa vazia. |
+| **Restaurar Ícones Padrão** | Um botão. Ele volta cada caixa de ícone para o seu ícone embutido. Não muda quais links estão ligados, nem o tamanho da fonte. Clique em **Salvar** depois para manter a alteração. | – | – |
