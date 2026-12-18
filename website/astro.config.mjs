@@ -7,6 +7,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
 	site: 'https://ilpersi.github.io',
 	base: '/Popmundo-Utils',
+	trailingSlash: 'always',
 	integrations: [
 		starlight({
 			title: 'Popmundo Utils',
