@@ -3916,5 +3916,931 @@
     "tourBusRoutesDbBuilderColumnDuration": {
         "message": "Süre",
         "description": "Column header of the live table of the tour bus routes database builder: duration, \"not available\" or the error"
+    },
+    "optDevDateFormatsDbBuilder": {
+        "message": "Tarih Biçimleri Veritabanı Oluşturucu'yu etkinleştir",
+        "description": "Label for the checkbox that shows the Date Formats Database Builder box in the language settings page"
+    },
+    "dateFormatsDbBuilderTitle": {
+        "message": "Tarih Biçimleri Veritabanı Oluşturucu",
+        "description": "Date formats database builder box of the Language Settings page (developer mode): title"
+    },
+    "dateFormatsDbBuilderInfo": {
+        "message": "$COUNT$ biçimlendirme ülkesinin her birini sırayla kaydeder, tarih ve saat biçimini bir VIP grubun Program sayfasındaki ulaşım rezervasyon formundan okur ve sonunda ayarlarınızı geri kaydeder. Yaklaşık 5 dakika sürer.",
+        "description": "Date formats database builder box: what the crawl does",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "194"
+            }
+        }
+    },
+    "dateFormatsDbBuilderArtist": {
+        "message": "İçinde olduğunuz bir VIP grubun sanatçı kimliği:",
+        "description": "Date formats database builder box: label of the artist id input"
+    },
+    "dateFormatsDbBuilderNoArtist": {
+        "message": "İçinde olduğunuz bir VIP grubun sanatçı kimliğini girin.",
+        "description": "Date formats database builder box: error when the artist id input is empty or not a number"
+    },
+    "dateFormatsDbBuilderChecking": {
+        "message": "$ID$ sanatçısının Program sayfası kontrol ediliyor…",
+        "description": "Date formats database builder box: status while the Schedule page of the artist is checked",
+        "placeholders": {
+            "id": {
+                "content": "$1",
+                "example": "2759578"
+            }
+        }
+    },
+    "dateFormatsDbBuilderNoBookingForm": {
+        "message": "$ID$ sanatçısının Program sayfasında ulaşım rezervasyon formu yok: içinde olduğunuz bir VIP grubun kimliğini girin.",
+        "description": "Date formats database builder box: error when the Schedule page of the artist has no transport booking form",
+        "placeholders": {
+            "id": {
+                "content": "$1",
+                "example": "2759578"
+            }
+        }
+    },
+    "dateFormatsDbBuilderStart": {
+        "message": "Başlat",
+        "description": "Date formats database builder box: button that starts or resumes the crawl"
+    },
+    "dateFormatsDbBuilderStop": {
+        "message": "Durdur",
+        "description": "Date formats database builder box: button that stops the crawl"
+    },
+    "dateFormatsDbBuilderDownload": {
+        "message": "date-formats-data.js dosyasını indir",
+        "description": "Date formats database builder box: button that downloads the generated data file"
+    },
+    "dateFormatsDbBuilderDiscard": {
+        "message": "Sil",
+        "description": "Date formats database builder box: button that discards the saved progress"
+    },
+    "dateFormatsDbBuilderDiscarded": {
+        "message": "Kaydedilen ilerleme silindi.",
+        "description": "Date formats database builder box: status after the saved progress is discarded"
+    },
+    "dateFormatsDbBuilderSaved": {
+        "message": "Kaydedilen ilerleme: $TOTAL$ ülkeden $DONE$, başlangıç $DATE$.",
+        "description": "Date formats database builder box: the saved progress",
+        "placeholders": {
+            "done": {
+                "content": "$1",
+                "example": "12"
+            },
+            "total": {
+                "content": "$2",
+                "example": "194"
+            },
+            "date": {
+                "content": "$3",
+                "example": "2026-12-18"
+            }
+        }
+    },
+    "dateFormatsDbBuilderNothingToDo": {
+        "message": "Tüm ülkeler tarandı: dosyayı indirin ya da yeniden taramak için ilerlemeyi silin.",
+        "description": "Date formats database builder box: status when every country is crawled already"
+    },
+    "dateFormatsDbBuilderProgress": {
+        "message": "$COUNTRY$ okunuyor ($TOTAL$ ülkeden $DONE$)…",
+        "description": "Date formats database builder box: status while a country is crawled",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            },
+            "done": {
+                "content": "$2",
+                "example": "12"
+            },
+            "total": {
+                "content": "$3",
+                "example": "194"
+            }
+        }
+    },
+    "dateFormatsDbBuilderEstimate": {
+        "message": "Yaklaşık $MINUTES$ dk kaldı.",
+        "description": "Date formats database builder box: time left",
+        "placeholders": {
+            "minutes": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "dateFormatsDbBuilderStopping": {
+        "message": "Bu ülkeden sonra duruluyor…",
+        "description": "Date formats database builder box: status after Stop is pressed"
+    },
+    "dateFormatsDbBuilderStopped": {
+        "message": "Durduruldu ve ayarlarınız yeniden $COUNTRY$ oldu. Devam etmek için yeniden başlatın.",
+        "description": "Date formats database builder box: status when the crawl stopped before the end and the settings were saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderFinished": {
+        "message": "Bitti: $OK$ ülke okundu, $ERRORS$ ülkede hata var. Ayarlarınız yeniden $COUNTRY$ oldu.",
+        "description": "Date formats database builder box: status at the end of the crawl",
+        "placeholders": {
+            "ok": {
+                "content": "$1",
+                "example": "190"
+            },
+            "errors": {
+                "content": "$2",
+                "example": "4"
+            },
+            "country": {
+                "content": "$3",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestoring": {
+        "message": "Ayarlarınız geri kaydediliyor: $COUNTRY$…",
+        "description": "Date formats database builder box: status while the settings found before the crawl are saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestored": {
+        "message": "Ayarlarınız yeniden $COUNTRY$ oldu.",
+        "description": "Date formats database builder box: status after the Restore button saved the settings back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestoreFailed": {
+        "message": "Ayarlarınız yeniden $COUNTRY$ olarak kaydedilemedi: Geri yükle'yi kullanın ya da bu sayfada ayarlayın.",
+        "description": "Date formats database builder box: error when the settings could not be saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderInterrupted": {
+        "message": "Bir tarama yarıda kaldı: biçimlendirme ülkeniz artık $COUNTRY$ olmayabilir.",
+        "description": "Date formats database builder box: warning when a crawl was interrupted before the settings were saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestore": {
+        "message": "Geri yükle",
+        "description": "Date formats database builder box: button that saves back the settings found before an interrupted crawl"
+    },
+    "dateFormatsDbBuilderPreviewMismatch": {
+        "message": "önizleme ($PREVIEW$) okunamıyor",
+        "description": "Date formats database builder box: note when the preview of the saved settings does not read with the format of the booking form",
+        "placeholders": {
+            "preview": {
+                "content": "$1",
+                "example": "18/12/2026 13:18"
+            }
+        }
+    },
+    "dateFormatsDbBuilderPageLost": {
+        "message": "Oyun Dil Ayarları sayfasını döndürmedi: sayfayı yenileyip yeniden deneyin.",
+        "description": "Date formats database builder box: error when the game returns another page than the Language Settings one (e.g. after a logout)"
+    },
+    "dateFormatsDbBuilderColumnCountry": {
+        "message": "Ülke",
+        "description": "Date formats database builder box: results table column"
+    },
+    "dateFormatsDbBuilderColumnDate": {
+        "message": "Tarih",
+        "description": "Date formats database builder box: results table column"
+    },
+    "dateFormatsDbBuilderColumnTime": {
+        "message": "Saat",
+        "description": "Date formats database builder box: results table column"
+    },
+    "dateFormatsDbBuilderColumnNote": {
+        "message": "ÖÖ / ÖS ya da hata",
+        "description": "Date formats database builder box: results table column with the 12-hour clock words or the error"
+    },
+    "tvBadgeFits": {
+        "message": "Uygun",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation that fits the band schedule"
+    },
+    "tvBadgeTight": {
+        "message": "Sıkışık",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation with little free time before or after it"
+    },
+    "tvBadgeClash": {
+        "message": "Çakışma",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation that clashes with the band schedule"
+    },
+    "tvBadgeUnknown": {
+        "message": "Kontrol edilemedi",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation whose verdict cannot be computed"
+    },
+    "tvBadgeChecking": {
+        "message": "Kontrol ediliyor…",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge shown while the schedule is read"
+    },
+    "tvSummaryOne": {
+        "message": "1 davet: $DETAILS$",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line above the invitations table, one invitation",
+        "placeholders": {
+            "details": {
+                "content": "$1",
+                "example": "1 clash"
+            }
+        }
+    },
+    "tvSummaryMany": {
+        "message": "$COUNT$ davet: $DETAILS$",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line above the invitations table",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            },
+            "details": {
+                "content": "$2",
+                "example": "1 fits, 1 clash"
+            }
+        }
+    },
+    "tvSummaryFits": {
+        "message": "$COUNT$ uygun",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations fit",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSummaryTight": {
+        "message": "$COUNT$ sıkışık",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations are tight",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSummaryClash": {
+        "message": "$COUNT$ çakışma",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations clash",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSummaryUnknown": {
+        "message": "$COUNT$ kontrol edilemedi",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations cannot be checked",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSelectClashes": {
+        "message": "Çakışanları seç",
+        "description": "TV appearance checker of the Artist TV Appearances page: button next to Decline / Accept that ticks the invitations that clash"
+    },
+    "tvSelectClashesTitle": {
+        "message": "Grubun programıyla çakışan davetleri işaretler (tek çakışması başka bir davet olanları değil), Reddet için hazır olur. Hiçbir şey gönderilmez.",
+        "description": "TV appearance checker of the Artist TV Appearances page: tooltip of the Select clashes button"
+    },
+    "tvSelectClashesNone": {
+        "message": "Hiçbir davet grubun programıyla çakışmıyor.",
+        "description": "TV appearance checker of the Artist TV Appearances page: tooltip of the disabled Select clashes button"
+    },
+    "tvReasonItem": {
+        "message": "$NAME$ ile çakışıyor ($TIME$)",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the slot overlaps a schedule item",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Rock in Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "11/01/2027, 16:00"
+            }
+        }
+    },
+    "tvReasonUnknownItem": {
+        "message": "Bilinmeyen türde bir öğeyle çakışıyor: $NAME$ ($TIME$)",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the slot overlaps a schedule item of a type the extension does not know",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Something"
+            },
+            "time": {
+                "content": "$2",
+                "example": "11/01/2027, 16:00"
+            }
+        }
+    },
+    "tvReasonInvitation": {
+        "message": "Davetle çakışıyor: $NAME$ $TIME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the slot overlaps another pending invitation",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "The Tromsø Bromance Show"
+            },
+            "time": {
+                "content": "$2",
+                "example": "11/01/2027, 18:00"
+            }
+        }
+    },
+    "tvReasonBusLeaves": {
+        "message": "Otobüs $TIME$ saatinde $CITY$ şehrinden ayrılıyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the tour bus leaves the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonBusArrives": {
+        "message": "Otobüs $TIME$ saatinde $CITY$ şehrine varıyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the tour bus arrives in the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonFlightLeaves": {
+        "message": "Uçuş $TIME$ saatinde $CITY$ şehrinden kalkıyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: a flight leaves the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonFlightArrives": {
+        "message": "Uçuş $TIME$ saatinde $CITY$ şehrine iniyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: a flight arrives in the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonTravelling": {
+        "message": "Grup $CITY$ şehrine yolculuk ediyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the band is travelling during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Los Angeles"
+            }
+        }
+    },
+    "tvReasonTravellingUnknown": {
+        "message": "Grup yolculukta",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the band is travelling during the slot, destination unknown"
+    },
+    "tvReasonElsewhere": {
+        "message": "Grup $CITY$ şehrinde",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the band is in another city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Los Angeles"
+            }
+        }
+    },
+    "tvCantSchedule": {
+        "message": "Grubun Program sayfası okunamıyor.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the Schedule page cannot be read"
+    },
+    "tvCantFormatNoSettings": {
+        "message": "Tarih biçimi öğrenilemiyor: Dil Ayarları sayfası okunamıyor.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the Language Settings page cannot be read"
+    },
+    "tvCantFormatUnsupported": {
+        "message": "$COUNTRY$ biçimlendirme ülkesinin tarihleri okunamıyor: oyunun dil ayarlarında başka birini seçin.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the dates of this Formatting Country cannot be read",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "tvCantFormatAmbiguous": {
+        "message": "Tarih biçimi bugün öğrenilemiyor ($TEXT$: gün ve ay aynı sayı). Grubun Program sayfasını ziyaret edin ya da yarın yeniden deneyin.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the day and the month of today's date are the same number, so their order cannot be learnt",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "05/05/2027"
+            }
+        }
+    },
+    "tvCantFormatDate": {
+        "message": "Tarih biçimi okunamıyor: $TEXT$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the date format cannot be read",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "18.12.2026"
+            }
+        }
+    },
+    "tvCantFormatTime": {
+        "message": "Saat biçimi okunamıyor: $TEXT$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the time format cannot be read",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "13h18"
+            }
+        }
+    },
+    "tvCantMeridiem": {
+        "message": "Yukarıdaki soruyu yanıtlayın: hangi sözcük öğleden sonra anlamına geliyor.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the 12-hour clock words are not known yet"
+    },
+    "tvCantDate": {
+        "message": "Bu tarih okunamıyor: $TEXT$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the date of the invitation cannot be read",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "11/01/2027, 18:00"
+            }
+        }
+    },
+    "tvCantStation": {
+        "message": "$STATION$ istasyonunun şehri okunamıyor.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the city of the TV station cannot be read",
+        "placeholders": {
+            "station": {
+                "content": "$1",
+                "example": "NRK"
+            }
+        }
+    },
+    "tvCantOffset": {
+        "message": "$CITY$ yerel saati okunamıyor.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the local time of the city cannot be read",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            }
+        }
+    },
+    "tvCantLocation": {
+        "message": "Grubun o saatte nerede olduğu anlaşılamıyor.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: where the band is at that time cannot be told"
+    },
+    "tvCantError": {
+        "message": "Bir şeyler ters gitti: $ERROR$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: an unexpected error",
+        "placeholders": {
+            "error": {
+                "content": "$1",
+                "example": "TypeError"
+            }
+        }
+    },
+    "tvMeridiemQuestionTwo": {
+        "message": "Tarihleriniz 12 saatlik saat kullanıyor: hangi sözcük öğleden sonra (öğlen 12:00 ile gece yarısı arası) anlamına geliyor?",
+        "description": "TV appearance checker of the Artist TV Appearances page: question above the invitations table when the 12-hour clock words are not known; the answers are the two words as buttons"
+    },
+    "tvMeridiemQuestionOne": {
+        "message": "Tarihleriniz 12 saatlik saat kullanıyor: \"$WORD$\" sabah mı yoksa öğleden sonra mı demek?",
+        "description": "TV appearance checker of the Artist TV Appearances page: question above the invitations table when only one 12-hour clock word was seen",
+        "placeholders": {
+            "word": {
+                "content": "$1",
+                "example": "PM"
+            }
+        }
+    },
+    "tvMeridiemMorning": {
+        "message": "Sabah",
+        "description": "TV appearance checker of the Artist TV Appearances page: answer button: the word means morning"
+    },
+    "tvMeridiemAfternoon": {
+        "message": "Öğleden sonra",
+        "description": "TV appearance checker of the Artist TV Appearances page: answer button: the word means afternoon"
+    },
+    "tvMeridiemNoWord": {
+        "message": "Tarihleriniz 12 saatlik saat kullanıyor ama henüz hiçbir saat okunmadı: grubun Program sayfasını ziyaret edip geri gelin.",
+        "description": "TV appearance checker of the Artist TV Appearances page: message when the dates use a 12-hour clock but no time with its word was read yet"
+    },
+    "tvCityDate": {
+        "message": "$CITY$ · $DATE$",
+        "description": "TV appearance checker of the Artist TV Appearances page: title of a verdict: the city of the TV station and the date",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "date": {
+                "content": "$2",
+                "example": "11/01/2027"
+            }
+        }
+    },
+    "tvInCity": {
+        "message": "$CITY$ şehrinde: $FROM$ – $TO$",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: when the band is in the TV city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            },
+            "from": {
+                "content": "$2",
+                "example": "26/12/2026, 21:00"
+            },
+            "to": {
+                "content": "$3",
+                "example": "27/12/2026, 21:00"
+            }
+        }
+    },
+    "tvOpenStart": {
+        "message": "programın başı",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the band is in the city since before the first schedule row"
+    },
+    "tvOpenEnd": {
+        "message": "programın sonu",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the band stays in the city after the last schedule row"
+    },
+    "tvLineBefore": {
+        "message": "Önce",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of the line before the TV slot"
+    },
+    "tvLineTv": {
+        "message": "TV",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of the TV slot line"
+    },
+    "tvLineAfter": {
+        "message": "Sonra",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of the line after the TV slot"
+    },
+    "tvLineOverlap": {
+        "message": "Çakışma",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of a schedule item that overlaps the TV slot"
+    },
+    "tvBusArrives": {
+        "message": "Otobüs $CITY$ şehrine varıyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the tour bus arrives in the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvBusLeaves": {
+        "message": "Otobüs $CITY$ şehrinden ayrılıyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the tour bus leaves the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvFlightArrives": {
+        "message": "Uçuş $CITY$ şehrine iniyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: a flight arrives in the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvFlightLeaves": {
+        "message": "Uçuş $CITY$ şehrinden kalkıyor",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: a flight leaves the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvNothingBefore": {
+        "message": "Öncesinde planlanmış bir şey yok",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: nothing in the schedule before the slot"
+    },
+    "tvNothingAfter": {
+        "message": "Sonrasında planlanmış bir şey yok",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: nothing in the schedule after the slot"
+    },
+    "tvFreeHours": {
+        "message": "$HOURS$ sa boş",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours between the TV slot and the previous or next item",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "tvFreeBoth": {
+        "message": "önce $BEFORE$ sa, sonra $AFTER$ sa boş",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours before and after the TV slot",
+        "placeholders": {
+            "before": {
+                "content": "$1",
+                "example": "16"
+            },
+            "after": {
+                "content": "$2",
+                "example": "3"
+            }
+        }
+    },
+    "tvFreeBefore": {
+        "message": "önce $HOURS$ sa boş",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours before the TV slot, nothing after it",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "16"
+            }
+        }
+    },
+    "tvFreeAfter": {
+        "message": "sonra $HOURS$ sa boş",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours after the TV slot, nothing before it",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "tvFreeNone": {
+        "message": "çevresinde planlanmış başka bir şey yok",
+        "description": "TV appearance checker of the Artist TV Appearances page: nothing in the schedule before or after the TV slot"
+    },
+    "tvNoteSlot": {
+        "message": "TV $FROM$–$TO$ · $FREE$",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline layout: the line under the bar, with the slot times and the free hours",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "13:00"
+            },
+            "to": {
+                "content": "$2",
+                "example": "15:00"
+            },
+            "free": {
+                "content": "$3",
+                "example": "16 h free before, 3 h after"
+            }
+        }
+    },
+    "tvHours": {
+        "message": "$HOURS$ sa",
+        "description": "TV appearance checker of the Artist TV Appearances page: agenda pop-up: the duration of an item",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "2"
+            }
+        }
+    },
+    "tvSlotLabel": {
+        "message": "TV programı: $NAME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: agenda pop-up: the line of the TV slot",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "The Tromsø Bromance Show"
+            }
+        }
+    },
+    "tvLaneBand": {
+        "message": "Grup",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline layout: label of the lane of the band"
+    },
+    "tvLaneTv": {
+        "message": "TV",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline layout: label of the lane of the TV slot"
+    },
+    "tvLegendCity": {
+        "message": "TV şehrinde",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the band is in the TV city"
+    },
+    "tvLegendTravel": {
+        "message": "Yolculukta",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the band is travelling"
+    },
+    "tvLegendAway": {
+        "message": "Başka yerde",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the band is in another city"
+    },
+    "tvLegendItem": {
+        "message": "Taahhüt",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: a schedule item that counts"
+    },
+    "tvLegendSlot": {
+        "message": "TV saati",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the TV slot"
+    },
+    "tvLegendOverlap": {
+        "message": "Çakışma",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: an overlap"
+    },
+    "navTvAppearances": {
+        "message": "TV Programları",
+        "description": "Options page, TV Appearances tab: name of the tab in the side menu"
+    },
+    "optTvTitle": {
+        "message": "TV Programı Denetleyicisi",
+        "description": "Options page, TV Appearances tab: title of the card"
+    },
+    "optTvDescription": {
+        "message": "Bir grubun TV Programları sayfasında her davetin grubun programına uyup uymadığını söyler: grup, programın tamamı boyunca TV istasyonunun şehrinde ve boş olmalıdır.",
+        "description": "Options page, TV Appearances tab: description of the feature"
+    },
+    "optTvEnable": {
+        "message": "TV programı denetleyicisini etkinleştir",
+        "description": "Options page, TV Appearances tab: switch of the feature"
+    },
+    "optTvLayout": {
+        "message": "Düzen",
+        "description": "Options page, TV Appearances tab: label of the layout select"
+    },
+    "optTvLayoutTooltip": {
+        "message": "Zaman çizelgesi: her davetin altında günün çubuğu. Önce / sonra: her davetin altında programın etrafındaki taahhütler. Rozet: tarihin altında bir rozet, grubun ajandası açılır pencerede.",
+        "description": "Options page, TV Appearances tab: tooltip of the layout select"
+    },
+    "optTvLayoutTimeline": {
+        "message": "Zaman çizelgesi",
+        "description": "Options page, TV Appearances tab: layout option: a day bar"
+    },
+    "optTvLayoutInline": {
+        "message": "Önce / sonra",
+        "description": "Options page, TV Appearances tab: layout option: before / after lines"
+    },
+    "optTvLayoutBadge": {
+        "message": "Açılır pencereli rozet",
+        "description": "Options page, TV Appearances tab: layout option: a badge with an agenda pop-up"
+    },
+    "optTvTightHours": {
+        "message": "Kaç boş saatin altında sıkışık (0–12)",
+        "description": "Options page, TV Appearances tab: label of the Tight threshold"
+    },
+    "optTvTightHoursTooltip": {
+        "message": "Programından önce ya da sonra bundan az boş saati olan davet Sıkışık olarak işaretlenir. 0, Sıkışık işaretini kapatır.",
+        "description": "Options page, TV Appearances tab: tooltip of the Tight threshold"
+    },
+    "optTvGroupExtras": {
+        "message": "Ekstralar",
+        "description": "Options page, TV Appearances tab: title of the group of extras"
+    },
+    "optTvAnnotateScheduled": {
+        "message": "Planlanmış programları da denetle",
+        "description": "Options page, TV Appearances tab: switch: check the scheduled appearances too"
+    },
+    "optTvSelectClashes": {
+        "message": "Reddet düğmesinin yanına \"Çakışanları seç\" düğmesi ekle",
+        "description": "Options page, TV Appearances tab: switch: add the Select clashes button"
+    },
+    "optTvSelectClashesTooltip": {
+        "message": "Yalnızca grubun programıyla çakışan davetleri işaretler: siz Reddet düğmesine tıklayana kadar hiçbir şey reddedilmez.",
+        "description": "Options page, TV Appearances tab: tooltip of the Select clashes switch"
+    },
+    "optTvSummary": {
+        "message": "Davetlerin üstünde bir özet satırı göster",
+        "description": "Options page, TV Appearances tab: switch: show the summary line"
+    },
+    "optTvGroupClashes": {
+        "message": "Çakışma sayılanlar",
+        "description": "Options page, TV Appearances tab: title of the group of clash switches"
+    },
+    "optTvClashesDescription": {
+        "message": "Grup programın tamamı boyunca istasyonun şehrinde değilse ya da program bu öğelerden biriyle çakışıyorsa davet çakışır. Bilinmeyen türdeki öğeler her zaman sayılır.",
+        "description": "Options page, TV Appearances tab: description of the clash switches"
+    },
+    "optTvClashShow": {
+        "message": "Konserler",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashTv": {
+        "message": "Kabul edilmiş TV programları",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashJam": {
+        "message": "Jam seansları",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashRecording": {
+        "message": "Kayıt seansları",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashVideo": {
+        "message": "Video çekimleri",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashReleaseParty": {
+        "message": "Çıkış partileri",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashFlight": {
+        "message": "Uçuşlar (kalkışlar ve inişler)",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashManual": {
+        "message": "Elle girilenler",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "tvOverlapHours": {
+        "message": "$HOURS$ sa çakışma",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines, hours the TV slot overlaps the previous or next item",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvVerdictFits": {
+        "message": "$CITY$ şehrinde ve $FROM$ – $TO$ arası boş",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge pop-up, the sentence of an invitation that fits",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            },
+            "from": {
+                "content": "$2",
+                "example": "13:00"
+            },
+            "to": {
+                "content": "$3",
+                "example": "15:00"
+            }
+        }
+    },
+    "tvVerdictTight": {
+        "message": "Programdan önce ya da sonra $HOURS$ saatten az boş zaman",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge pop-up, the sentence of an invitation with little free time around it",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

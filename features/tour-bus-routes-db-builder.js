@@ -22,8 +22,8 @@
  * loads.
  *
  * Every request goes through TimedFetch (DbBuilderHelper.fetchDocument), to avoid being logged out.
- * ScheduleItem, ScheduleList, ScheduleTimeFormat, BandVehicle, BatchScheduler and canBookTransports() come from
- * features/bus-schedule-helper.js.
+ * ScheduleItem, ScheduleList and BandVehicle come from common/schedule.js, GameTimeFormat from common/utils.js,
+ * BatchScheduler and canBookTransports() from features/bus-schedule-helper.js.
  */
 (function () {
     'use strict';
@@ -158,7 +158,7 @@
      * Finds the "transport leaves town" rows of a city at a slot.
      *
      * @param {ScheduleItem[]} items
-     * @param {ScheduleTimeFormat} format
+     * @param {GameTimeFormat} format
      * @param {number} cityId
      * @param {number} slotHour Local hour index of the slot
      * @return {ScheduleItem[]}
@@ -177,7 +177,7 @@
      * slot - 26 h ... slot + 10 h + 26 h. An item whose date cannot be read counts too.
      *
      * @param {ScheduleItem[]} items
-     * @param {ScheduleTimeFormat} format
+     * @param {GameTimeFormat} format
      * @param {number} slotHour Local hour index of the slot
      * @return {number}
      */
@@ -195,7 +195,7 @@
      * latest date that has one.
      *
      * @param {ScheduleItem[]} items
-     * @param {ScheduleTimeFormat} format
+     * @param {GameTimeFormat} format
      * @param {string[]} dates The dates of the booking form (yyyy-mm-dd), in the game order
      * @param {number[]} hours The hours of the booking form
      * @return {{date: string, hour: number}|null} null when no slot is free
@@ -203,7 +203,7 @@
     function findFreeSlot(items, format, dates, hours) {
         for (let i = dates.length - 1; i >= 0; i--) {
             for (const hour of hours) {
-                if (!countClashes(items, format, ScheduleTimeFormat.localHourOf(dates[i], hour))) return { date: dates[i], hour };
+                if (!countClashes(items, format, GameTimeFormat.localHourOf(dates[i], hour))) return { date: dates[i], hour };
             }
         }
         return null;
@@ -272,7 +272,7 @@
     /**
      * Books a route at the crawl slot, reads its duration and cancels it.
      *
-     * @param {{artistId: number, doc: Document, format: ScheduleTimeFormat, slot: {date: string, hour: number}, slotHour: number}} context
+     * @param {{artistId: number, doc: Document, format: GameTimeFormat, slot: {date: string, hour: number}, slotHour: number}} context
      *   doc is replaced by the most recent page returned by the game
      * @param {{id: number}} departure
      * @param {{id: number}} arrival
@@ -284,8 +284,8 @@
         const bookButton = pick(BOOK_BUTTON_SELECTOR);
         const fields = {
             [pick(DEPARTURE_CITY_SELECTOR).name]: String(departure.id),
-            [pick(ScheduleTimeFormat.DATE_SELECT_CSS).name]: context.slot.date,
-            [pick(ScheduleTimeFormat.TIME_SELECT_CSS).name]: String(context.slot.hour),
+            [pick(GameTimeFormat.DATE_SELECT_CSS).name]: context.slot.date,
+            [pick(GameTimeFormat.TIME_SELECT_CSS).name]: String(context.slot.hour),
             [pick(ARRIVAL_CITY_SELECTOR).name]: String(arrival.id),
             [bookButton.name]: bookButton.value,
         };
@@ -344,9 +344,9 @@
      */
     async function cancelLeftover(entry) {
         const doc = await fetchSchedule(entry.artistId);
-        const format = new ScheduleTimeFormat(doc);
+        const format = await GameTimeFormat.load({ doc });
         const items = ScheduleList.fromDocument(doc).scheduleItems;
-        const leaves = findDepartures(items, format, entry.departure, ScheduleTimeFormat.localHourOf(entry.date, entry.hour));
+        const leaves = findDepartures(items, format, entry.departure, GameTimeFormat.localHourOf(entry.date, entry.hour));
 
         if (!leaves.length) {
             await removePending(entry);
@@ -560,8 +560,8 @@
 
         // Crawl slot
         box.appendChild(el('h3', msg('tourBusRoutesDbBuilderSlot')));
-        const dateSelect = copySelect(new CssSelectorHelper(ScheduleTimeFormat.DATE_SELECT_CSS).getSingle(), `${BOX_ID}-date`);
-        const hourSelect = copySelect(new CssSelectorHelper(ScheduleTimeFormat.TIME_SELECT_CSS).getSingle(), `${BOX_ID}-hour`);
+        const dateSelect = copySelect(new CssSelectorHelper(GameTimeFormat.DATE_SELECT_CSS).getSingle(), `${BOX_ID}-date`);
+        const hourSelect = copySelect(new CssSelectorHelper(GameTimeFormat.TIME_SELECT_CSS).getSingle(), `${BOX_ID}-hour`);
         const slotParagraph = el('p');
         slotParagraph.append(dateSelect, ' ', hourSelect);
         box.appendChild(slotParagraph);
@@ -615,12 +615,17 @@
 
         let format = null;
         let formatError = null;
-        try {
-            format = new ScheduleTimeFormat(document);
-        } catch (error) {
-            formatError = error;
-            Logger.warn(`${LOG_LABEL}: the dates of the page cannot be read`, error);
-        }
+        // The format of the account (common/utils.js), checked on the booking form of the page
+        const formatReady = GameTimeFormat.load({ doc: document })
+            .then(async loaded => loaded.readsBookingForm(document) ? loaded : GameTimeFormat.load({ doc: document, refresh: true }))
+            .then(loaded => {
+                if (!loaded.readsBookingForm(document)) throw new GameTimeFormatError('unknownDate', loaded.data.date);
+                format = loaded;
+            })
+            .catch(error => {
+                formatError = error;
+                Logger.warn(`${LOG_LABEL}: the dates of the page cannot be read`, error);
+            });
         let stopRequested = false;
         let running = false;
         let hasLeftovers = false;
@@ -658,7 +663,7 @@
                 return;
             }
             const items = ScheduleList.fromDocument(document).scheduleItems;
-            const clashes = countClashes(items, format, ScheduleTimeFormat.localHourOf(dateSelect.value, Number(hourSelect.value)));
+            const clashes = countClashes(items, format, GameTimeFormat.localHourOf(dateSelect.value, Number(hourSelect.value)));
             slotStatus.textContent = clashes ? msg('tourBusRoutesDbBuilderSlotBusy', [String(clashes)]) : msg('tourBusRoutesDbBuilderSlotFree');
         };
 
@@ -791,8 +796,8 @@
                 await refresh();
             }
 
-            const context = { artistId, doc: await fetchSchedule(artistId), slot, slotHour: ScheduleTimeFormat.localHourOf(slot.date, slot.hour) };
-            context.format = new ScheduleTimeFormat(context.doc);
+            const context = { artistId, doc: await fetchSchedule(artistId), slot, slotHour: GameTimeFormat.localHourOf(slot.date, slot.hour) };
+            context.format = await GameTimeFormat.load({ doc: context.doc });
             const clashes = countClashes(ScheduleList.fromDocument(context.doc).scheduleItems, context.format, context.slotHour);
             if (clashes) Logger.warn(`${LOG_LABEL}: the crawl slot ${formatSlot(slot)} is not free (${clashes} schedule items)`);
 
@@ -903,8 +908,12 @@
 
         // ── Initial state ──
 
-        showSuggestedSlot();
-        refresh(true)
+        startButton.disabled = true;
+        formatReady
+            .then(() => {
+                showSuggestedSlot();
+                return refresh(true);
+            })
             .then(loadProgress)
             .then(async progress => {
                 // A vehicle of another speed than the saved progress is told at once, not only by Start

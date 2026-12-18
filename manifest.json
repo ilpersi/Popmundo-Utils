@@ -56,7 +56,11 @@
                 "https://*.popmundo.com/User/Popmundo.aspx/User/LanguageSettings*"
             ],
             "js": [
-                "features/language-settings.js"
+                "common/date-formats-data.js",
+                "common/db-builder-helper.js",
+                "common/notifications.js",
+                "features/language-settings.js",
+                "features/date-formats-db-builder.js"
             ]
         },
         {
@@ -283,11 +287,23 @@
                 "https://*.popmundo.com/World/Popmundo.aspx/Artist/Schedule/*"
             ],
             "js": [
+                "common/date-formats-data.js",
+                "common/schedule.js",
                 "common/db-builder-helper.js",
                 "features/bus-schedule-helper-data.js",
                 "features/tour-bus-routes-db-builder.js",
                 "common/notifications.js",
                 "features/bus-schedule-helper.js"
+            ]
+        },
+        {
+            "matches": [
+                "https://*.popmundo.com/World/Popmundo.aspx/Artist/TVAppearances/*"
+            ],
+            "js": [
+                "common/date-formats-data.js",
+                "common/schedule.js",
+                "features/tv-appearance-checker.js"
             ]
         },
         {

@@ -87,6 +87,22 @@ const optionDetails = [
     { 'name': 'tb_batch_view_route', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'tb_batch_view_itinerary', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'tb_batch_view_table', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+
+    // TV appearance checker options (the content script keeps tv_tight_hours in its range)
+    { 'name': 'tv_enable', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_layout', 'default': 'timeline', 'save_cb': saveSelect, 'load_cb': loadSelect },
+    { 'name': 'tv_tight_hours', 'default': 1, 'save_cb': saveInteger, 'load_cb': loadInteger },
+    { 'name': 'tv_clash_show', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_clash_tv', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_clash_jam', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_clash_recording', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_clash_video', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_clash_release_party', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_clash_flight', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_clash_manual', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_annotate_scheduled', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_select_clashes', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'tv_summary', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'tb_batch_hide_notifications', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'tb_batch_auto_reload', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
 
@@ -176,6 +192,7 @@ const optionDetails = [
     { 'name': 'item_category_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'achievement_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'tour_bus_routes_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'date_formats_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
 ]
 
 /**

@@ -3919,5 +3919,931 @@
     "tourBusRoutesDbBuilderColumnDuration": {
         "message": "Duration",
         "description": "Column header of the live table of the tour bus routes database builder: duration, \"not available\" or the error"
+    },
+    "optDevDateFormatsDbBuilder": {
+        "message": "Enable Date Formats Database Builder",
+        "description": "Label for the checkbox that shows the Date Formats Database Builder box in the language settings page"
+    },
+    "dateFormatsDbBuilderTitle": {
+        "message": "Date Formats Database Builder",
+        "description": "Date formats database builder box of the Language Settings page (developer mode): title"
+    },
+    "dateFormatsDbBuilderInfo": {
+        "message": "Saves each of the $COUNT$ Formatting Countries in turn, reads its date and time format from the transport booking form of a VIP band's Schedule page, and saves your settings back at the end. It takes about 5 minutes.",
+        "description": "Date formats database builder box: what the crawl does",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "194"
+            }
+        }
+    },
+    "dateFormatsDbBuilderArtist": {
+        "message": "Artist id of a VIP band you are in:",
+        "description": "Date formats database builder box: label of the artist id input"
+    },
+    "dateFormatsDbBuilderNoArtist": {
+        "message": "Enter the artist id of a VIP band you are in.",
+        "description": "Date formats database builder box: error when the artist id input is empty or not a number"
+    },
+    "dateFormatsDbBuilderChecking": {
+        "message": "Checking the Schedule page of artist $ID$…",
+        "description": "Date formats database builder box: status while the Schedule page of the artist is checked",
+        "placeholders": {
+            "id": {
+                "content": "$1",
+                "example": "2759578"
+            }
+        }
+    },
+    "dateFormatsDbBuilderNoBookingForm": {
+        "message": "The Schedule page of artist $ID$ has no transport booking form: enter the id of a VIP band you are in.",
+        "description": "Date formats database builder box: error when the Schedule page of the artist has no transport booking form",
+        "placeholders": {
+            "id": {
+                "content": "$1",
+                "example": "2759578"
+            }
+        }
+    },
+    "dateFormatsDbBuilderStart": {
+        "message": "Start",
+        "description": "Date formats database builder box: button that starts or resumes the crawl"
+    },
+    "dateFormatsDbBuilderStop": {
+        "message": "Stop",
+        "description": "Date formats database builder box: button that stops the crawl"
+    },
+    "dateFormatsDbBuilderDownload": {
+        "message": "Download date-formats-data.js",
+        "description": "Date formats database builder box: button that downloads the generated data file"
+    },
+    "dateFormatsDbBuilderDiscard": {
+        "message": "Discard",
+        "description": "Date formats database builder box: button that discards the saved progress"
+    },
+    "dateFormatsDbBuilderDiscarded": {
+        "message": "The saved progress is discarded.",
+        "description": "Date formats database builder box: status after the saved progress is discarded"
+    },
+    "dateFormatsDbBuilderSaved": {
+        "message": "Saved progress: $DONE$ of $TOTAL$ countries, started on $DATE$.",
+        "description": "Date formats database builder box: the saved progress",
+        "placeholders": {
+            "done": {
+                "content": "$1",
+                "example": "12"
+            },
+            "total": {
+                "content": "$2",
+                "example": "194"
+            },
+            "date": {
+                "content": "$3",
+                "example": "2026-12-18"
+            }
+        }
+    },
+    "dateFormatsDbBuilderNothingToDo": {
+        "message": "Every country is crawled: download the file, or discard the progress to crawl again.",
+        "description": "Date formats database builder box: status when every country is crawled already"
+    },
+    "dateFormatsDbBuilderProgress": {
+        "message": "Reading $COUNTRY$ ($DONE$ of $TOTAL$)…",
+        "description": "Date formats database builder box: status while a country is crawled",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            },
+            "done": {
+                "content": "$2",
+                "example": "12"
+            },
+            "total": {
+                "content": "$3",
+                "example": "194"
+            }
+        }
+    },
+    "dateFormatsDbBuilderEstimate": {
+        "message": "About $MINUTES$ min left.",
+        "description": "Date formats database builder box: time left",
+        "placeholders": {
+            "minutes": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "dateFormatsDbBuilderStopping": {
+        "message": "Stopping after this country…",
+        "description": "Date formats database builder box: status after Stop is pressed"
+    },
+    "dateFormatsDbBuilderStopped": {
+        "message": "Stopped, and your settings are back to $COUNTRY$. Start again to resume.",
+        "description": "Date formats database builder box: status when the crawl stopped before the end and the settings were saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderFinished": {
+        "message": "Done: $OK$ countries read, $ERRORS$ with errors. Your settings are back to $COUNTRY$.",
+        "description": "Date formats database builder box: status at the end of the crawl",
+        "placeholders": {
+            "ok": {
+                "content": "$1",
+                "example": "190"
+            },
+            "errors": {
+                "content": "$2",
+                "example": "4"
+            },
+            "country": {
+                "content": "$3",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestoring": {
+        "message": "Saving your settings back: $COUNTRY$…",
+        "description": "Date formats database builder box: status while the settings found before the crawl are saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestored": {
+        "message": "Your settings are back to $COUNTRY$.",
+        "description": "Date formats database builder box: status after the Restore button saved the settings back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestoreFailed": {
+        "message": "Your settings could not be saved back to $COUNTRY$: use Restore, or set them on this page.",
+        "description": "Date formats database builder box: error when the settings could not be saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderInterrupted": {
+        "message": "A crawl was interrupted: your Formatting Country may not be $COUNTRY$ anymore.",
+        "description": "Date formats database builder box: warning when a crawl was interrupted before the settings were saved back",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "dateFormatsDbBuilderRestore": {
+        "message": "Restore",
+        "description": "Date formats database builder box: button that saves back the settings found before an interrupted crawl"
+    },
+    "dateFormatsDbBuilderPreviewMismatch": {
+        "message": "the preview ($PREVIEW$) does not read",
+        "description": "Date formats database builder box: note when the preview of the saved settings does not read with the format of the booking form",
+        "placeholders": {
+            "preview": {
+                "content": "$1",
+                "example": "18/12/2026 13:18"
+            }
+        }
+    },
+    "dateFormatsDbBuilderPageLost": {
+        "message": "The game did not return the Language Settings page: reload the page and try again.",
+        "description": "Date formats database builder box: error when the game returns another page than the Language Settings one (e.g. after a logout)"
+    },
+    "dateFormatsDbBuilderColumnCountry": {
+        "message": "Country",
+        "description": "Date formats database builder box: results table column"
+    },
+    "dateFormatsDbBuilderColumnDate": {
+        "message": "Date",
+        "description": "Date formats database builder box: results table column"
+    },
+    "dateFormatsDbBuilderColumnTime": {
+        "message": "Time",
+        "description": "Date formats database builder box: results table column"
+    },
+    "dateFormatsDbBuilderColumnNote": {
+        "message": "AM / PM or error",
+        "description": "Date formats database builder box: results table column with the 12-hour clock words or the error"
+    },
+    "tvBadgeFits": {
+        "message": "Fits",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation that fits the band schedule"
+    },
+    "tvBadgeTight": {
+        "message": "Tight",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation with little free time before or after it"
+    },
+    "tvBadgeClash": {
+        "message": "Clash",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation that clashes with the band schedule"
+    },
+    "tvBadgeUnknown": {
+        "message": "Can't check",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge of an invitation whose verdict cannot be computed"
+    },
+    "tvBadgeChecking": {
+        "message": "Checking…",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge shown while the schedule is read"
+    },
+    "tvSummaryOne": {
+        "message": "1 invitation: $DETAILS$",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line above the invitations table, one invitation",
+        "placeholders": {
+            "details": {
+                "content": "$1",
+                "example": "1 clash"
+            }
+        }
+    },
+    "tvSummaryMany": {
+        "message": "$COUNT$ invitations: $DETAILS$",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line above the invitations table",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "2"
+            },
+            "details": {
+                "content": "$2",
+                "example": "1 fits, 1 clash"
+            }
+        }
+    },
+    "tvSummaryFits": {
+        "message": "$COUNT$ fits",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations fit",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSummaryTight": {
+        "message": "$COUNT$ tight",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations are tight",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSummaryClash": {
+        "message": "$COUNT$ clash",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations clash",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSummaryUnknown": {
+        "message": "$COUNT$ can't check",
+        "description": "TV appearance checker of the Artist TV Appearances page: summary line: how many invitations cannot be checked",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvSelectClashes": {
+        "message": "Select clashes",
+        "description": "TV appearance checker of the Artist TV Appearances page: button next to Decline / Accept that ticks the invitations that clash"
+    },
+    "tvSelectClashesTitle": {
+        "message": "Ticks the invitations that clash with the band schedule (not those whose only clash is another invitation), ready for Decline. Nothing is sent.",
+        "description": "TV appearance checker of the Artist TV Appearances page: tooltip of the Select clashes button"
+    },
+    "tvSelectClashesNone": {
+        "message": "No invitation clashes with the band schedule.",
+        "description": "TV appearance checker of the Artist TV Appearances page: tooltip of the disabled Select clashes button"
+    },
+    "tvReasonItem": {
+        "message": "Overlaps $NAME$ ($TIME$)",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the slot overlaps a schedule item",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Rock in Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "11/01/2027, 16:00"
+            }
+        }
+    },
+    "tvReasonUnknownItem": {
+        "message": "Overlaps an item of unknown type: $NAME$ ($TIME$)",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the slot overlaps a schedule item of a type the extension does not know",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "Something"
+            },
+            "time": {
+                "content": "$2",
+                "example": "11/01/2027, 16:00"
+            }
+        }
+    },
+    "tvReasonInvitation": {
+        "message": "Overlaps invitation: $NAME$ $TIME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the slot overlaps another pending invitation",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "The Tromsø Bromance Show"
+            },
+            "time": {
+                "content": "$2",
+                "example": "11/01/2027, 18:00"
+            }
+        }
+    },
+    "tvReasonBusLeaves": {
+        "message": "Bus leaves $CITY$ at $TIME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the tour bus leaves the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonBusArrives": {
+        "message": "Bus arrives in $CITY$ at $TIME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the tour bus arrives in the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonFlightLeaves": {
+        "message": "Flight leaves $CITY$ at $TIME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: a flight leaves the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonFlightArrives": {
+        "message": "Flight arrives in $CITY$ at $TIME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: a flight arrives in the TV city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "time": {
+                "content": "$2",
+                "example": "19:00"
+            }
+        }
+    },
+    "tvReasonTravelling": {
+        "message": "The band is travelling to $CITY$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the band is travelling during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Los Angeles"
+            }
+        }
+    },
+    "tvReasonTravellingUnknown": {
+        "message": "The band is travelling",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the band is travelling during the slot, destination unknown"
+    },
+    "tvReasonElsewhere": {
+        "message": "The band is in $CITY$",
+        "description": "TV appearance checker of the Artist TV Appearances page: clash reason: the band is in another city during the slot",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Los Angeles"
+            }
+        }
+    },
+    "tvCantSchedule": {
+        "message": "The band's Schedule page can't be read.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the Schedule page cannot be read"
+    },
+    "tvCantFormatNoSettings": {
+        "message": "The date format can't be learnt: the Language Settings page can't be read.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the Language Settings page cannot be read"
+    },
+    "tvCantFormatUnsupported": {
+        "message": "The dates of the Formatting Country $COUNTRY$ can't be read: choose another one in the game's language settings.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the dates of this Formatting Country cannot be read",
+        "placeholders": {
+            "country": {
+                "content": "$1",
+                "example": "Italy"
+            }
+        }
+    },
+    "tvCantFormatAmbiguous": {
+        "message": "The date format can't be learnt today ($TEXT$: the day and the month are the same number). Visit the band's Schedule page, or try again tomorrow.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the day and the month of today's date are the same number, so their order cannot be learnt",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "05/05/2027"
+            }
+        }
+    },
+    "tvCantFormatDate": {
+        "message": "The date format can't be read: $TEXT$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the date format cannot be read",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "18.12.2026"
+            }
+        }
+    },
+    "tvCantFormatTime": {
+        "message": "The time format can't be read: $TEXT$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the time format cannot be read",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "13h18"
+            }
+        }
+    },
+    "tvCantMeridiem": {
+        "message": "Answer the question above: which word means afternoon.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the 12-hour clock words are not known yet"
+    },
+    "tvCantDate": {
+        "message": "This date can't be read: $TEXT$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the date of the invitation cannot be read",
+        "placeholders": {
+            "text": {
+                "content": "$1",
+                "example": "11/01/2027, 18:00"
+            }
+        }
+    },
+    "tvCantStation": {
+        "message": "The city of $STATION$ can't be read.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the city of the TV station cannot be read",
+        "placeholders": {
+            "station": {
+                "content": "$1",
+                "example": "NRK"
+            }
+        }
+    },
+    "tvCantOffset": {
+        "message": "The local time of $CITY$ can't be read.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the local time of the city cannot be read",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            }
+        }
+    },
+    "tvCantLocation": {
+        "message": "Where the band is at that time can't be told.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: where the band is at that time cannot be told"
+    },
+    "tvCantError": {
+        "message": "Something went wrong: $ERROR$",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: an unexpected error",
+        "placeholders": {
+            "error": {
+                "content": "$1",
+                "example": "TypeError"
+            }
+        }
+    },
+    "tvMeridiemQuestionTwo": {
+        "message": "Your dates use a 12-hour clock: which word means afternoon (from 12:00 noon to midnight)?",
+        "description": "TV appearance checker of the Artist TV Appearances page: question above the invitations table when the 12-hour clock words are not known; the answers are the two words as buttons"
+    },
+    "tvMeridiemQuestionOne": {
+        "message": "Your dates use a 12-hour clock: does \"$WORD$\" mean morning or afternoon?",
+        "description": "TV appearance checker of the Artist TV Appearances page: question above the invitations table when only one 12-hour clock word was seen",
+        "placeholders": {
+            "word": {
+                "content": "$1",
+                "example": "PM"
+            }
+        }
+    },
+    "tvMeridiemMorning": {
+        "message": "Morning",
+        "description": "TV appearance checker of the Artist TV Appearances page: answer button: the word means morning"
+    },
+    "tvMeridiemAfternoon": {
+        "message": "Afternoon",
+        "description": "TV appearance checker of the Artist TV Appearances page: answer button: the word means afternoon"
+    },
+    "tvMeridiemNoWord": {
+        "message": "Your dates use a 12-hour clock, but no time was read yet: visit the band's Schedule page, then come back.",
+        "description": "TV appearance checker of the Artist TV Appearances page: message when the dates use a 12-hour clock but no time with its word was read yet"
+    },
+    "tvCityDate": {
+        "message": "$CITY$ · $DATE$",
+        "description": "TV appearance checker of the Artist TV Appearances page: title of a verdict: the city of the TV station and the date",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Tromsø"
+            },
+            "date": {
+                "content": "$2",
+                "example": "11/01/2027"
+            }
+        }
+    },
+    "tvInCity": {
+        "message": "In $CITY$ from $FROM$ to $TO$",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: when the band is in the TV city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            },
+            "from": {
+                "content": "$2",
+                "example": "26/12/2026, 21:00"
+            },
+            "to": {
+                "content": "$3",
+                "example": "27/12/2026, 21:00"
+            }
+        }
+    },
+    "tvOpenStart": {
+        "message": "the start of the schedule",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the band is in the city since before the first schedule row"
+    },
+    "tvOpenEnd": {
+        "message": "the end of the schedule",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the band stays in the city after the last schedule row"
+    },
+    "tvLineBefore": {
+        "message": "Before",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of the line before the TV slot"
+    },
+    "tvLineTv": {
+        "message": "TV",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of the TV slot line"
+    },
+    "tvLineAfter": {
+        "message": "After",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of the line after the TV slot"
+    },
+    "tvLineOverlap": {
+        "message": "Overlap",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: tag of a schedule item that overlaps the TV slot"
+    },
+    "tvBusArrives": {
+        "message": "Bus arrives in $CITY$",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the tour bus arrives in the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvBusLeaves": {
+        "message": "Bus leaves $CITY$",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: the tour bus leaves the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvFlightArrives": {
+        "message": "Flight arrives in $CITY$",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: a flight arrives in the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvFlightLeaves": {
+        "message": "Flight leaves $CITY$",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: a flight leaves the city",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            }
+        }
+    },
+    "tvNothingBefore": {
+        "message": "Nothing scheduled before",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: nothing in the schedule before the slot"
+    },
+    "tvNothingAfter": {
+        "message": "Nothing scheduled after",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines: nothing in the schedule after the slot"
+    },
+    "tvFreeHours": {
+        "message": "$HOURS$ h free",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours between the TV slot and the previous or next item",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "tvFreeBoth": {
+        "message": "$BEFORE$ h free before, $AFTER$ h after",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours before and after the TV slot",
+        "placeholders": {
+            "before": {
+                "content": "$1",
+                "example": "16"
+            },
+            "after": {
+                "content": "$2",
+                "example": "3"
+            }
+        }
+    },
+    "tvFreeBefore": {
+        "message": "$HOURS$ h free before",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours before the TV slot, nothing after it",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "16"
+            }
+        }
+    },
+    "tvFreeAfter": {
+        "message": "$HOURS$ h free after",
+        "description": "TV appearance checker of the Artist TV Appearances page: free hours after the TV slot, nothing before it",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "tvFreeNone": {
+        "message": "nothing else scheduled around it",
+        "description": "TV appearance checker of the Artist TV Appearances page: nothing in the schedule before or after the TV slot"
+    },
+    "tvNoteSlot": {
+        "message": "TV $FROM$–$TO$ · $FREE$",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline layout: the line under the bar, with the slot times and the free hours",
+        "placeholders": {
+            "from": {
+                "content": "$1",
+                "example": "13:00"
+            },
+            "to": {
+                "content": "$2",
+                "example": "15:00"
+            },
+            "free": {
+                "content": "$3",
+                "example": "16 h free before, 3 h after"
+            }
+        }
+    },
+    "tvHours": {
+        "message": "$HOURS$ h",
+        "description": "TV appearance checker of the Artist TV Appearances page: agenda pop-up: the duration of an item",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "2"
+            }
+        }
+    },
+    "tvSlotLabel": {
+        "message": "TV appearance: $NAME$",
+        "description": "TV appearance checker of the Artist TV Appearances page: agenda pop-up: the line of the TV slot",
+        "placeholders": {
+            "name": {
+                "content": "$1",
+                "example": "The Tromsø Bromance Show"
+            }
+        }
+    },
+    "tvLaneBand": {
+        "message": "Band",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline layout: label of the lane of the band"
+    },
+    "tvLaneTv": {
+        "message": "TV",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline layout: label of the lane of the TV slot"
+    },
+    "tvLegendCity": {
+        "message": "In the TV city",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the band is in the TV city"
+    },
+    "tvLegendTravel": {
+        "message": "Travelling",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the band is travelling"
+    },
+    "tvLegendAway": {
+        "message": "Elsewhere",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the band is in another city"
+    },
+    "tvLegendItem": {
+        "message": "Commitment",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: a schedule item that counts"
+    },
+    "tvLegendSlot": {
+        "message": "TV slot",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: the TV slot"
+    },
+    "tvLegendOverlap": {
+        "message": "Overlap",
+        "description": "TV appearance checker of the Artist TV Appearances page: timeline legend: an overlap"
+    },
+    "navTvAppearances": {
+        "message": "TV Appearances",
+        "description": "Options page, TV Appearances tab: name of the tab in the side menu"
+    },
+    "optTvTitle": {
+        "message": "TV Appearance Checker",
+        "description": "Options page, TV Appearances tab: title of the card"
+    },
+    "optTvDescription": {
+        "message": "On the TV Appearances page of a band, tells for every invitation whether it fits the band's schedule: the band must be in the TV station's city and free for the whole slot.",
+        "description": "Options page, TV Appearances tab: description of the feature"
+    },
+    "optTvEnable": {
+        "message": "Enable the TV appearance checker",
+        "description": "Options page, TV Appearances tab: switch of the feature"
+    },
+    "optTvLayout": {
+        "message": "Layout",
+        "description": "Options page, TV Appearances tab: label of the layout select"
+    },
+    "optTvLayoutTooltip": {
+        "message": "Timeline: a bar of the day under each invitation. Before / after: the commitments around the slot under each invitation. Badge: a badge under the date, with the agenda of the band in a pop-up.",
+        "description": "Options page, TV Appearances tab: tooltip of the layout select"
+    },
+    "optTvLayoutTimeline": {
+        "message": "Timeline",
+        "description": "Options page, TV Appearances tab: layout option: a day bar"
+    },
+    "optTvLayoutInline": {
+        "message": "Before / after",
+        "description": "Options page, TV Appearances tab: layout option: before / after lines"
+    },
+    "optTvLayoutBadge": {
+        "message": "Badge with pop-up",
+        "description": "Options page, TV Appearances tab: layout option: a badge with an agenda pop-up"
+    },
+    "optTvTightHours": {
+        "message": "Tight under how many free hours (0–12)",
+        "description": "Options page, TV Appearances tab: label of the Tight threshold"
+    },
+    "optTvTightHoursTooltip": {
+        "message": "An invitation with fewer free hours than this before or after its slot is marked Tight. 0 turns Tight off.",
+        "description": "Options page, TV Appearances tab: tooltip of the Tight threshold"
+    },
+    "optTvGroupExtras": {
+        "message": "Extras",
+        "description": "Options page, TV Appearances tab: title of the group of extras"
+    },
+    "optTvAnnotateScheduled": {
+        "message": "Check the scheduled appearances too",
+        "description": "Options page, TV Appearances tab: switch: check the scheduled appearances too"
+    },
+    "optTvSelectClashes": {
+        "message": "Add a \"Select clashes\" button next to Decline",
+        "description": "Options page, TV Appearances tab: switch: add the Select clashes button"
+    },
+    "optTvSelectClashesTooltip": {
+        "message": "It only ticks the invitations that clash with the band's schedule: nothing is declined until you click Decline.",
+        "description": "Options page, TV Appearances tab: tooltip of the Select clashes switch"
+    },
+    "optTvSummary": {
+        "message": "Show a summary line above the invitations",
+        "description": "Options page, TV Appearances tab: switch: show the summary line"
+    },
+    "optTvGroupClashes": {
+        "message": "What counts as a clash",
+        "description": "Options page, TV Appearances tab: title of the group of clash switches"
+    },
+    "optTvClashesDescription": {
+        "message": "An invitation clashes when the band is not in the station's city for the whole slot, or when its slot overlaps one of these items. Items of an unknown type always count.",
+        "description": "Options page, TV Appearances tab: description of the clash switches"
+    },
+    "optTvClashShow": {
+        "message": "Shows",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashTv": {
+        "message": "TV appearances already accepted",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashJam": {
+        "message": "Jam sessions",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashRecording": {
+        "message": "Recording sessions",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashVideo": {
+        "message": "Video sessions",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashReleaseParty": {
+        "message": "Release parties",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashFlight": {
+        "message": "Flights (departures and arrivals)",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "optTvClashManual": {
+        "message": "Manual entries",
+        "description": "Options page, TV Appearances tab: clash switch"
+    },
+    "tvOverlapHours": {
+        "message": "$HOURS$ h overlap",
+        "description": "TV appearance checker of the Artist TV Appearances page: layout with before / after lines, hours the TV slot overlaps the previous or next item",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "tvVerdictFits": {
+        "message": "In $CITY$ and free from $FROM$ to $TO$",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge pop-up, the sentence of an invitation that fits",
+        "placeholders": {
+            "city": {
+                "content": "$1",
+                "example": "Mexico City"
+            },
+            "from": {
+                "content": "$2",
+                "example": "13:00"
+            },
+            "to": {
+                "content": "$3",
+                "example": "15:00"
+            }
+        }
+    },
+    "tvVerdictTight": {
+        "message": "Less than $HOURS$ h free before or after the slot",
+        "description": "TV appearance checker of the Artist TV Appearances page: badge pop-up, the sentence of an invitation with little free time around it",
+        "placeholders": {
+            "hours": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
     }
 }

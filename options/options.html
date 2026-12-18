@@ -78,6 +78,13 @@
                     </span>
                     <span class="pm-nav__count" data-tab-count="tab-tour-bus"></span>
                 </a>
+                <a class="pm-nav__item nav-link" href="#" data-tab="tab-tv">
+                    <span class="pm-nav__label">
+                        <svg class="pm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 3 4 4 4-4"/></svg>
+                        <span data-i18n="navTvAppearances">TV Appearances</span>
+                    </span>
+                    <span class="pm-nav__count" data-tab-count="tab-tv"></span>
+                </a>
                 <a class="pm-nav__item nav-link d-none" href="#" data-tab="tab-developer" id="nav-developer">
                     <span class="pm-nav__label">
                         <svg class="pm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>
@@ -1015,6 +1022,135 @@
                     </div>
                 </div>
 
+                <!-- ── TV Appearances ── -->
+                <div id="tab-tv" class="tab-content-section d-none">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-i18n="optTvTitle">TV Appearance Checker</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3" data-i18n="optTvDescription">On the TV Appearances page of a band, tells for
+                                every invitation whether it fits the band's schedule: the band must be in the TV station's city and free
+                                for the whole slot.</p>
+
+                            <div class="option-group-title" data-i18n="optTbGroupGeneral">General</div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_enable">
+                                        <label class="form-check-label" for="tv_enable" data-i18n="optTvEnable">Enable the TV appearance checker</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label for="tv_layout" class="form-label">
+                                        <span data-i18n="optTvLayout">Layout</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="Timeline: a bar of the day under each invitation. Before / after: the commitments around the slot under each invitation. Badge: a badge under the date, with the agenda of the band in a pop-up."
+                                            data-i18n-title="optTvLayoutTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <select class="form-select form-select-sm" id="tv_layout">
+                                        <option value="timeline" data-i18n="optTvLayoutTimeline">Timeline</option>
+                                        <option value="inline" data-i18n="optTvLayoutInline">Before / after</option>
+                                        <option value="badge" data-i18n="optTvLayoutBadge">Badge with pop-up</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label for="tv_tight_hours" class="form-label">
+                                        <span data-i18n="optTvTightHours">Tight under how many free hours (0&#8211;12)</span>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="An invitation with fewer free hours than this before or after its slot is marked Tight. 0 turns Tight off."
+                                            data-i18n-title="optTvTightHoursTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </label>
+                                    <input type="number" class="form-control form-control-sm" id="tv_tight_hours" min="0" max="12">
+                                </div>
+                            </div>
+
+                            <div class="option-group-title" data-i18n="optTvGroupExtras">Extras</div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_annotate_scheduled">
+                                        <label class="form-check-label" for="tv_annotate_scheduled" data-i18n="optTvAnnotateScheduled">Check the scheduled appearances too</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_select_clashes">
+                                        <label class="form-check-label" for="tv_select_clashes" data-i18n="optTvSelectClashes">Add a "Select clashes" button next to Decline</label>
+                                        <span tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="It only ticks the invitations that clash with the band's schedule: nothing is declined until you click Decline."
+                                            data-i18n-title="optTvSelectClashesTooltip" class="text-muted ms-1"
+                                            style="cursor:help;">&#9432;</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_summary">
+                                        <label class="form-check-label" for="tv_summary" data-i18n="optTvSummary">Show a summary line above the invitations</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="option-group-title" data-i18n="optTvGroupClashes">What counts as a clash</div>
+                            <p class="text-muted mb-2" data-i18n="optTvClashesDescription">An invitation clashes when the band is not in
+                                the station's city for the whole slot, or when its slot overlaps one of these items. Items of an unknown type
+                                always count.</p>
+                            <div class="row g-2">
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_show" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_show" data-i18n="optTvClashShow">Shows</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_tv" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_tv" data-i18n="optTvClashTv">TV appearances already accepted</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_jam" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_jam" data-i18n="optTvClashJam">Jam sessions</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_recording" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_recording" data-i18n="optTvClashRecording">Recording sessions</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_video" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_video" data-i18n="optTvClashVideo">Video sessions</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_release_party" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_release_party" data-i18n="optTvClashReleaseParty">Release parties</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_flight" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_flight" data-i18n="optTvClashFlight">Flights (departures and arrivals)</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="tv_clash_manual" data-no-count>
+                                        <label class="form-check-label" for="tv_clash_manual" data-i18n="optTvClashManual">Manual entries</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ── Developer (development builds only) ── -->
                 <div id="tab-developer" class="tab-content-section d-none">
                     <div class="card">
@@ -1058,6 +1194,13 @@
                                         <input class="form-check-input" type="checkbox" id="tour_bus_routes_db_builder">
                                         <label class="form-check-label" for="tour_bus_routes_db_builder"
                                             data-i18n="optDevTourBusRoutesDbBuilder">Enable Tour Bus Routes Database Builder</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="date_formats_db_builder">
+                                        <label class="form-check-label" for="date_formats_db_builder"
+                                            data-i18n="optDevDateFormatsDbBuilder">Enable Date Formats Database Builder</label>
                                     </div>
                                 </div>
                                 <div class="col-12">

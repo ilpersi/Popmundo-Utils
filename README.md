@@ -178,6 +178,18 @@ Fills in tour bus routes automatically based on your artist's schedule *(VIP acc
 
 ---
 
+### TV Appearance Checker
+
+On the band's TV Appearances page, tells for every invitation whether it fits the band's schedule, before you accept or decline it.
+
+- **Fits**, **Tight**, **Clash** or **Can't check**, with the reason: the band must be in the TV station's city for the whole slot, free of the schedule items you choose (shows, TV appearances already accepted, jam, recording and video sessions, release parties, flights, manual entries), and not travelling. Invitations that overlap each other are flagged too.
+- Tight warns when the free time before or after the slot is shorter than the hours you set (1 by default, 0 to turn it off).
+- Three layouts: a timeline bar of the day under each invitation (the default), the commitments before and after the slot, or a badge with the band's agenda in a pop-up.
+- Extras: the scheduled appearances are checked too, a **Select clashes** button ticks the invitations that clash with the schedule (nothing is declined until you click Decline), and a summary line counts the verdicts. Each can be turned off in the options.
+- Works with the date and time format of your account's Formatting Country, 12-hour clocks included. Five countries whose dates use another calendar or month names (Afghanistan, Iran, Kyrgyzstan, Saudi Arabia, Thailand) are not supported: choose another Formatting Country in the game's language settings to use this checker and the tour bus batch scheduler.
+
+---
+
 ### Jam Helper
 
 On the Repertoire page, one click selects all songs that are not yet at 100% jam level, so you can queue them all for jamming without scrolling through the full list.

@@ -1,592 +1,4 @@
 /**
- * Use this class to manage schedules item from the Artist Schedule page
- *
- * @class ScheduleItem
- */
-class ScheduleItem {
-
-    trNode;
-    type = 'UNKNOWN';
-    // The game's own number for the item type (1 = show, 8 = transport leaves town, 9 = transport arrives), null when missing
-    typeNumber = null;
-    time = '';
-    date = '';
-    // The date and time as displayed, spaces kept: the format depends on the account settings (see ScheduleTimeFormat)
-    dateTimeText = '';
-    // Hour counter on the same absolute scale for every city, null when missing
-    absoluteHour = null;
-    duration = 0;
-    name = '';
-    cityName = '';
-    cityId = 0;
-    // Name of the row's Delete image button (only the "transport leaves town" rows have one), null when missing
-    deleteButtonName = null;
-    appendNode = null;
-
-    /**
-     * Creates an instance of ScheduleItem.
-     * @param {XPathResult} trScheduleNode The XPathResult containing the node to the table row with the shows
-     * @param {Number} index The numeric indec of the item
-     * @memberof ScheduleItem
-     */
-    constructor(trScheduleNode, index) {
-        this.trNode = trScheduleNode;
-        this.index = index;
-
-        const tds = new CssSelectorHelper('td', this.trNode).getAll();
-
-        // Item Type logic
-        let imgNode = new CssSelectorHelper('img', tds[0]).getSingle();
-        if (imgNode) {
-            let imgSrc = imgNode.getAttribute('src');
-
-            if (imgSrc.includes('TinyIcon_Schedule_Show.png'))
-                this.type = "SHOW";
-            else if (imgSrc.includes('TinyIcon_Truck.png'))
-                this.type = "TRANSPORT_LEAVES";
-            else if (imgSrc.includes('TinyIcon_Truck_Reversed.png'))
-                this.type = "TRANSPORT_ARRIVES";
-            else if (imgSrc.includes('tv.png'))
-                this.type = "TV_SHOW";
-            else if (imgSrc.includes('TinyIcon_Schedule_JamSession.png'))
-                this.type = "JAM_SESSION";
-            else if (imgSrc.includes('TinyIcon_Schedule_RecordingSession.png'))
-                this.type = "RECORDING_SESSION";
-            else if (imgSrc.includes('TinyIcon_Schedule_Videosession.png'))
-                this.type = "VIDEO_SESSION";
-            else if (imgSrc.includes('TinyIcon_Schedule_Flight.png'))
-                this.type = "FLIGHT_DEPARTURE";
-            else if (imgSrc.includes('TinyIcon_Schedule_Flight_Arrival.png'))
-                this.type = "FLIGHT_ARRIVAL";
-            else if (imgSrc.includes('glass.png'))
-                this.type = "RELASE_PARTY";
-            else if (imgSrc.includes('TinyIcon_Schedule_ManualEntry.png'))
-                this.type = "MANUAL_ENTRY";
-            else
-                this.type = "UNKNOWN";
-        }
-        this.typeNumber = ScheduleItem.readSortKey(tds[0]);
-
-        // Date & time logic
-        let txtDateNode = tds[1];
-        if (txtDateNode) {
-
-            // The node can also have additional child nodes (like span elements), so me make sure to only consider text ones
-            let txtDate = '';
-            let dateTimeText = '';
-            txtDateNode.childNodes.forEach(childNode => {
-                if (childNode.nodeType === Node.TEXT_NODE) {
-                    txtDate += childNode.textContent.replaceAll("\n", "").replaceAll(" ", "");
-                    dateTimeText += childNode.textContent;
-                }
-            });
-
-            let [date, time] = txtDate.split(",");
-            this.time = time;
-            this.date = date;
-            this.dateTimeText = dateTimeText.replace(/\s+/g, ' ').trim();
-            this.absoluteHour = ScheduleItem.readSortKey(txtDateNode);
-        }
-
-        // Duration logic
-        let txtDurationNode = tds[2] ? tds[2].textContent : '';
-        let durationInt = parseInt(txtDurationNode.replace(/[^0-9]/g, ''));
-        this.duration = isNaN(durationInt) ? 0 : durationInt;
-
-        // Name logic
-        let nameNode = tds[3] ? new CssSelectorHelper('a', tds[3]).getSingle() : null;
-        this.name = nameNode ? nameNode.textContent.trim() : '';
-
-        // City Name logic / ID logic
-        let cityNode = tds[4] ? new CssSelectorHelper('a', tds[4]).getSingle() : null;
-        if (cityNode) {
-            this.cityName = cityNode.textContent.trim();
-            let cityHref = cityNode.getAttribute('href');
-            let cityInt = parseInt(cityHref.replace(/[^0-9]/g, ''));
-            this.cityId = isNaN(cityInt) ? 0 : cityInt;
-        }
-
-        // We keep a reference to the last TD element of the row, in case we need to append additional content
-        this.appendNode = tds[5] ? tds[5] : null;
-
-        let deleteNode = this.appendNode ? new CssSelectorHelper('input[type="image"][name$="$btnDelete"]', this.appendNode).getSingle() : null;
-        this.deleteButtonName = deleteNode ? deleteNode.getAttribute('name') : null;
-    }
-
-    /**
-     * Reads the number of the sortkey span of a cell: the game uses it to sort the table.
-     *
-     * @static
-     * @param {Element} [tdNode] The table cell
-     * @return {number|null} The number, or null when the cell has no sortkey
-     * @memberof ScheduleItem
-     */
-    static readSortKey(tdNode) {
-        let sortKeyNode = tdNode ? new CssSelectorHelper('span.sortkey', tdNode).getSingle() : null;
-        let sortKey = sortKeyNode ? parseInt(sortKeyNode.textContent.trim(), 10) : NaN;
-        return isNaN(sortKey) ? null : sortKey;
-    }
-
-    /**
-     * Returns a humand readable representation of a ScheduledItem
-     *
-     * @return {String}
-     * @memberof ScheduleItem
-     */
-    toString() {
-        return `index: ${this.index} type: ${this.type} (${this.typeNumber}) time: ${this.time} date: ${this.date} absoluteHour: ${this.absoluteHour}  duration: ${this.duration}  name: ${this.name}  cityName: ${this.cityName}  cityId: ${this.cityId}`
-    }
-}
-
-/**
- * Reads the dates and times displayed by the Artist Schedule page. Their format depends on the "Formatting Country" of
- * the account (e.g. "18/12/2026, 16:00" for Italy, "12/18/2026, 4:00 PM" for the United States), so it is learnt from
- * the selects of the transport booking form: their values are always yyyy-mm-dd dates and 0-23 hours, and their texts
- * use the same format as the schedule rows.
- *
- * A displayed date and time becomes a "local hour index": the hours from 1970-01-01 00:00 to that date and time, taken
- * as a time without time zone. Two local hour indexes of the same city differ by the hours between them.
- *
- * @class ScheduleTimeFormat
- */
-class ScheduleTimeFormat {
-
-    static DATE_SELECT_CSS = "select[name$='ddlDepartureDate']";
-    static TIME_SELECT_CSS = "select[name$='ddlDepartureTime']";
-
-    // Position of the year, month and day among the numbers of a displayed date, e.g. ['d', 'm', 'y']
-    #dateOrder = null;
-    // True when the year is displayed with two digits
-    #shortYear = false;
-    // Text displayed right after the last number of a date (usually empty)
-    #dateSuffix = '';
-    // The AM / PM markers of a 12-hour clock, normalized; null for a 24-hour clock
-    #amMarker = null;
-    #pmMarker = null;
-
-    /**
-     * Learns the format from the transport booking form of a Schedule page, the live one or a fetched one.
-     *
-     * @param {Document|Element} [contextNode=document]
-     * @throws {Error} When the booking form is missing or its format cannot be read back without errors
-     * @memberof ScheduleTimeFormat
-     */
-    constructor(contextNode = document) {
-        const dateSelect = new CssSelectorHelper(ScheduleTimeFormat.DATE_SELECT_CSS, contextNode).getSingle();
-        const timeSelect = new CssSelectorHelper(ScheduleTimeFormat.TIME_SELECT_CSS, contextNode).getSingle();
-        if (!dateSelect || !timeSelect) throw new Error('Transport booking form not found');
-
-        this.#learnDate(Array.from(new CssSelectorHelper('option', dateSelect).getAll()));
-        this.#learnTime(Array.from(new CssSelectorHelper('option', timeSelect).getAll()));
-    }
-
-    /**
-     * Gets the local hour index of a date (yyyy-mm-dd) and an hour, as posted by the booking form.
-     *
-     * @static
-     * @param {string} isoDate
-     * @param {number} hour 0-23
-     * @return {number|null} null when the date is not valid
-     * @memberof ScheduleTimeFormat
-     */
-    static localHourOf(isoDate, hour) {
-        const parts = ScheduleTimeFormat.#isoParts(isoDate);
-        return parts ? ScheduleTimeFormat.#toLocalHour(parts.y, parts.m, parts.d, Number(hour), 0) : null;
-    }
-
-    /**
-     * Gets the local hour index of a displayed date and time, like the ones of the schedule rows.
-     *
-     * @param {string} text e.g. "18/12/2026, 16:00"
-     * @return {number|null} null when the text does not match the learnt format
-     * @memberof ScheduleTimeFormat
-     */
-    parse(text) {
-        const match = this.#splitDate(text);
-        if (!match) return null;
-
-        const time = this.#parseTime(match.rest);
-        if (!time) return null;
-
-        return ScheduleTimeFormat.#toLocalHour(match.date.y, match.date.m, match.date.d, time.hour, time.minute);
-    }
-
-    /**
-     * Finds the first date and time written in a text, like the local time sentence of a City page
-     * ("... The local time and date is 18/12/2026, 03:11.").
-     *
-     * @param {string} text
-     * @return {number|null} The local hour index (with the minutes as a fraction), null when the text has none
-     * @memberof ScheduleTimeFormat
-     */
-    find(text) {
-        const numbers = [];
-        const regex = /\d+/g;
-        let match;
-        while ((match = regex.exec(text)) !== null) numbers.push({ start: match.index, end: regex.lastIndex });
-
-        // A date and a time are five numbers in a row; a 12-hour clock marker can follow them
-        for (let i = 0; i + 5 <= numbers.length; i++) {
-            const candidate = text.slice(numbers[i].start, numbers[i + 4].end);
-            const nextWord = /^\s*[^\s\d]+/.exec(text.slice(numbers[i + 4].end));
-            const candidates = [candidate];
-            if (nextWord) {
-                const withWord = candidate + nextWord[0];
-                candidates.push(withWord, withWord.replace(/[.,;:!?)]+$/, ''));
-            }
-            for (const option of candidates) {
-                const hour = this.parse(option);
-                if (hour !== null) return hour;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Gets the date (yyyy-mm-dd) and the hour of a whole local hour index, as the booking form posts them.
-     *
-     * @static
-     * @param {number} localHour
-     * @return {{date: string, hour: number}}
-     * @memberof ScheduleTimeFormat
-     */
-    static isoDateHourOf(localHour) {
-        const date = new Date(Math.floor(localHour) * 3600000);
-        const pad = number => String(number).padStart(2, '0');
-        return { date: `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`, hour: date.getUTCHours() };
-    }
-
-    /**
-     * @static
-     * @param {string} isoDate yyyy-mm-dd
-     * @return {{y: number, m: number, d: number}|null}
-     */
-    static #isoParts(isoDate) {
-        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate));
-        return match ? { y: Number(match[1]), m: Number(match[2]), d: Number(match[3]) } : null;
-    }
-
-    /**
-     * @static
-     * @return {number|null}
-     */
-    static #toLocalHour(y, m, d, hour, minute) {
-        const date = new Date(Date.UTC(y, m - 1, d, hour, minute));
-        // Date.UTC() rolls invalid values over (e.g. 31/02), which would hide a misread date
-        if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
-        return date.getTime() / 3600000;
-    }
-
-    /**
-     * Normalizes the marker of a 12-hour clock: "PM", "p.m." and "pm" are the same marker.
-     *
-     * @static
-     * @param {string} text
-     * @return {string}
-     */
-    static #marker(text) {
-        return text.toLowerCase().replace(/[\d\s:.,]/g, '');
-    }
-
-    /**
-     * Splits a displayed text in its date (the first three numbers) and what follows it.
-     *
-     * @param {string} text
-     * @return {{date: {y: number, m: number, d: number}, rest: string}|null}
-     */
-    #splitDate(text) {
-        const regex = /\d+/g;
-        const numbers = [];
-        let match;
-        while (numbers.length < 3 && (match = regex.exec(text)) !== null) numbers.push({ value: Number(match[0]), end: regex.lastIndex });
-        if (numbers.length < 3) return null;
-
-        const date = {};
-        this.#dateOrder.forEach((field, index) => { date[field] = numbers[index].value; });
-        if (this.#shortYear) date.y += 2000;
-
-        let rest = text.slice(numbers[2].end);
-        if (this.#dateSuffix && rest.startsWith(this.#dateSuffix)) rest = rest.slice(this.#dateSuffix.length);
-        return { date, rest };
-    }
-
-    /**
-     * Reads a displayed time.
-     *
-     * @param {string} text e.g. "16:00" or "4:00 PM"
-     * @return {{hour: number, minute: number}|null}
-     */
-    #parseTime(text) {
-        const numbers = (text.match(/\d+/g) || []).map(Number);
-        if (!numbers.length) return null;
-
-        let hour = numbers[0];
-        const minute = numbers.length > 1 ? numbers[1] : 0;
-
-        if (this.#pmMarker !== null) {
-            const marker = ScheduleTimeFormat.#marker(text);
-            if (hour < 1 || hour > 12) return null;
-            if (marker === this.#pmMarker) hour = hour === 12 ? 12 : hour + 12;
-            else if (marker === this.#amMarker) hour = hour === 12 ? 0 : hour;
-            else return null;
-        }
-
-        if (hour > 23 || minute > 59) return null;
-        return { hour, minute };
-    }
-
-    /**
-     * Learns the order of the numbers of a date from the date select, and checks it on every option.
-     *
-     * @param {HTMLOptionElement[]} options
-     * @throws {Error} When the format is not understood
-     */
-    #learnDate(options) {
-        for (const option of options) {
-            const parts = ScheduleTimeFormat.#isoParts(option.value);
-            const numbers = (option.text.match(/\d+/g) || []).map(Number);
-            if (!parts || numbers.length !== 3) continue;
-
-            const order = numbers.map(number => {
-                const fields = [];
-                if (number === parts.y || number === parts.y % 100) fields.push('y');
-                if (number === parts.m) fields.push('m');
-                if (number === parts.d) fields.push('d');
-                return fields.length === 1 ? fields[0] : null;
-            });
-            // An option like 12/12/2026 cannot tell the day from the month: another one will
-            if (order.includes(null) || new Set(order).size !== 3) continue;
-
-            this.#dateOrder = order;
-            this.#shortYear = numbers[order.indexOf('y')] < 100;
-            const lastNumber = option.text.match(/^(.*\d)/);
-            this.#dateSuffix = option.text.slice(lastNumber[0].length).trim();
-            break;
-        }
-        if (!this.#dateOrder) throw new Error('Unknown date format');
-
-        options.forEach(option => {
-            const match = this.#splitDate(option.text);
-            const parts = ScheduleTimeFormat.#isoParts(option.value);
-            if (!match || !parts || match.date.y !== parts.y || match.date.m !== parts.m || match.date.d !== parts.d) {
-                throw new Error(`Unknown date format: ${option.text}`);
-            }
-        });
-    }
-
-    /**
-     * Learns the clock (24-hour, or 12-hour with its markers) from the hour select, and checks it on every option.
-     *
-     * @param {HTMLOptionElement[]} options
-     * @throws {Error} When the format is not understood
-     */
-    #learnTime(options) {
-        const hours = options.map(option => ({ hour: parseInt(option.value, 10), text: option.text }));
-        const firstNumber = text => Number((text.match(/\d+/) || [NaN])[0]);
-
-        if (!hours.every(({ hour, text }) => firstNumber(text) === hour)) {
-            const am = hours.find(({ hour }) => hour === 1);
-            const pm = hours.find(({ hour }) => hour === 13);
-            this.#amMarker = am ? ScheduleTimeFormat.#marker(am.text) : '';
-            this.#pmMarker = pm ? ScheduleTimeFormat.#marker(pm.text) : '';
-            if (!this.#amMarker || !this.#pmMarker || this.#amMarker === this.#pmMarker) throw new Error('Unknown time format');
-        }
-
-        hours.forEach(({ hour, text }) => {
-            const time = this.#parseTime(text);
-            if (!time || time.hour !== hour || time.minute !== 0) throw new Error(`Unknown time format: ${text}`);
-        });
-    }
-}
-
-class ScheduleList {
-
-    /**
-     * Creates an instance of ScheduleList. This class is intented to be as an array of ScheduleItem(s) on steroids. :)
-     * @memberof ScheduleList
-     */
-    constructor() {
-        this.scheduleItems = [];
-    }
-
-    /**
-     * Reads the items of the schedule table of a Schedule page, the live one or a fetched one. The index of an item is
-     * the position of its row among all the rows of the table, the header row included.
-     *
-     * @static
-     * @param {Document|Element} [contextNode=document]
-     * @return {ScheduleList}
-     * @memberof ScheduleList
-     */
-    static fromDocument(contextNode = document) {
-        const SCHEDULE_ROWS_CSS = "table#tableschedule tbody tr, table#tableschedule tr"; // Support missing tbody
-
-        let scheduleItems = new ScheduleList();
-        let scheduleRowsNodes = new CssSelectorHelper(SCHEDULE_ROWS_CSS, contextNode).getAll();
-
-        for (let i = 0; i < scheduleRowsNodes.length; i++) {
-            let trNode = scheduleRowsNodes[i];
-            // Make sure it's not a header row, nor a row added by the batch scheduler preview
-            if (new CssSelectorHelper('td', trNode).getAll().length > 0 && !trNode.classList.contains(BatchScheduler.PREVIEW_ROW_CLASS)) {
-                scheduleItems.push(new ScheduleItem(trNode, i));
-            }
-        }
-
-        return scheduleItems;
-    }
-
-    /**
-     * Adds a ScheduleItem to the internal list. Just a wrapper for the array push method.
-     *
-     * @param {ScheduleItem} scheduleItem
-     * @memberof ScheduleList
-     */
-    push(scheduleItem) {
-        this.scheduleItems.push(scheduleItem);
-    }
-
-    /**
-     * Filters the elements of the internal list. Just a wrapper for the array filter method.
-     *
-     * @param {function} filterCB A pointer to the call back function to execute all the array elements
-     * @return {ScheduleItem[]} 
-     * @memberof ScheduleList
-     */
-    filter(filterCB) {
-        return this.scheduleItems.filter(filterCB)
-    }
-
-    /**
-     * Get a list of shows filtering based on the index.
-     *
-     * @param {number} [minIndex=0] Minimun index
-     * @param {number} [maxIndex=0] Maximum intex
-     * @return {ScheduleItem[]} 
-     * @memberof ScheduleList
-     */
-    getShows(minIndex = 0, maxIndex = 0) {
-        return this.filter(item => {
-            let condition = item.type === "SHOW" && item.index >= minIndex;
-
-            if (maxIndex !== 0) condition = condition && item.index <= maxIndex;
-
-            return condition;
-        });
-    }
-
-    /**
-     * Get all the previous shows based on index
-     *
-     * @param {number} showIndex The index to be used as filter
-     * @return {ScheduleItem[]} 
-     * @memberof ScheduleList
-     */
-    getPastShows(showIndex) {
-        return this.filter(item => item.type === "SHOW" && item.index < showIndex);
-    }
-
-    /**
-     * Get events between two shows
-     *
-     * @param {number} previousShowIndex The index of the previous show
-     * @param {number} currentShowIndex The index of the current show
-     * @return {ScheduleItem[]} 
-     * @memberof ScheduleList
-     */
-    getEventsBetweenShows(previousShowIndex, currentShowIndex) {
-        let result = [];
-        let events = this.filter(item => item.index >= previousShowIndex && item.index <= currentShowIndex);
-
-        if (events.at(0).type === "SHOW" && events.at(-1).type === "SHOW") {
-            events.forEach(item => {
-                if (item.type !== 'SHOW')
-                    result.push(item);
-            })
-        }
-
-        return result;
-    }
-
-    /**
-     * Get a list of transport items filtering by index, city from and city to
-     *
-     * @param {number} [minIndex=0] The minimun index to use as filter
-     * @param {number} [maxIndex=0] The maximum index to use as filter
-     * @param {number} [cityFrom=0] The id of the city the transport is leaving
-     * @param {number} [cityTo=0] The id of the city the transport is going to
-     * @return {ScheduleItem[]} 
-     * @memberof ScheduleList
-     */
-    getTransports(minIndex = 0, maxIndex = 0, cityFrom = 0, cityTo = 0) {
-        return this.filter(item => {
-            let condition = ((item.index >= minIndex && item.index <= maxIndex) && (item.type === "TRANSPORT_LEAVES" || item.type === "TRANSPORT_ARRIVES"));
-
-            if (cityFrom !== 0 && item.type === "TRANSPORT_LEAVES") condition = condition && item.cityId === cityFrom;
-
-            if (cityTo !== 0 && item.type === "TRANSPORT_ARRIVES") condition = condition && item.cityId === cityTo;
-
-            return condition;
-        });
-    }
-}
-
-/**
- * Reads the band's vehicle from its Transport page. The labels of the page are translated, so the box of the vehicle
- * is found by its city link, and the speed by the "<number> km/h" look of its value. Also used by the developer-only
- * crawler (features/tour-bus-routes-db-builder.js).
- *
- * @class BandVehicle
- */
-class BandVehicle {
-
-    static PATH = '/World/Popmundo.aspx/Artist/Vehicle';
-    // The game menu has a lnkCity link too
-    static CITY_LINK_CSS = '#ppm-content div.box a[id$="lnkCity"]';
-    // "750 km/h": a number and a unit with a slash, the same in every game language checked (en, pt-BR)
-    static SPEED_RE = /^(\d+)\s*[^\d\s/]+\/[^\d\s/]+$/;
-
-    /**
-     * Reads the vehicle from a Transport page.
-     *
-     * @static
-     * @param {Document} doc
-     * @return {{speed: number, type: string, cityId: number|null}|null} null when the page has no vehicle speed
-     * @memberof BandVehicle
-     */
-    static fromDocument(doc) {
-        const cityLink = new CssSelectorHelper(BandVehicle.CITY_LINK_CSS, doc).getSingle();
-        const box = new CssSelectorHelper('div.box').getClosest(cityLink);
-        if (!box) return null;
-
-        let speed = null;
-        for (const row of new CssSelectorHelper('tr', box).getAll()) {
-            const cells = row.cells;
-            const match = cells.length >= 2 ? BandVehicle.SPEED_RE.exec(cells[cells.length - 1].textContent.trim()) : null;
-            if (match) {
-                speed = Number(match[1]);
-                break;
-            }
-        }
-        if (!speed) return null;
-
-        const cityMatch = /\/City\/(\d+)/.exec(cityLink.getAttribute('href') || '');
-        return { speed, type: new CssSelectorHelper('h2', box).getText() || '', cityId: cityMatch ? Number(cityMatch[1]) : null };
-    }
-
-    /**
-     * Reads the vehicle of a band from its Transport page.
-     *
-     * @static
-     * @param {number} artistId
-     * @return {Promise<{speed: number, type: string, cityId: number|null}|null>}
-     * @memberof BandVehicle
-     */
-    static async read(artistId) {
-        return BandVehicle.fromDocument(await DbBuilderHelper.fetchDocument(`${BandVehicle.PATH}/${artistId}`));
-    }
-}
-
-/**
  * Plans the tour bus trips between the commitments of a schedule, and matches them with the transports already booked.
  * Every hour is on the absolute scale of the schedule sort keys; local times come from an offsetOf callback:
  * (local hour index) = (absolute hour) + offsetOf(cityId, absolute hour).
@@ -595,7 +7,6 @@ class BandVehicle {
  */
 class TourPlanner {
 
-    static TRANSPORT_TYPES = ['TRANSPORT_LEAVES', 'TRANSPORT_ARRIVES'];
     // Item types that are commitments when their option is on; shows and the unknown types always are
     static OPTIONAL_TYPES = {
         tb_batch_commit_tv: ['TV_SHOW'],
@@ -628,8 +39,7 @@ class TourPlanner {
     }
 
     /**
-     * Pairs the "transport leaves town" and "transport arrives" rows of a schedule. A transport that left before the
-     * first row of the schedule has no leaves row.
+     * Pairs the "transport leaves town" and "transport arrives" rows of a schedule (see BandSchedule.transportsOf()).
      *
      * @static
      * @param {ScheduleItem[]} items
@@ -637,29 +47,11 @@ class TourPlanner {
      * @memberof TourPlanner
      */
     static transportsOf(items) {
-        // At the same hour, a transport arrives before the next one leaves
-        const rank = item => item.type === 'TRANSPORT_ARRIVES' ? 0 : 1;
-        const rows = items
-            .filter(item => TourPlanner.TRANSPORT_TYPES.includes(item.type) && item.absoluteHour !== null)
-            .sort((a, b) => a.absoluteHour - b.absoluteHour || rank(a) - rank(b));
-
-        const transports = [];
-        let leaves = null;
-        rows.forEach(item => {
-            if (item.type === 'TRANSPORT_LEAVES') {
-                if (leaves) transports.push({ leaves, arrives: null });
-                leaves = item;
-            } else {
-                transports.push({ leaves, arrives: item });
-                leaves = null;
-            }
-        });
-        if (leaves) transports.push({ leaves, arrives: null });
-        return transports;
+        return BandSchedule.transportsOf(items);
     }
 
     /**
-     * Tells if a transport already left and has not arrived yet.
+     * Tells if a transport already left and has not arrived yet (see BandSchedule.isTravelling()).
      *
      * @static
      * @param {{leaves: ScheduleItem|null, arrives: ScheduleItem|null}} transport
@@ -668,8 +60,7 @@ class TourPlanner {
      * @memberof TourPlanner
      */
     static isTravelling(transport, now) {
-        return !!transport.arrives && transport.arrives.absoluteHour > now
-            && (!transport.leaves || transport.leaves.absoluteHour <= now);
+        return BandSchedule.isTravelling(transport, now);
     }
 
     /**
@@ -866,8 +257,7 @@ class BatchScheduler {
 
     static BOX_ID = 'pm-tour-bus-batch-scheduler';
     static LOG_LABEL = 'Tour Bus Batch Scheduler';
-    static SCHEDULE_PATH = '/World/Popmundo.aspx/Artist/Schedule';
-    static CITY_PATH = '/World/Popmundo.aspx/City';
+    static SCHEDULE_PATH = BandSchedule.SCHEDULE_PATH;
     static PREFERENCES_PATH = '/World/Popmundo.aspx/Artist/Preferences';
     static ARTIST_ID_RE = /\/Artist\/Schedule\/(\d+)/;
     static SCHEDULE_TABLE_CSS = 'table#tableschedule';
@@ -912,7 +302,8 @@ class BatchScheduler {
         gap: { badge: 'tbBatchBadgeGap', color: '230, 145, 0' },
     };
     // Rows added to the schedule table of the page by the table view (skipped by ScheduleList), rows marked by it, marks
-    static PREVIEW_ROW_CLASS = 'pm-batch-preview-row';
+    // ScheduleList skips these rows
+    static PREVIEW_ROW_CLASS = ScheduleList.ADDED_ROW_CLASS;
     static MARKED_ROW_CLASS = 'pm-batch-marked-row';
     static MARK_CLASS = 'pm-batch-mark';
     // The summary of an Apply, kept in sessionStorage for the page that the automatic reload loads in the same tab
@@ -1159,20 +550,24 @@ class BatchScheduler {
     }
 
     /**
-     * Reads the local time of a city from its City page.
+     * Gets the date and time format of the account (GameTimeFormat), checked on the booking form of a Schedule page:
+     * when the cached format does not read it, e.g. after a change of Formatting Country made elsewhere, it is learnt
+     * again once.
      *
-     * @param {number} cityId
-     * @param {ScheduleTimeFormat} format
-     * @return {Promise<number|null>} The local hour index, null when the page does not show it
+     * @param {Document} doc
+     * @return {Promise<GameTimeFormat>}
+     * @throws {Error} With the message to show
      */
-    async #readCityLocalHour(cityId, format) {
-        const doc = await DbBuilderHelper.fetchDocument(`${BatchScheduler.CITY_PATH}/${cityId}`);
-        // It is in the city description, a paragraph of the page content: the shows of the city come later
-        for (const paragraph of new CssSelectorHelper('#ppm-content > p', doc).getAll()) {
-            const hour = format.find(paragraph.textContent);
-            if (hour !== null) return hour;
+    static async #loadFormat(doc) {
+        const msg = BatchScheduler.#msg;
+        try {
+            let format = await GameTimeFormat.load({ doc });
+            if (!format.readsBookingForm(doc)) format = await GameTimeFormat.load({ doc, refresh: true });
+            if (!format.readsBookingForm(doc)) throw new GameTimeFormatError('unknownDate', format.data.date);
+            return format;
+        } catch (error) {
+            throw new Error(msg('tbBatchDateFormat', [String(error && error.message || error)]));
         }
-        return null;
     }
 
     /**
@@ -1258,18 +653,13 @@ class BatchScheduler {
 
         this.#status.textContent = msg('tbBatchReadingSchedule');
         const doc = await this.#fetchSchedule();
-        let format;
-        try {
-            format = new ScheduleTimeFormat(doc);
-        } catch (error) {
-            throw new Error(msg('tbBatchDateFormat', [String(error && error.message || error)]));
-        }
+        const format = await BatchScheduler.#loadFormat(doc);
         const items = ScheduleList.fromDocument(doc).scheduleItems;
         const optionsOf = selector => Array.from(new CssSelectorHelper('option', new CssSelectorHelper(selector, doc).getSingle()).getAll());
         const cityNames = new Map(optionsOf(BatchScheduler.DEPARTURE_CITY_CSS).map(option => [Number(option.value), option.text.trim()]));
-        const dateOptions = optionsOf(ScheduleTimeFormat.DATE_SELECT_CSS);
+        const dateOptions = optionsOf(GameTimeFormat.DATE_SELECT_CSS);
         const dateTexts = new Map(dateOptions.map(option => [option.value, option.text.trim()]));
-        const timeTexts = new Map(optionsOf(ScheduleTimeFormat.TIME_SELECT_CSS).map(option => [option.value, option.text.trim()]));
+        const timeTexts = new Map(optionsOf(GameTimeFormat.TIME_SELECT_CSS).map(option => [option.value, option.text.trim()]));
         const cityName = id => cityNames.get(Number(id)) || String(id);
 
         this.#status.textContent = msg('tbBatchReadingVehicle');
@@ -1281,30 +671,14 @@ class BatchScheduler {
         await this.#showAutoMove();
 
         // The offset of every row: (local hour index of its date and time) - (sort key)
-        const rows = [];
-        items.forEach(item => {
-            const local = item.absoluteHour === null || !item.cityId ? null : format.parse(item.dateTimeText);
-            if (local !== null) rows.push({ item, hour: item.absoluteHour, offset: Math.round(local - item.absoluteHour) });
-        });
-        const rowsByCity = new Map();
-        rows.forEach(row => {
-            if (!rowsByCity.has(row.item.cityId)) rowsByCity.set(row.item.cityId, []);
-            rowsByCity.get(row.item.cityId).push(row);
-        });
-        const pageOffsets = new Map();
-        const offsetOf = (cityId, hour) => {
-            const cityRows = rowsByCity.get(cityId);
-            // The row closest in time: an offset can change with daylight saving time
-            if (cityRows) return cityRows.reduce((best, row) => Math.abs(row.hour - hour) < Math.abs(best.hour - hour) ? row : best).offset;
-            return pageOffsets.has(cityId) ? pageOffsets.get(cityId) : null;
-        };
+        const offsets = BandSchedule.offsetsOf(items, format);
+        const offsetOf = offsets.offsetOf;
 
-        const reference = rows.reduce((first, row) => !first || row.hour < first.hour ? row : first, null);
+        const reference = offsets.reference;
         if (!reference) throw new Error(msg('tbBatchEmptySchedule'));
         this.#status.textContent = msg('tbBatchReadingTime', [cityName(reference.item.cityId)]);
-        const referenceLocal = await this.#readCityLocalHour(reference.item.cityId, format);
-        if (referenceLocal === null) throw new Error(msg('tbBatchNoTime', [cityName(reference.item.cityId)]));
-        const now = referenceLocal - reference.offset;
+        const now = await BandSchedule.readNow(offsets, format);
+        if (now === null) throw new Error(msg('tbBatchNoTime', [cityName(reference.item.cityId)]));
 
         // A transport already travelling is left alone: the vehicle is available where and when it arrives
         const transports = TourPlanner.transportsOf(items);
@@ -1312,10 +686,7 @@ class BatchScheduler {
         const start = travelling
             ? { city: travelling.arrives.cityId, hour: travelling.arrives.absoluteHour }
             : { city: vehicle.cityId, hour: Math.floor(now) + 1 };
-        if (!rowsByCity.has(start.city)) {
-            const local = await this.#readCityLocalHour(start.city, format);
-            if (local !== null) pageOffsets.set(start.city, Math.round(local - now));
-        }
+        await BandSchedule.addCityOffset(offsets, start.city, now, format);
 
         const options = this.#options;
         const result = TourPlanner.plan({
@@ -1336,7 +707,7 @@ class BatchScheduler {
         const trips = [];
         const flags = result.flags;
         result.trips.forEach(trip => {
-            const slot = ScheduleTimeFormat.isoDateHourOf(trip.localDeparture);
+            const slot = GameTimeFormat.isoDateHourOf(trip.localDeparture);
             if (offeredDates.has(slot.date)) trips.push({ ...trip, slot });
             else flags.push({ ...trip, code: 'dateNotOffered', slot });
         });
@@ -1413,8 +784,8 @@ class BatchScheduler {
                     const before = new Set(ScheduleList.fromDocument(doc).scheduleItems.map(itemKey));
                     doc = await this.#post(doc, {
                         [pick(BatchScheduler.DEPARTURE_CITY_CSS).name]: String(trip.from),
-                        [pick(ScheduleTimeFormat.DATE_SELECT_CSS).name]: trip.slot.date,
-                        [pick(ScheduleTimeFormat.TIME_SELECT_CSS).name]: String(trip.slot.hour),
+                        [pick(GameTimeFormat.DATE_SELECT_CSS).name]: trip.slot.date,
+                        [pick(GameTimeFormat.TIME_SELECT_CSS).name]: String(trip.slot.hour),
                         [pick(BatchScheduler.ARRIVAL_CITY_CSS).name]: String(trip.to),
                         [bookButton.name]: bookButton.value,
                     });
@@ -1487,7 +858,7 @@ class BatchScheduler {
      * @return {string}
      */
     static #formatLocal(plan, localHour) {
-        const slot = ScheduleTimeFormat.isoDateHourOf(localHour);
+        const slot = GameTimeFormat.isoDateHourOf(localHour);
         const date = plan.dateTexts.get(slot.date) || slot.date;
         const time = plan.timeTexts.get(String(slot.hour)) || `${String(slot.hour).padStart(2, '0')}:00`;
         return `${date}, ${time}`;
@@ -1557,11 +928,11 @@ class BatchScheduler {
             return offset === null ? null : hour + offset;
         };
         const dateOf = localHour => {
-            const slot = ScheduleTimeFormat.isoDateHourOf(localHour);
+            const slot = GameTimeFormat.isoDateHourOf(localHour);
             return plan.dateTexts.get(slot.date) || slot.date;
         };
         const timeOf = localHour => {
-            const slot = ScheduleTimeFormat.isoDateHourOf(localHour);
+            const slot = GameTimeFormat.isoDateHourOf(localHour);
             return plan.timeTexts.get(String(slot.hour)) || `${String(slot.hour).padStart(2, '0')}:00`;
         };
         const describe = commitment => msg('tbBatchCommitment', [BatchScheduler.#itemLabel(commitment.item) || cityName(commitment.city),

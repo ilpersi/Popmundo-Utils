@@ -1237,3 +1237,1049 @@ class Scoring {
 
     }
 }
+
+/**
+ * Raised when the date and time format of the account cannot be learnt.
+ *
+ * @class GameTimeFormatError
+ */
+class GameTimeFormatError extends Error {
+
+    /**
+     * @param {string} code Why: noSettings (the Language Settings page cannot be read), unsupported (DATE_FORMATS_DB
+     *   says that the dates of this Formatting Country cannot be read), unknownDate, ambiguousDate (the day and the
+     *   month of the preview cannot be told apart today), unknownTime
+     * @param {string} [detail] The text that cannot be read, or the name of the Formatting Country
+     */
+    constructor(code, detail = '') {
+        super(detail ? `${code}: ${detail}` : code);
+        this.name = 'GameTimeFormatError';
+        this.code = code;
+        this.detail = detail;
+    }
+}
+
+/**
+ * The date and time format of the game account. The game writes dates and times with the "Formatting Country" of the
+ * Language and Regional Settings page, e.g. "18/12/2026, 16:00" for Italy and "12/18/2026, 4:00 PM" for the United
+ * States. The format is learnt once and cached like the game language (session storage through the background script,
+ * plus a local copy), and learnt again whenever the Language Settings page is visited (features/language-settings.js).
+ * Its sources, in order:
+ *   1. DATE_FORMATS_DB (common/date-formats-data.js): the format of every Formatting Country, read by the
+ *      developer-only crawler (features/date-formats-db-builder.js), checked against the Language Settings preview;
+ *   2. the transport booking form of the document at hand (Schedule page of a VIP band): its option values are always
+ *      yyyy-mm-dd dates and 0-23 hours, and its texts use the format of the account;
+ *   3. the preview of the Language Settings page: its date is the character's current local date, within one day of
+ *      the UTC date, which tells the order of the numbers; a word next to its time means a 12-hour clock.
+ * With a 12-hour clock learnt from the preview, which word means morning and which afternoon is told by the booking
+ * form, else by the schedule rows (the rows of one city all give the same offset only under the right reading), else
+ * by the player (saveMeridiem()). What is learnt is stored with the words it applies to.
+ *
+ * Formats are templates with the tokens {d} {dd} {M} {MM} {yy} {yyyy} {H} {HH} {h} {hh} {mm} {tt} (doubled: always
+ * two digits; {tt}: the 12-hour clock word).
+ *
+ * A displayed date and time becomes a "local hour index": the hours from 1970-01-01 00:00 to that date and time, taken
+ * as a time without time zone. Two local hour indexes of the same city differ by the hours between them.
+ *
+ * @class GameTimeFormat
+ */
+class GameTimeFormat {
+
+    static SETTINGS_PATH = '/User/Popmundo.aspx/User/LanguageSettings';
+    static COUNTRY_SELECT_CSS = 'select[id$="ddlFormattingCountry"]';
+    // The preview of the Language Settings page: label and value cells, the date first and the time second
+    static PREVIEW_ROWS_CSS = 'div[id$="updLocale"] table tr';
+    // The transport booking form of the Schedule page
+    static DATE_SELECT_CSS = "select[name$='ddlDepartureDate']";
+    static TIME_SELECT_CSS = "select[name$='ddlDepartureTime']";
+    static CACHE_KEY = 'game_time_format';
+    static LOCAL_KEY = 'game_time_format_last';
+    // The meaning of the 12-hour clock words, as answered by the player: {am, pm}
+    static ANSWER_KEY = 'game_time_meridiem_answer';
+    static TOKEN_RE = /\{(dd?|MM?|yy(?:yy)?|HH?|hh?|mm|tt)\}/g;
+    static #ORDERS = ['dmy', 'dym', 'mdy', 'myd', 'ydm', 'ymd'].map(order => order.split(''));
+
+    // Shared by concurrent load() calls of the same page
+    static _dataPromise = null;
+
+    #data;
+    #dateOrder;
+    #shortYear;
+    #dateSuffix;
+    #clock;
+    // The 12-hour clock words, normalized (see #normalize()), null when unknown
+    #am;
+    #pm;
+    #words;
+
+    /**
+     * @param {Object} data What was learnt, as returned by the data getter
+     * @param {string} data.date The date template
+     * @param {string} data.time The time template
+     * @param {string|null} [data.am] The word of the morning on a 12-hour clock, as displayed
+     * @param {string|null} [data.pm] The word of the afternoon
+     * @param {string[]} [data.words] The 12-hour clock words seen, as displayed
+     * @throws {GameTimeFormatError} When a template is not valid
+     * @memberof GameTimeFormat
+     */
+    constructor(data) {
+        this.#init(data);
+    }
+
+    /**
+     * What was learnt, ready to be stored: source (db, form or preview), countryId, countryName, date, time, am, pm,
+     * words, meridiemSource (db, form, rows or player) and the preview texts.
+     *
+     * @readonly
+     * @memberof GameTimeFormat
+     */
+    get data() {
+        return { ...this.#data, words: [...this.#data.words] };
+    }
+
+    /**
+     * @readonly
+     * @return {number} 12 or 24
+     * @memberof GameTimeFormat
+     */
+    get clock() {
+        return this.#clock;
+    }
+
+    /**
+     * False only for a 12-hour clock whose words are not known: its times cannot be read until the player tells
+     * (saveMeridiem()).
+     *
+     * @readonly
+     * @memberof GameTimeFormat
+     */
+    get meridiemKnown() {
+        return this.#clock === 24 || this.#am !== null || this.#pm !== null;
+    }
+
+    /**
+     * The 12-hour clock words seen, as displayed.
+     *
+     * @readonly
+     * @return {string[]}
+     * @memberof GameTimeFormat
+     */
+    get words() {
+        const words = [...this.#data.words];
+        [this.#data.am, this.#data.pm].forEach(word => {
+            if (word && !words.some(seen => GameTimeFormat.#normalize(seen) === GameTimeFormat.#normalize(word))) words.push(word);
+        });
+        return words;
+    }
+
+    // ── Reading ───────────────────────────────────────────────────────────
+
+    /**
+     * Gets the local hour index of a displayed date and time, like the ones of the schedule rows.
+     *
+     * @param {string} text e.g. "18/12/2026, 16:00"
+     * @return {number|null} null when the text does not match the format
+     * @memberof GameTimeFormat
+     */
+    parse(text) {
+        const match = this.#splitDate(text);
+        if (!match) return null;
+
+        const time = this.#parseTime(match.rest);
+        if (!time) return null;
+
+        return GameTimeFormat.#toLocalHour(match.date.y, match.date.m, match.date.d, time.hour, time.minute);
+    }
+
+    /**
+     * Reads a displayed date, alone or followed by a time.
+     *
+     * @param {string} text e.g. "18/12/2026"
+     * @return {{y: number, m: number, d: number}|null}
+     * @memberof GameTimeFormat
+     */
+    parseDate(text) {
+        const match = this.#splitDate(text);
+        if (!match || GameTimeFormat.#toLocalHour(match.date.y, match.date.m, match.date.d, 0, 0) === null) return null;
+        return match.date;
+    }
+
+    /**
+     * Finds the first date and time written in a text, like the local time sentence of a City page
+     * ("... The local time and date is 18/12/2026, 03:11.").
+     *
+     * @param {string} text
+     * @return {number|null} The local hour index (with the minutes as a fraction), null when the text has none
+     * @memberof GameTimeFormat
+     */
+    find(text) {
+        const numbers = GameTimeFormat.#numbersOf(text);
+
+        // A date and a time are five numbers in a row; a 12-hour clock word can follow them, in up to three words
+        // ("PM", "p. m.", "e pasdites")
+        for (let i = 0; i + 5 <= numbers.length; i++) {
+            const end = numbers[i + 4].index + numbers[i + 4].raw.length;
+            const candidate = text.slice(numbers[i].index, end);
+            const candidates = [candidate];
+            let withWords = candidate;
+            Array.from(text.slice(end).matchAll(/\s*[^\s\d]+/gy)).slice(0, 3).forEach(word => {
+                withWords += word[0];
+                candidates.push(withWords, withWords.replace(/[.,;:!?)]+$/, ''));
+            });
+            for (const option of candidates) {
+                const hour = this.parse(option);
+                if (hour !== null) return hour;
+            }
+        }
+        return null;
+    }
+
+    // ── Writing ───────────────────────────────────────────────────────────
+
+    /**
+     * Writes the date of a local hour index as the game does.
+     *
+     * @param {number} localHour
+     * @return {string}
+     * @memberof GameTimeFormat
+     */
+    formatDate(localHour) {
+        return GameTimeFormat.#fill(this.#data.date, GameTimeFormat.#partsOf(localHour), this.#data);
+    }
+
+    /**
+     * Writes the time of a local hour index as the game does. On a 12-hour clock whose word is unknown, "?" stands
+     * for it.
+     *
+     * @param {number} localHour
+     * @return {string}
+     * @memberof GameTimeFormat
+     */
+    formatTime(localHour) {
+        return GameTimeFormat.#fill(this.#data.time, GameTimeFormat.#partsOf(localHour), this.#data);
+    }
+
+    /**
+     * Writes the date and the time of a local hour index as the schedule rows do.
+     *
+     * @param {number} localHour
+     * @return {string}
+     * @memberof GameTimeFormat
+     */
+    formatDateTime(localHour) {
+        return `${this.formatDate(localHour)}, ${this.formatTime(localHour)}`;
+    }
+
+    // ── Booking form values ───────────────────────────────────────────────
+
+    /**
+     * Gets the local hour index of a date (yyyy-mm-dd) and an hour, as posted by the booking form.
+     *
+     * @static
+     * @param {string} isoDate
+     * @param {number} hour 0-23
+     * @return {number|null} null when the date is not valid
+     * @memberof GameTimeFormat
+     */
+    static localHourOf(isoDate, hour) {
+        const parts = GameTimeFormat.#isoParts(isoDate);
+        return parts ? GameTimeFormat.#toLocalHour(parts.y, parts.m, parts.d, Number(hour), 0) : null;
+    }
+
+    /**
+     * Gets the date (yyyy-mm-dd) and the hour of a whole local hour index, as the booking form posts them.
+     *
+     * @static
+     * @param {number} localHour
+     * @return {{date: string, hour: number}}
+     * @memberof GameTimeFormat
+     */
+    static isoDateHourOf(localHour) {
+        const date = new Date(Math.floor(localHour) * 3600000);
+        const pad = number => String(number).padStart(2, '0');
+        return { date: `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`, hour: date.getUTCHours() };
+    }
+
+    /**
+     * Reads the exact format of the account from the transport booking form of a Schedule page: the values of its
+     * selects are yyyy-mm-dd dates and 0-23 hours, their texts use the format of the account.
+     *
+     * @static
+     * @param {Document|Element} contextNode
+     * @return {{date: string, time: string, am: string|null, pm: string|null}|null} null when there is no booking form
+     * @throws {GameTimeFormatError} When the texts of the form cannot be read
+     * @memberof GameTimeFormat
+     */
+    static templatesFromBookingForm(contextNode) {
+        const optionsOf = selector => {
+            const select = new CssSelectorHelper(selector, contextNode).getSingle();
+            return select ? Array.from(select.options) : [];
+        };
+        const dateOptions = optionsOf(GameTimeFormat.DATE_SELECT_CSS);
+        const timeOptions = optionsOf(GameTimeFormat.TIME_SELECT_CSS);
+        if (!dateOptions.length || !timeOptions.length) return null;
+
+        const dates = dateOptions.map(option => ({ ...GameTimeFormat.#isoParts(option.value), text: option.text.trim() }));
+        if (dates.some(date => !date.y)) throw new GameTimeFormatError('unknownDate', dateOptions[0].value);
+        const hours = timeOptions.map(option => ({ hour: parseInt(option.value, 10), text: option.text.trim() }));
+        if (hours.some(({ hour }) => isNaN(hour) || hour < 0 || hour > 23)) throw new GameTimeFormatError('unknownTime', timeOptions[0].value);
+
+        return { date: GameTimeFormat.#dateTemplateOf(dates), ...GameTimeFormat.#timeTemplateOf(hours) };
+    }
+
+    /**
+     * Tells if the format reads the transport booking form of a Schedule page: every date option and every hour
+     * option give their value.
+     *
+     * @param {Document|Element} contextNode
+     * @return {boolean|null} null when there is no booking form
+     * @memberof GameTimeFormat
+     */
+    readsBookingForm(contextNode) {
+        const optionsOf = selector => {
+            const select = new CssSelectorHelper(selector, contextNode).getSingle();
+            return select ? Array.from(select.options) : [];
+        };
+        const dates = optionsOf(GameTimeFormat.DATE_SELECT_CSS);
+        const hours = optionsOf(GameTimeFormat.TIME_SELECT_CSS);
+        if (!dates.length || !hours.length) return null;
+
+        const datesRead = dates.every(option => {
+            const read = this.parseDate(option.text.trim());
+            const value = GameTimeFormat.#isoParts(option.value);
+            return !!read && !!value && read.y === value.y && read.m === value.m && read.d === value.d;
+        });
+        const first = dates[0];
+        return datesRead && hours.every(option => this.parse(`${first.text.trim()}, ${option.text.trim()}`)
+            === GameTimeFormat.localHourOf(first.value, Number(option.value)));
+    }
+
+    // ── Learning and caching ──────────────────────────────────────────────
+
+    /**
+     * Gets the format of the account, from the cache or learnt (see the class description).
+     *
+     * @static
+     * @param {Object} [context]
+     * @param {Document|Element} [context.doc] The document at hand: its booking form, if any, is an exact source
+     * @param {Array<{text: string, hour: number, group: *}>} [context.rows] Displayed dates and times with their
+     *   absolute hour and their group (the city): they can tell the 12-hour clock words apart
+     * @param {boolean} [context.refresh=false] Learn again from the Language Settings page, skipping the cache
+     * @return {Promise<GameTimeFormat>}
+     * @throws {GameTimeFormatError} When the format cannot be learnt
+     * @memberof GameTimeFormat
+     */
+    static async load({ doc = null, rows = null, refresh = false } = {}) {
+        if (!GameTimeFormat._dataPromise || refresh) {
+            GameTimeFormat._dataPromise = GameTimeFormat.#loadData(refresh, doc).finally(() => {
+                GameTimeFormat._dataPromise = null;
+            });
+        }
+        const { data, fresh } = await GameTimeFormat._dataPromise;
+
+        const format = new GameTimeFormat(data);
+        const completed = await format.#complete(doc, rows);
+        if (fresh || completed) await GameTimeFormat.#store(format.data);
+        return format;
+    }
+
+    /**
+     * Stores the meaning of the 12-hour clock words given by the player, and applies it to the cached format.
+     *
+     * @static
+     * @param {{am: string|null, pm: string|null}} answer The words, as displayed; one can be null
+     * @memberof GameTimeFormat
+     */
+    static async saveMeridiem({ am = null, pm = null }) {
+        const answer = { am, pm };
+        try {
+            await chrome.storage.local.set({ [GameTimeFormat.ANSWER_KEY]: answer });
+        } catch (error) {
+            Logger.warn('Unable to store the 12-hour clock words', error);
+        }
+        const data = await GameTimeFormat.#readCache();
+        if (data && data.time && !data.am && !data.pm) await GameTimeFormat.#store({ ...data, am, pm, meridiemSource: 'player' });
+    }
+
+    /**
+     * Reads the saved Formatting Country and the preview of a Language Settings page.
+     *
+     * @static
+     * @param {Document|Element} contextNode
+     * @return {{countryId: number, countryName: string, date: string, time: string}|null} null when not found
+     * @memberof GameTimeFormat
+     */
+    static parseSettings(contextNode) {
+        const select = new CssSelectorHelper(GameTimeFormat.COUNTRY_SELECT_CSS, contextNode).getSingle();
+        // A document built by DOMParser has no live selection state: the selected attribute tells
+        const option = select ? (new CssSelectorHelper('option[selected]', select).getSingle() || select.options[select.selectedIndex]) : null;
+        const rows = Array.from(new CssSelectorHelper(GameTimeFormat.PREVIEW_ROWS_CSS, contextNode).getAll());
+        const valueOf = row => row && row.cells.length > 1 ? row.cells[row.cells.length - 1].textContent.trim() : '';
+        const countryId = option ? parseInt(option.value, 10) : NaN;
+        const date = valueOf(rows[0]);
+        const time = valueOf(rows[1]);
+        return isNaN(countryId) || !date || !time ? null : { countryId, countryName: option.text.trim(), date, time };
+    }
+
+    /**
+     * @static
+     * @param {boolean} refresh
+     * @param {Document|Element|null} doc
+     * @return {Promise<{data: Object, fresh: boolean}>}
+     */
+    static async #loadData(refresh, doc) {
+        const cached = refresh ? null : await GameTimeFormat.#readCache();
+        if (cached) return { data: cached, fresh: false };
+
+        let settings = null;
+        try {
+            const html = await new TimedFetch().fetch(Utils.getServerLink(GameTimeFormat.SETTINGS_PATH), {}, false);
+            settings = GameTimeFormat.parseSettings(new DOMParser().parseFromString(html, 'text/html'));
+        } catch (error) {
+            Logger.warn('Unable to read the Language Settings page', error);
+        }
+        if (!settings) {
+            // The last format known, e.g. when the page could not be fetched
+            const stored = await chrome.storage.local.get({ [GameTimeFormat.LOCAL_KEY]: null }).catch(() => ({}));
+            const last = stored[GameTimeFormat.LOCAL_KEY];
+            if (last && last.date && last.time) return { data: last, fresh: true };
+            throw new GameTimeFormatError('noSettings');
+        }
+        return { data: GameTimeFormat.#learn(settings, doc), fresh: true };
+    }
+
+    /**
+     * Learns the format from the settings of the account.
+     *
+     * @static
+     * @param {{countryId: number, countryName: string, date: string, time: string}} settings
+     * @param {Document|Element|null} doc
+     * @return {Object} The data of the format
+     * @throws {GameTimeFormatError}
+     */
+    static #learn(settings, doc) {
+        const base = { countryId: settings.countryId, countryName: settings.countryName, preview: { date: settings.date, time: settings.time } };
+        const entry = typeof DATE_FORMATS_DB !== 'undefined' ? DATE_FORMATS_DB[settings.countryId] : undefined;
+        if (entry && entry.error) throw new GameTimeFormatError('unsupported', settings.countryName);
+        if (entry) {
+            const data = { ...base, source: 'db', date: entry.date, time: entry.time, am: entry.am || null, pm: entry.pm || null,
+                meridiemSource: entry.am ? 'db' : null, words: [] };
+            if (GameTimeFormat.#matchesPreview(data, settings)) return data;
+            Logger.warn(`Date format of ${settings.countryName} (${settings.countryId}) does not match its preview: ${settings.date} ${settings.time}`);
+        }
+
+        const form = GameTimeFormat.#templatesOrNull(doc);
+        if (form) {
+            const data = { ...base, source: 'form', ...form, meridiemSource: form.am ? 'form' : null, words: [] };
+            if (GameTimeFormat.#matchesPreview(data, settings)) return data;
+        }
+
+        const date = GameTimeFormat.#dateTemplateFromPreview(settings.date);
+        const time = GameTimeFormat.#timeTemplateFromPreview(settings.time);
+        return { ...base, source: 'preview', date, time: time.template, am: null, pm: null, meridiemSource: null, words: time.word ? [time.word] : [] };
+    }
+
+    /**
+     * Completes a format learnt from the preview. The booking form of the document at hand is exact: when it reads the
+     * preview like the format does, its templates and words replace the learnt ones. Else, on a 12-hour clock, the rows
+     * and then the answer of the player tell the words apart.
+     *
+     * @param {Document|Element|null} doc
+     * @param {Array<{text: string, hour: number, group: *}>|null} rows
+     * @return {Promise<boolean>} True when something was learnt
+     */
+    async #complete(doc, rows) {
+        const form = this.#data.source === 'preview' ? GameTimeFormat.#templatesOrNull(doc) : null;
+        if (form && this.#wordsFit([form.am, form.pm].filter(Boolean)) && this.#readsLike(form)) {
+            this.#init({ ...this.#data, source: 'form', ...form, meridiemSource: form.am ? 'form' : null });
+            return true;
+        }
+
+        if (this.#clock !== 12 || (this.#am !== null && this.#pm !== null)) return false;
+
+        if (rows && rows.length) {
+            const learnt = this.#meridiemFromRows(rows);
+            if (learnt) {
+                this.#init({ ...this.#data, ...learnt, meridiemSource: 'rows' });
+                return true;
+            }
+        }
+
+        if (this.#am !== null || this.#pm !== null) return false;
+        const stored = await chrome.storage.local.get({ [GameTimeFormat.ANSWER_KEY]: null }).catch(() => ({}));
+        const answer = stored[GameTimeFormat.ANSWER_KEY];
+        if (answer && (answer.am || answer.pm) && this.#wordsFit([answer.am, answer.pm].filter(Boolean))) {
+            this.#init({ ...this.#data, am: answer.am || null, pm: answer.pm || null, meridiemSource: 'player' });
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Tells if other templates read the preview of the account as this format does.
+     *
+     * @param {{date: string, time: string, am: string|null, pm: string|null}} templates
+     * @return {boolean}
+     */
+    #readsLike(templates) {
+        const preview = this.#data.preview;
+        if (!preview) return false;
+        let other;
+        try {
+            other = new GameTimeFormat({ ...templates, words: [] });
+        } catch (_) {
+            return false;
+        }
+        if (other.clock !== this.#clock) return false;
+        const date = this.parseDate(preview.date);
+        const otherDate = other.parseDate(preview.date);
+        if (!date || !otherDate || date.y !== otherDate.y || date.m !== otherDate.m || date.d !== otherDate.d) return false;
+        // On a 12-hour clock whose words are not known yet, the hour cannot be read: the words decide
+        const time = this.#parseTime(preview.time);
+        const otherTime = other.#parseTime(preview.time);
+        return !!otherTime && (!time || (time.hour === otherTime.hour && time.minute === otherTime.minute));
+    }
+
+    /**
+     * Tells if the words seen so far are among the given ones.
+     *
+     * @param {string[]} words
+     * @return {boolean}
+     */
+    #wordsFit(words) {
+        const known = new Set(words.map(GameTimeFormat.#normalize));
+        return this.#data.words.every(word => known.has(GameTimeFormat.#normalize(word)));
+    }
+
+    /**
+     * Tells the 12-hour clock words apart with the schedule rows: under the right reading, the rows of a group all give
+     * the same offset (local hour index - absolute hour, with one hour for daylight saving time); under the wrong one,
+     * the rows with different words disagree by 12 hours or more.
+     *
+     * @param {Array<{text: string, hour: number, group: *}>} rows
+     * @return {{am: string, pm: string, words: string[]}|null} null when the rows cannot tell
+     */
+    #meridiemFromRows(rows) {
+        const words = new Map(this.#data.words.map(word => [GameTimeFormat.#normalize(word), word]));
+        const read = rows.filter(row => row && row.text && Number.isFinite(row.hour)).map(row => {
+            const match = this.#splitDate(row.text);
+            const word = match ? GameTimeFormat.#wordIn(match.rest) : '';
+            if (word && !words.has(GameTimeFormat.#normalize(word))) words.set(GameTimeFormat.#normalize(word), word);
+            return { ...row, word: GameTimeFormat.#normalize(word) };
+        });
+        this.#data.words = [...words.values()];
+        if (words.size !== 2) return null;
+
+        const [first, second] = [...words.values()];
+        const groups = new Map();
+        read.forEach(row => {
+            if (!groups.has(row.group)) groups.set(row.group, []);
+            groups.get(row.group).push(row);
+        });
+        const mixed = [...groups.values()].filter(group => new Set(group.map(row => row.word)).size === 2);
+        if (!mixed.length) return null;
+
+        const fits = (am, pm) => {
+            const format = new GameTimeFormat({ ...this.#data, am, pm });
+            return mixed.every(group => {
+                const offsets = group.map(row => format.parse(row.text)).map((local, index) => local === null ? null : local - group[index].hour);
+                if (offsets.includes(null)) return false;
+                return Math.max(...offsets) - Math.min(...offsets) <= 1;
+            });
+        };
+        const straight = fits(first, second);
+        const swapped = fits(second, first);
+        if (straight === swapped) return null;
+        return straight ? { am: first, pm: second, words: this.#data.words } : { am: second, pm: first, words: this.#data.words };
+    }
+
+    /**
+     * @static
+     * @return {Promise<Object|null>} The cached data, null when there is none
+     */
+    static async #readCache() {
+        try {
+            const items = await chrome.runtime.sendMessage({ 'type': 'storage.session', 'payload': 'get', 'param': [GameTimeFormat.CACHE_KEY] });
+            const data = items && items[GameTimeFormat.CACHE_KEY];
+            if (data && typeof data.date === 'string' && typeof data.time === 'string') return data;
+        } catch (_) {
+            // Service worker unavailable: the format is learnt again
+        }
+        return null;
+    }
+
+    /**
+     * @static
+     * @param {Object} data
+     */
+    static async #store(data) {
+        try {
+            await chrome.runtime.sendMessage({ 'type': 'storage.session', 'payload': 'set', 'param': { [GameTimeFormat.CACHE_KEY]: data } });
+        } catch (error) {
+            Logger.warn('Unable to cache the date format', error);
+        }
+        try {
+            await chrome.storage.local.set({ [GameTimeFormat.LOCAL_KEY]: data });
+        } catch (error) {
+            Logger.warn('Unable to remember the date format', error);
+        }
+    }
+
+    /**
+     * @static
+     * @param {Object} data
+     * @param {{date: string, time: string}} settings
+     * @return {boolean} True when the preview reads with the format: a date within one day of the UTC date, and a time
+     */
+    static #matchesPreview(data, settings) {
+        let format;
+        try {
+            format = new GameTimeFormat(data);
+        } catch (_) {
+            return false;
+        }
+        const date = format.parseDate(settings.date);
+        if (!date) return false;
+        const days = Date.UTC(date.y, date.m - 1, date.d) / 86400000 - Math.floor(Date.now() / 86400000);
+        if (Math.abs(days) > 1) return false;
+        if (format.clock === 12 && !format.meridiemKnown) return GameTimeFormat.#wordIn(settings.time) !== '';
+        return format.#parseTime(settings.time) !== null;
+    }
+
+    /**
+     * @static
+     * @param {Document|Element|null} doc
+     * @return {{date: string, time: string, am: string|null, pm: string|null}|null}
+     */
+    static #templatesOrNull(doc) {
+        if (!doc) return null;
+        try {
+            return GameTimeFormat.templatesFromBookingForm(doc);
+        } catch (error) {
+            Logger.warn('Unable to read the date format of the booking form', error);
+            return null;
+        }
+    }
+
+    // ── Templates ─────────────────────────────────────────────────────────
+
+    /**
+     * Builds the date template from dates whose values are known, and checks it on every one.
+     *
+     * @static
+     * @param {Array<{y: number, m: number, d: number, text: string}>} dates
+     * @return {string}
+     * @throws {GameTimeFormatError}
+     */
+    static #dateTemplateOf(dates) {
+        let fields = null;
+        dates.forEach(date => {
+            const numbers = GameTimeFormat.#numbersOf(date.text);
+            if (numbers.length !== 3) throw new GameTimeFormatError('unknownDate', date.text);
+            const matching = numbers.map(number => ['d', 'm', 'y'].filter(field => GameTimeFormat.#fieldMatches(field, number.value, date)));
+            fields = fields ? fields.map((options, index) => options.filter(field => matching[index].includes(field))) : matching;
+        });
+        if (!fields.every(options => options.length === 1) || new Set(fields.map(options => options[0])).size !== 3) {
+            throw new GameTimeFormatError('unknownDate', dates[0].text);
+        }
+
+        const order = fields.map(options => options[0]);
+        const numbersOf = dates.map(date => GameTimeFormat.#numbersOf(date.text));
+        // Two digits when a value under 10 is written with a leading zero; a month that is never under 10 is written
+        // like the day
+        const padded = field => {
+            const index = order.indexOf(field);
+            const small = numbersOf.map(numbers => numbers[index]).find(number => number.value < 10);
+            return small ? small.raw.length === 2 : null;
+        };
+        const dayPadded = padded('d') ?? numbersOf[0][order.indexOf('d')].raw.length === 2;
+        const monthPadded = padded('m') ?? dayPadded;
+        const shortYear = numbersOf.some(numbers => numbers[order.indexOf('y')].raw.length <= 2);
+        const tokens = order.map(field => ({ d: dayPadded ? 'dd' : 'd', m: monthPadded ? 'MM' : 'M', y: shortYear ? 'yy' : 'yyyy' })[field]);
+
+        const template = GameTimeFormat.#templateOf(dates[0].text, numbersOf[0], tokens);
+        dates.forEach(date => {
+            if (GameTimeFormat.#fill(template, date, {}) !== date.text) throw new GameTimeFormatError('unknownDate', date.text);
+        });
+        return template;
+    }
+
+    /**
+     * Builds the time template and the 12-hour clock words from the 24 hours of the day, and checks them on every one.
+     *
+     * @static
+     * @param {Array<{hour: number, text: string}>} hours
+     * @return {{time: string, am: string|null, pm: string|null}}
+     * @throws {GameTimeFormatError}
+     */
+    static #timeTemplateOf(hours) {
+        const numbersOf = hours.map(({ text }) => GameTimeFormat.#numbersOf(text));
+        if (numbersOf.some(numbers => numbers.length !== 2 || numbers[1].value !== 0)) throw new GameTimeFormatError('unknownTime', hours[0].text);
+
+        const is24 = hours.every(({ hour }, index) => numbersOf[index][0].value === hour);
+        const is12 = hours.every(({ hour }, index) => numbersOf[index][0].value === (hour % 12 || 12));
+        if (!is24 && !is12) throw new GameTimeFormatError('unknownTime', hours[0].text);
+
+        const smallIndex = hours.findIndex(({ hour }) => (is24 ? hour : hour % 12) > 0 && (is24 ? hour : hour % 12) < 10);
+        const hourPadded = smallIndex >= 0 ? numbersOf[smallIndex][0].raw.length === 2 : true;
+        const hourToken = is24 ? (hourPadded ? 'HH' : 'H') : (hourPadded ? 'hh' : 'h');
+        const templateAt = index => GameTimeFormat.#templateOf(hours[index].text, numbersOf[index], [hourToken, 'mm']);
+
+        let result;
+        if (is24) {
+            result = { time: templateAt(0), am: null, pm: null };
+        } else {
+            const am = hours.findIndex(({ hour }) => hour === 1);
+            const pm = hours.findIndex(({ hour }) => hour === 13);
+            if (am < 0 || pm < 0) throw new GameTimeFormatError('unknownTime', hours[0].text);
+            const split = GameTimeFormat.#splitWords(templateAt(am), templateAt(pm));
+            if (!split) throw new GameTimeFormatError('unknownTime', hours[am].text);
+            const words = GameTimeFormat.#widenWords(split);
+            result = { time: words.template, am: words.first, pm: words.second };
+        }
+
+        hours.forEach(({ hour, text }) => {
+            if (GameTimeFormat.#fill(result.time, { y: 1970, m: 1, d: 1, hour, minute: 0 }, result) !== text) throw new GameTimeFormatError('unknownTime', text);
+            // The word is read as #wordIn() finds it in a time
+            if (!is24 && GameTimeFormat.#normalize(GameTimeFormat.#wordIn(text)) !== GameTimeFormat.#normalize(hour < 12 ? result.am : result.pm)) {
+                throw new GameTimeFormatError('unknownTime', text);
+            }
+        });
+        return result;
+    }
+
+    /**
+     * Finds the words that tell apart two time templates, e.g. "{h}:{mm} AM" and "{h}:{mm} PM", or "오전 {h}:{mm}" and
+     * "오후 {h}:{mm}": the text where they differ, widened to whole words.
+     *
+     * @static
+     * @param {string} first
+     * @param {string} second
+     * @return {{template: string, first: string, second: string}|null} null when they do not differ
+     */
+    static #splitWords(first, second) {
+        if (first === second) return null;
+        let prefix = 0;
+        while (prefix < first.length && prefix < second.length && first[prefix] === second[prefix]) prefix++;
+        let suffix = 0;
+        while (suffix < first.length - prefix && suffix < second.length - prefix
+            && first[first.length - 1 - suffix] === second[second.length - 1 - suffix]) suffix++;
+        // A word ends at a space or at a token
+        while (prefix > 0 && !/[\s}]/.test(first[prefix - 1])) prefix--;
+        while (suffix > 0 && !/[\s{]/.test(first[first.length - suffix])) suffix--;
+
+        const wordOf = text => text.slice(prefix, text.length - suffix);
+        const firstWord = wordOf(first);
+        const secondWord = wordOf(second);
+        if (!firstWord.trim() || !secondWord.trim() || /[{}]/.test(firstWord + secondWord)) return null;
+        return { template: `${first.slice(0, prefix)}{tt}${first.slice(first.length - suffix)}`, first: firstWord, second: secondWord };
+    }
+
+    /**
+     * Widens the 12-hour clock words to the whole phrase they belong to, as #wordIn() reads it in a time: the text
+     * from the token before them to the token after them, from its first letter to its last one. "e pasdites", not
+     * "pasdites" ("{h}:{mm} e {tt}"); "p. m.", not "p." ("{h}:{mm} {tt} m.").
+     *
+     * @static
+     * @param {{template: string, first: string, second: string}} split From #splitWords()
+     * @return {{template: string, first: string, second: string}}
+     */
+    static #widenWords(split) {
+        const at = split.template.indexOf('{tt}');
+        const before = split.template.slice(0, at);
+        const after = split.template.slice(at + '{tt}'.length);
+        const tokenAfter = after.indexOf('{');
+        const left = before.slice(before.lastIndexOf('}') + 1);
+        const right = tokenAfter < 0 ? after : after.slice(0, tokenAfter);
+        const leftPart = (/[\p{L}\p{M}][\s\S]*$/u.exec(left) || [''])[0];
+        const rightPart = (/^[\s\S]*[\p{L}\p{M}]\.*/u.exec(right) || [''])[0];
+        return {
+            template: `${before.slice(0, before.length - leftPart.length)}{tt}${after.slice(rightPart.length)}`,
+            first: `${leftPart}${split.first}${rightPart}`,
+            second: `${leftPart}${split.second}${rightPart}`,
+        };
+    }
+
+    /**
+     * Learns the date template from the preview date: it is the character's current local date, within one day of the
+     * UTC date. The numbers of a day under 10 tell if it has two digits; a larger one is taken as written.
+     *
+     * @static
+     * @param {string} text e.g. "18/12/2026"
+     * @return {string}
+     * @throws {GameTimeFormatError} unknownDate, or ambiguousDate when the day and the month cannot be told apart
+     */
+    static #dateTemplateFromPreview(text) {
+        const numbers = GameTimeFormat.#numbersOf(text);
+        if (numbers.length !== 3) throw new GameTimeFormatError('unknownDate', text);
+
+        const today = Math.floor(Date.now() / 86400000);
+        const orders = new Set();
+        [today - 1, today, today + 1].forEach(day => {
+            const date = new Date(day * 86400000);
+            const parts = { y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate() };
+            GameTimeFormat.#ORDERS.forEach(order => {
+                if (order.every((field, index) => GameTimeFormat.#fieldMatches(field, numbers[index].value, parts))) orders.add(order.join(''));
+            });
+        });
+        if (!orders.size) throw new GameTimeFormatError('unknownDate', text);
+        if (orders.size > 1) throw new GameTimeFormatError('ambiguousDate', text);
+
+        const order = [...orders][0].split('');
+        const token = (field, number) => {
+            if (field === 'y') return number.raw.length <= 2 ? 'yy' : 'yyyy';
+            const padded = number.raw.length === 2 && (number.raw[0] === '0' || number.value >= 10);
+            return field === 'd' ? (padded ? 'dd' : 'd') : (padded ? 'MM' : 'M');
+        };
+        return GameTimeFormat.#templateOf(text, numbers, order.map((field, index) => token(field, numbers[index])));
+    }
+
+    /**
+     * Learns the time template from the preview time: a word next to it means a 12-hour clock.
+     *
+     * @static
+     * @param {string} text e.g. "13:18" or "1:18 PM"
+     * @return {{template: string, word: string}} word is '' for a 24-hour clock
+     * @throws {GameTimeFormatError}
+     */
+    static #timeTemplateFromPreview(text) {
+        const numbers = GameTimeFormat.#numbersOf(text);
+        if (numbers.length !== 2 || numbers[1].value > 59) throw new GameTimeFormatError('unknownTime', text);
+
+        const hour = numbers[0];
+        const word = GameTimeFormat.#wordIn(text);
+        const twelve = word !== '' && hour.value >= 1 && hour.value <= 12;
+        if (!twelve && hour.value > 23) throw new GameTimeFormatError('unknownTime', text);
+        const padded = hour.raw.length === 2;
+        const template = GameTimeFormat.#templateOf(text, numbers, [twelve ? (padded ? 'hh' : 'h') : (padded ? 'HH' : 'H'), 'mm']);
+        if (!twelve) return { template, word: '' };
+
+        // The word as written, its spaces included (a no-break space too)
+        const escaped = word.split(' ').map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+        const matches = Array.from(template.matchAll(new RegExp(escaped, 'gu')));
+        if (!matches.length) throw new GameTimeFormatError('unknownTime', text);
+        const last = matches[matches.length - 1];
+        return { template: `${template.slice(0, last.index)}{tt}${template.slice(last.index + last[0].length)}`, word: last[0] };
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────
+
+    /**
+     * Reads the templates of the data.
+     *
+     * @param {Object} data
+     * @throws {GameTimeFormatError} When a template is not valid
+     */
+    #init(data) {
+        this.#data = { am: null, pm: null, ...data, words: [...(data.words || [])] };
+
+        const dateTokens = GameTimeFormat.#tokensOf(this.#data.date);
+        this.#dateOrder = dateTokens.map(token => token[0].toLowerCase());
+        if (this.#dateOrder.length !== 3 || new Set(this.#dateOrder).size !== 3) throw new GameTimeFormatError('unknownDate', this.#data.date);
+        this.#shortYear = dateTokens.includes('yy');
+        this.#dateSuffix = this.#data.date.slice(this.#data.date.lastIndexOf('}') + 1).trim();
+
+        const timeTokens = GameTimeFormat.#tokensOf(this.#data.time);
+        if (!timeTokens.some(token => /^[Hh]/.test(token)) || !timeTokens.includes('mm')) throw new GameTimeFormatError('unknownTime', this.#data.time);
+        this.#clock = timeTokens.some(token => token[0] === 'h') ? 12 : 24;
+        this.#setMeridiem(this.#data.am, this.#data.pm);
+    }
+
+    /**
+     * Sets the 12-hour clock words.
+     *
+     * @param {string|null} am
+     * @param {string|null} pm
+     */
+    #setMeridiem(am, pm) {
+        this.#am = am ? GameTimeFormat.#normalize(am) : null;
+        this.#pm = pm ? GameTimeFormat.#normalize(pm) : null;
+        if (this.#am !== null && this.#am === this.#pm) this.#am = this.#pm = null;
+    }
+
+    /**
+     * Splits a displayed text in its date (the first three numbers) and what follows it.
+     *
+     * @param {string} text
+     * @return {{date: {y: number, m: number, d: number}, rest: string}|null}
+     */
+    #splitDate(text) {
+        const numbers = GameTimeFormat.#numbersOf(String(text)).slice(0, 3);
+        if (numbers.length < 3) return null;
+
+        const date = {};
+        this.#dateOrder.forEach((field, index) => { date[field] = numbers[index].value; });
+        if (this.#shortYear) date.y += 2000;
+
+        let rest = String(text).slice(numbers[2].index + numbers[2].raw.length);
+        const trimmed = rest.replace(/^\s+/, '');
+        if (this.#dateSuffix && trimmed.startsWith(this.#dateSuffix)) rest = trimmed.slice(this.#dateSuffix.length);
+        return { date, rest };
+    }
+
+    /**
+     * Reads a displayed time.
+     *
+     * @param {string} text e.g. "16:00" or "4:00 PM"
+     * @return {{hour: number, minute: number}|null}
+     */
+    #parseTime(text) {
+        const numbers = GameTimeFormat.#numbersOf(text);
+        if (!numbers.length) return null;
+
+        let hour = numbers[0].value;
+        const minute = numbers.length > 1 ? numbers[1].value : 0;
+
+        if (this.#clock === 12) {
+            if (hour < 1 || hour > 12) return null;
+            const word = GameTimeFormat.#normalize(GameTimeFormat.#wordIn(text));
+            const seen = this.#data.words.some(known => GameTimeFormat.#normalize(known) === word);
+            let afternoon;
+            if (word && word === this.#pm) afternoon = true;
+            else if (word && word === this.#am) afternoon = false;
+            // A 12-hour clock has two words: once the meaning of one is known, the other word seen is the other one
+            else if (word && seen && this.#pm !== null && this.#am === null) afternoon = false;
+            else if (word && seen && this.#am !== null && this.#pm === null) afternoon = true;
+            else return null;
+            hour = afternoon ? (hour === 12 ? 12 : hour + 12) : (hour === 12 ? 0 : hour);
+        }
+
+        if (hour > 23 || minute > 59) return null;
+        return { hour, minute };
+    }
+
+    /**
+     * @static
+     * @param {string} template
+     * @return {string[]} The tokens, without braces
+     */
+    static #tokensOf(template) {
+        return Array.from(String(template).matchAll(GameTimeFormat.TOKEN_RE), match => match[1]);
+    }
+
+    /**
+     * @static
+     * @param {string} text
+     * @return {Array<{value: number, raw: string, index: number}>}
+     */
+    static #numbersOf(text) {
+        return Array.from(String(text).matchAll(/\d+/g), match => ({ value: Number(match[0]), raw: match[0], index: match.index }));
+    }
+
+    /**
+     * Replaces numbers of a text with tokens.
+     *
+     * @static
+     * @param {string} text
+     * @param {Array<{raw: string, index: number}>} numbers
+     * @param {string[]} tokens One for each of the first numbers
+     * @return {string}
+     */
+    static #templateOf(text, numbers, tokens) {
+        let template = text;
+        for (let index = tokens.length - 1; index >= 0; index--) {
+            const number = numbers[index];
+            template = `${template.slice(0, number.index)}{${tokens[index]}}${template.slice(number.index + number.raw.length)}`;
+        }
+        return template;
+    }
+
+    /**
+     * Fills a template.
+     *
+     * @static
+     * @param {string} template
+     * @param {{y?: number, m?: number, d?: number, hour?: number, minute?: number}} values
+     * @param {{am?: string|null, pm?: string|null}} words The 12-hour clock words, as displayed
+     * @return {string}
+     */
+    static #fill(template, values, words) {
+        const pad = number => String(number).padStart(2, '0');
+        const hour = values.hour || 0;
+        const hour12 = hour % 12 || 12;
+        return String(template).replace(GameTimeFormat.TOKEN_RE, (match, token) => {
+            switch (token) {
+                case 'd': return String(values.d);
+                case 'dd': return pad(values.d);
+                case 'M': return String(values.m);
+                case 'MM': return pad(values.m);
+                case 'yy': return pad(values.y % 100);
+                case 'yyyy': return String(values.y);
+                case 'H': return String(hour);
+                case 'HH': return pad(hour);
+                case 'h': return String(hour12);
+                case 'hh': return pad(hour12);
+                case 'mm': return pad(values.minute || 0);
+                default: return (hour < 12 ? words.am : words.pm) || '?';
+            }
+        });
+    }
+
+    /**
+     * @static
+     * @param {number} localHour
+     * @return {{y: number, m: number, d: number, hour: number, minute: number}}
+     */
+    static #partsOf(localHour) {
+        const date = new Date(Math.round(localHour * 60) * 60000);
+        return { y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate(), hour: date.getUTCHours(), minute: date.getUTCMinutes() };
+    }
+
+    /**
+     * @static
+     * @param {string} field d, m or y
+     * @param {number} value
+     * @param {{y: number, m: number, d: number}} date
+     * @return {boolean}
+     */
+    static #fieldMatches(field, value, date) {
+        return field === 'y' ? value === date.y || value === date.y % 100 : value === date[field];
+    }
+
+    /**
+     * Gets the word written next to a time (the 12-hour clock word), as displayed.
+     *
+     * @static
+     * @param {string} text e.g. "4:00 PM", ", 오후 4:00" or "4:00 p.m."
+     * @return {string} '' when there is none
+     */
+    static #wordIn(text) {
+        // Punctuation around the word is not part of it ("，下午", "(PM)"), dots inside and at its end are ("p. m.")
+        return String(text).replace(/\d+/g, ' ').split(/\s+/)
+            .map(part => part.replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}.]+$/gu, ''))
+            .filter(part => /\p{L}/u.test(part))
+            .join(' ');
+    }
+
+    /**
+     * Normalizes a 12-hour clock word: "PM", "p.m." and "pm" are the same word.
+     *
+     * @static
+     * @param {string} text
+     * @return {string}
+     */
+    static #normalize(text) {
+        return String(text || '').toLowerCase().replace(/[\d\s:.,]/g, '');
+    }
+
+    /**
+     * @static
+     * @param {string} isoDate yyyy-mm-dd
+     * @return {{y: number, m: number, d: number}|null}
+     */
+    static #isoParts(isoDate) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate));
+        return match ? { y: Number(match[1]), m: Number(match[2]), d: Number(match[3]) } : null;
+    }
+
+    /**
+     * @static
+     * @return {number|null}
+     */
+    static #toLocalHour(y, m, d, hour, minute) {
+        const date = new Date(Date.UTC(y, m - 1, d, hour, minute));
+        // Date.UTC() rolls invalid values over (e.g. 31/02), which would hide a misread date
+        if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
+        return date.getTime() / 3600000;
+    }
+}
