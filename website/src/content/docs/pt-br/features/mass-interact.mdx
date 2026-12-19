@@ -1,0 +1,191 @@
+---
+title: Interação em Massa
+description: Interaja com todos os personagens presentes em um local com um clique.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A Interação em Massa percorre os personagens presentes em um local e interage com cada um deles por você. Você escolhe
+quais interações ela pode usar. Para cada personagem, ela continua fazendo interações aleatórias da sua lista até que
+nenhuma delas esteja mais disponível para aquele personagem.
+
+## Onde encontrar
+
+Na página **Personagens Presentes** de um local, uma caixa chamada **Interação em Massa com os personagens presentes**
+aparece abaixo dos filtros, com um botão **Interação em Massa**.
+
+{/* PHASE 2 IMAGE: the Mass Interact box on the Characters present page, with the button and the status line. */}
+
+Ao lado de cada personagem com quem você pode interagir há um pequeno ícone:
+
+- ✅ o personagem está incluído. Clique nele para deixar esse personagem de fora.
+- 🚫 o personagem está de fora. Clique nele para incluí-lo de novo.
+
+Seu clique é salvo na hora. Você pode ver e alterar a mesma lista na página de opções (veja **Configurações** abaixo).
+
+## Como usar
+
+<Steps>
+
+1. Na página de opções, vá até a aba **Interação em Massa**, ligue as interações que você quer e clique em **Salvar**.
+2. Vá até um local e abra a página **Personagens Presentes** dele.
+3. Se quiser pular alguns personagens, clique no ícone ✅ deles para que ele vire 🚫.
+4. Clique em **Interação em Massa**.
+5. Mantenha a página aberta. A linha de status mostra qual personagem está sendo verificado e quantas interações já foram
+   feitas.
+6. No final, ela diz quantas interações foram feitas com quantos personagens.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the status line during a run and at the end. */}
+
+O que acontece durante uma execução:
+
+- Os personagens que você deixou de fora são pulados, e também os personagens com quem você não pode interagir (incluindo
+  você mesmo).
+- Com **Ignorar novos conhecidos** ligado, os personagens que ainda não estão nos seus relacionamentos também são pulados.
+  A extensão primeiro lê todas as suas páginas de Relacionamentos para saber quem eles são, o que demora um pouco mais.
+- Para cada personagem, a extensão escolhe ao acaso uma das interações que você ligou e que o jogo oferece para aquele
+  personagem, faz essa interação e repete até não sobrar nenhuma. Então um personagem normalmente recebe várias
+  interações.
+- As interações por telefone nunca são usadas aqui. Use [Ligar para Todos os Amigos](../call-all-friends/) para elas.
+- A extensão espera um pouco entre um pedido e o próximo, então um local cheio demora um tempo.
+- Para parar uma execução, saia da página ou recarregue-a. Não existe botão de parar.
+- Depois que você usa a ferramenta, a caixa também mostra quantas interações você já fez com ela no total.
+
+## Opções
+
+As opções ficam na aba **Interação em Massa** da página de opções.
+
+### Geral
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Ativar Interação em Massa** | Mostra a caixa e os ícones ✅/🚫 na página Personagens Presentes. | Ligado |
+| **Ocultar notificações do jogo após as interações** | As interações fazem o jogo mostrar muitas notificações (mudanças de relacionamento, experiência e assim por diante). Quando isto está ligado, elas são apagadas depois da execução para que sua próxima página fique limpa. Quando está desligado, elas aparecem no topo da próxima página que você abrir. | Ligado |
+
+### Interações
+
+Cada interação é um botão: clique nele para ligá-la ou desligá-la. Pelo menos uma precisa estar ligada; caso contrário, a
+execução para com uma mensagem pedindo que você ligue uma.
+
+As interações são agrupadas como o jogo as agrupa na página de interação, e têm os nomes do idioma do seu jogo. A página
+de opções descobre o idioma do seu jogo quando você visita o Popmundo. Até lá, os nomes dos grupos ficam em inglês e os
+nomes das interações seguem o idioma do seu navegador.
+Cada grupo tem os botões **Todas** e **Nenhuma** para ligar ou desligar todas as interações daquele grupo, e um contador
+de quantas estão ligadas.
+
+{/* PHASE 2 IMAGE: the interaction buttons on the Mass Interact tab, with a group's All/None buttons. */}
+
+### Básicas
+
+| Interação | Padrão |
+|---|---|
+| Cumprimentar | **Ligada** |
+| Insultar | Desligada |
+| Sorrir | **Ligada** |
+| Piscar | Desligada |
+
+### Verbais
+
+| Interação | Padrão |
+|---|---|
+| Conversar | **Ligada** |
+| Fazer graça | Desligada |
+| Elogiar | Desligada |
+| Ter uma discussão profunda | Desligada |
+| Consolar | Desligada |
+| Fraternizar | Desligada |
+| Dizer o que pensa | Desligada |
+| Fofocar | Desligada |
+| Dar conselhos | Desligada |
+| Você vem sempre aqui? | Desligada |
+| Louvar | Desligada |
+| Contar piada safada | Desligada |
+| Auxiliar | Desligada |
+
+### Especiais
+
+| Interação | Padrão |
+|---|---|
+| Contar piada | Desligada |
+| Cantar para | Desligada |
+| Buscar aprendizagem | Desligada |
+| Fazer uma mágica divertida | Desligada |
+| Fazer serenata | Desligada |
+
+### Médicas
+
+| Interação | Padrão |
+|---|---|
+| Fazer massagem | Desligada |
+
+### Físicas
+
+| Interação | Padrão |
+|---|---|
+| Oferecer bebida | Desligada |
+| Abraçar | Desligada |
+| Fazer cócegas | Desligada |
+| Brincar com | Desligada |
+| Acariciar | Desligada |
+| Tirar para dançar | Desligada |
+| Aperto de mão | Desligada |
+| Passar um tempo junto | Desligada |
+| Tapinha nas costas | Desligada |
+| Trançar o cabelo | Desligada |
+| Mostrar os músculos | Desligada |
+| Caminhar de mãos dadas | Desligada |
+| Gugu-dadá | Desligada |
+
+### Íntimas
+
+| Interação | Padrão |
+|---|---|
+| Beijar o rosto | Desligada |
+| High Five | Desligada |
+| Envolver | Desligada |
+| Queda de braço | Desligada |
+| Pegar no colo | Desligada |
+| Trocar as fraldas | Desligada |
+| Beijinho na testa | Desligada |
+| Beijar | Desligada |
+| Beijar apaixonadamente | Desligada |
+
+### Sexuais
+
+| Interação | Padrão |
+|---|---|
+| Fazer amor | Desligada |
+| Rapidinha | Desligada |
+| Sexo tântrico | Desligada |
+| Desfrutar do Kobe Sutra | Desligada |
+
+### Espirituais
+
+| Interação | Padrão |
+|---|---|
+| Abençoar | Desligada |
+
+### Melhores Amigos
+
+| Interação | Padrão |
+|---|---|
+| Contar segredos | Desligada |
+| Dar uma volta | Desligada |
+
+
+### Configurações
+
+| Opção | O que muda | Padrão | Limites |
+|---|---|---|---|
+| **Máximo de personagens (1–100)** | O máximo de personagens tratados em uma execução. Um personagem conta assim que o jogo oferece qualquer interação para ele, mesmo que nenhuma das suas esteja disponível. | 99 | De 1 a 100 |
+| **Ignorar novos conhecidos** | Pula os personagens que ainda não estão nos seus relacionamentos. | Desligado | – |
+| **Personagem** | Escolha a lista de exclusões de qual dos seus personagens mostrar. Seu personagem atual já vem escolhido. | – | – |
+| **Personagens Excluídos** | Os personagens deixados de fora para esse personagem, com um botão **Remover** para cada um. Para adicionar personagens à lista, clique no ícone ✅ deles na página Personagens Presentes. | Vazia | – |
+| **Remover Todos** | Esvazia a lista do personagem escolhido. Se nenhum personagem estiver escolhido, esvazia as listas de **todos** os seus personagens. | – | – |
+
+<Aside type="caution">
+As alterações que você faz na lista de exclusões na página de opções, incluindo **Remover** e **Remover Todos**, só valem
+depois que você clica em **Salvar**.
+</Aside>

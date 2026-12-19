@@ -1,0 +1,87 @@
+---
+title: Reminders
+description: Reminders for Popmundo days and weekdays, and notifications when an item can be used again.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Reminders show a message on your character's main page on the days you choose: a day of the Popmundo year, or a day of
+the week. The same page also tells you when an item that you used is ready to be used again.
+
+## Where reminders appear
+
+Reminders appear in the game's notification area at the top of your character's main page (**Character**). Each
+reminder starts with *Today is day D of year Y.* and ends with a **Dismiss Notification** link.
+
+{/* PHASE 2 IMAGE: a reminder and an item-ready notification on the Character page. */}
+
+- **Dismiss Notification** hides that reminder for the rest of the day. It comes back the next time its day comes.
+- The Popmundo day is worked out by the extension from your computer's date. A Popmundo year has 56 days.
+- Day-of-week reminders follow your computer's clock.
+
+## Item timer notifications
+
+When you use an item that can only be used again after some time, the extension
+remembers when it will be ready. When the time has passed, your character's main page shows *Your … is ready to be
+used.* with two links:
+
+- **Use** opens the item so you can use it again;
+- **Dismiss Notification** removes the notification.
+
+How the extension learns the waiting time is explained in [Always on → Item timer tools](../always-on/#item-timer-tools).
+
+## Options
+
+The options are on the **Reminders** tab of the options page.
+
+### Timer Notifications
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Show item timer notifications** | Shows the "item is ready" notifications on your character's main page. It does not turn off the timer tools on the Items pages. | On |
+
+### Custom Reminders
+
+The tab lists your reminders. Each one shows its day, the games it is for, its description and text, and an
+**Inactive** label when it is switched off. Use **Edit** to change a reminder and **Delete** to remove it.
+
+The extension comes with a few ready-made reminders for special Popmundo days (for example Christmas and the Day of the
+Dead) and one for The Great Heist on Thursdays. You can edit, switch off or delete them like your own.
+
+<Steps>
+
+1. Click **Add Reminder**. A window opens.
+2. Fill in the fields (see the table below).
+3. Click **Add** to close the window.
+4. Click **Save** in the bar at the bottom of the options page. Reminders are only stored when you save.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Add Reminder window. */}
+
+| Field | What it means | Default | Limits |
+|---|---|---|---|
+| **Trigger Type** | **Day of Popmundo Year (1–56)** shows the reminder on that day of every Popmundo year. **Day of Week** shows it every week on that weekday. | – | Choose one. |
+| **Popmundo Year Day (1–56)** | The day of the Popmundo year (for the first type). | – | 1 to 56 |
+| **Day of Week** | Monday to Sunday (for the second type). | – | – |
+| **Game** | Show the reminder in **Popmundo**, in **The Great Heist**, or in both. | Both | At least one. |
+| **Active** | Switch it off to keep the reminder without showing it. | On | – |
+| **Reminder Text** | The message to show. | – | Required. |
+| **Description (optional)** | A short note for yourself, shown in the list on the options page. | – | – |
+
+#### Tags you can use in the text
+
+| Tag | Shown as |
+|---|---|
+| `[year]` | The current Popmundo year. |
+| `[yearday]` | The current day of the Popmundo year (1–56). |
+| `[localeid=NNN name=SSS]` | A link to the locale with number NNN, with the text SSS. |
+| `[itemdetailsid=NNN name=SSS]` | A link to the item with number NNN in a locale, with the text SSS. |
+
+Put names with spaces in quotes, for example `[localeid=4141 name="Stockholm's Graveyard"]`.
+
+<Aside type="note">
+If you delete all your reminders, including the ready-made ones, and save, the ready-made reminders are added again the
+next time the browser starts or the extension is updated. To get rid of them for good, keep at least one reminder (it
+can be inactive).
+</Aside>

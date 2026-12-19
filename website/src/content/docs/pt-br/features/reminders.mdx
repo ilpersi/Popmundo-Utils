@@ -1,0 +1,87 @@
+---
+title: Lembretes
+description: Lembretes para dias do Popmundo e dias da semana, e notificações quando um item pode ser usado de novo.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Os lembretes mostram uma mensagem na página principal do seu personagem nos dias que você escolher: um dia do ano do
+Popmundo ou um dia da semana. A mesma página também avisa quando um item que você usou está pronto para ser usado de novo.
+
+## Onde os lembretes aparecem
+
+Os lembretes aparecem na área de notificações do jogo, no topo da página principal do seu personagem (**Personagem**).
+Cada lembrete começa com *Hoje é o dia D do ano Y.* e termina com um link **Dispensar Notificação**.
+
+{/* PHASE 2 IMAGE: a reminder and an item-ready notification on the Character page. */}
+
+- **Dispensar Notificação** esconde aquele lembrete pelo resto do dia. Ele volta da próxima vez que chegar o dia dele.
+- O dia do Popmundo é calculado pela extensão a partir da data do seu computador. Um ano do Popmundo tem 56 dias.
+- Os lembretes por dia da semana seguem o relógio do seu computador.
+
+## Notificações de cronômetro dos itens
+
+Quando você usa um item que só pode ser usado de novo depois de algum tempo, a extensão
+lembra quando ele vai estar pronto. Quando o tempo passa, a página principal do seu personagem mostra *O seu item … está
+pronto para ser usado.* com dois links:
+
+- **Usar** abre o item para que você possa usá-lo de novo;
+- **Dispensar Notificação** remove a notificação.
+
+Como a extensão descobre o tempo de espera é explicado em [Sempre ativo → Ferramentas de cronômetro dos itens](../always-on/#ferramentas-de-cronômetro-dos-itens).
+
+## Opções
+
+As opções ficam na aba **Lembretes** da página de opções.
+
+### Notificações de Cronômetro
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Mostrar notificações de cronômetro dos itens** | Mostra as notificações de "item pronto" na página principal do seu personagem. Não desliga as ferramentas de cronômetro das páginas de Itens. | Ligado |
+
+### Lembretes Personalizados
+
+A aba lista seus lembretes. Cada um mostra o dia, os jogos a que se aplica, a descrição e o texto, e um rótulo
+**Inativo** quando está desligado. Use **Editar** para alterar um lembrete e **Excluir** para removê-lo.
+
+A extensão vem com alguns lembretes prontos para dias especiais do Popmundo (por exemplo o Natal e o Dia dos Mortos) e um
+para o The Great Heist às quintas-feiras. Você pode editá-los, desligá-los ou excluí-los como os seus.
+
+<Steps>
+
+1. Clique em **Adicionar Lembrete**. Uma janela se abre.
+2. Preencha os campos (veja a tabela abaixo).
+3. Clique em **Adicionar** para fechar a janela.
+4. Clique em **Salvar** na barra na parte de baixo da página de opções. Os lembretes só são guardados quando você salva.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Add Reminder window. */}
+
+| Campo | O que significa | Padrão | Limites |
+|---|---|---|---|
+| **Tipo de Gatilho** | **Dia do Ano do Popmundo (1–56)** mostra o lembrete naquele dia de todo ano do Popmundo. **Dia da Semana** mostra-o toda semana naquele dia da semana. | – | Escolha um. |
+| **Dia do Ano do Popmundo (1–56)** | O dia do ano do Popmundo (para o primeiro tipo). | – | De 1 a 56 |
+| **Dia da Semana** | De segunda a domingo (para o segundo tipo). | – | – |
+| **Jogo** | Mostra o lembrete no **Popmundo**, no **The Great Heist** ou em ambos. | Ambos | Pelo menos um. |
+| **Ativo** | Desligue para guardar o lembrete sem mostrá-lo. | Ligado | – |
+| **Texto do Lembrete** | A mensagem a mostrar. | – | Obrigatório. |
+| **Descrição (opcional)** | Uma nota curta para você mesmo, mostrada na lista da página de opções. | – | – |
+
+#### Tags que você pode usar no texto
+
+| Tag | Mostrada como |
+|---|---|
+| `[year]` | O ano atual do Popmundo. |
+| `[yearday]` | O dia atual do ano do Popmundo (1–56). |
+| `[localeid=NNN name=SSS]` | Um link para o local de número NNN, com o texto SSS. |
+| `[itemdetailsid=NNN name=SSS]` | Um link para o item de número NNN em um local, com o texto SSS. |
+
+Coloque nomes com espaços entre aspas, por exemplo `[localeid=4141 name="Stockholm's Graveyard"]`.
+
+<Aside type="note">
+Se você excluir todos os seus lembretes, incluindo os prontos, e salvar, os lembretes prontos são adicionados de novo na
+próxima vez que o navegador iniciar ou a extensão for atualizada. Para se livrar deles de vez, mantenha pelo menos um
+lembrete (ele pode estar inativo).
+</Aside>

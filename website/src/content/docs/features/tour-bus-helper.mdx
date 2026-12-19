@@ -1,0 +1,180 @@
+---
+title: Tour Bus Helper
+description: Fill in tour bus bookings between shows, or plan and book all the band's trips for the next days at once.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The **Tour Bus Helper** tab has two features for your band's Schedule page:
+
+- the **Tour Bus Book Helper** marks the shows that have no trip to reach them and fills in the booking form for you;
+- the **Tour Bus Batch Scheduler** plans all the trips between the band's commitments of the next days and books them in
+  one go.
+
+## Who can use them
+
+Both features work only on the Schedule page of a band you are a member of, and only with a **VIP** account: they use
+the transport booking form that the game shows there to VIP players.
+
+They also need to read the dates and times of the page. The extension learns your account's date and time format by
+itself from the game's language settings. Five **Formatting Country** settings are not supported, because their dates
+use another calendar or month names: Afghanistan, Iran, Kyrgyzstan, Saudi Arabia and Thailand. If you use one of them,
+choose another Formatting Country in the game's language settings.
+
+## Tour Bus Book Helper
+
+On the band's Schedule page, the helper looks at each pair of shows that follow each other in different cities. If no
+transport is booked between them, a 🚌 icon appears at the end of the row of the later show.
+
+{/* PHASE 2 IMAGE: the Schedule page with a 🚌 icon on a show row and the filled booking form. */}
+
+<Steps>
+
+1. Open the band's Schedule page.
+2. Point at a 🚌 icon. It shows the trip it suggests: from which city to which city, on which date and at what time.
+3. Click the icon. The game's booking form below is filled in with that trip and the page scrolls to it.
+4. Check the form, then click the game's own booking button. Nothing is booked until you do.
+
+</Steps>
+
+The suggested departure is on the date of the earlier show. Its time depends on two options:
+
+| Option | What it changes | Default | Limits |
+|---|---|---|---|
+| **Enable Tour Bus Helper** | Shows the 🚌 icons on the Schedule page. | On | – |
+| **Book tour route after** | **Previous Show**: the time is counted from the start of the earlier show. **Previous Event**: if something else is in the schedule between the two shows (for example another trip or a manual entry), the time is counted from the start of the last of those items; otherwise from the start of the earlier show. | Previous Event | – |
+| **Book after how many hours (1–5)** | How many hours after that start time the trip leaves. The duration of the show or event is not added, so count it in. | 2 | 1 to 5 |
+
+<Aside type="note">
+The departure is always on the date of the earlier show, and the time never moves into the next day.
+</Aside>
+
+## Tour Bus Batch Scheduler
+
+The batch scheduler plans the band's trips for the next days so that the band is in the right city for each commitment
+(shows, and the other schedule items you choose). It then books the missing trips and cancels the ones that do not fit,
+in one go.
+
+It adds a box called **Tour Bus Batch Scheduler** right above the schedule table.
+
+{/* PHASE 2 IMAGE: the Tour Bus Batch Scheduler box with a plan shown (route strip and itinerary). */}
+
+<Aside type="caution">
+When you apply a plan, **every** transport of the band that leaves in the planned period and does not match the plan is
+cancelled, whoever booked it, including trips you booked by hand. Look at the plan carefully before you apply it.
+</Aside>
+
+### How to use it
+
+<Steps>
+
+1. Open the band's Schedule page.
+2. In the **Tour Bus Batch Scheduler** box, click **Plan**. The box reads the schedule, the band's vehicle and the local
+   time, then shows the plan: what will be booked, cancelled and kept, and any trip it could not plan.
+3. Check the plan. See the list below.
+4. Click **Apply**. The box cancels the trips that do not fit, then books the new ones, and checks the result.
+5. When it is done, the box shows a summary such as *Done: 4 booked, 1 cancelled, 0 failed.* By default the page then
+   reloads and the box shows the summary of the last Apply.
+
+</Steps>
+
+With **Run mode** set to **Apply directly**, there is a single **Plan and apply** button instead: the plan is applied
+straight away if it changes anything.
+
+Before you click **Apply**, check:
+
+- the trips to **cancel**: every one of them will be cancelled;
+- the **gaps**: the trips the scheduler could not plan, with the reason (see below);
+- the trips marked *replaces the one leaving …*: a new booking takes the place of an existing trip on the same route;
+- the warning about **Automatic Transport Movement**, if it appears (see below);
+- that every commitment you care about is a type you switched on under **Commitments**.
+
+### How the plan is made
+
+- The plan covers the commitments of the next **Days to plan**, plus the first commitment after them, so the band also
+  reaches that one.
+- A trip is planned between two commitments that follow each other in different cities. Commitments in the same city
+  are joined together.
+- Shows and schedule items of an unknown type always count as commitments. Other schedule items count only if you
+  switched their type on. Schedule items without a city never count.
+- A trip leaves no earlier than **Hours after a commitment** after the end of the previous commitment, and must arrive
+  no later than **Hours before a commitment** before the next one starts.
+- Of all the departure hours that fit, the scheduler picks the earliest, the latest or the middle one, as set in
+  **Departure hour**.
+- If a trip is already underway, the plan starts from where it arrives and that trip is left alone.
+- An existing trip that is exactly the planned one (same cities, same departure hour) is kept.
+
+The scheduler knows the travel times of two vehicle speeds: the 100 km/h tour bus and the 750 km/h private jet. With
+another vehicle it cannot plan the trips.
+
+A **gap** is a trip the scheduler could not plan. The plan says why, for example: the travel time of the route is not
+known, the game refuses that route, no departure hour fits, the local time of the city is not known, or the date is
+too far ahead for the game's booking form.
+
+### Automatic Transport Movement
+
+When you click **Plan**, the scheduler checks the band's preferences. If the game's **Automatic Transport Movement** is
+active, the box warns you, because the game could move the band on its own. Click **Set to Inactive** in the warning to
+switch it off.
+
+### What happens during Apply
+
+- The cancellations are done first, then the bookings, in order of departure.
+- If one step fails, the others are still done. A failed booking can leave its old trip already cancelled, so read the
+  results.
+- Each line of the plan then shows its result, for example *Booked, arrival checked* or *Refused by the game*.
+- Do not change the Tour Bus options while Apply is running: saving any of them reloads the Schedule page.
+
+### Options
+
+The batch scheduler's options are on the **Tour Bus Helper** tab, in the **Tour Bus Batch Scheduler** card.
+
+#### General
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Enable the batch scheduler** | Shows the Tour Bus Batch Scheduler box on the Schedule page. | On |
+| **Run mode** | **Preview first**: **Plan** shows the plan and nothing changes until you click **Apply**. **Apply directly**: a single **Plan and apply** button plans and applies in one click. | Preview first |
+| **Hide the game notifications after Apply** | When every step of Apply worked, the game's messages about the bookings and cancellations are cleared, so they do not fill the next page. After a failure they are kept, so you can read the game's reason. | On |
+| **Reload the page when Apply is done** | Reloads the Schedule page after Apply, so it shows the new schedule. When off, the results stay on the page with a **Reload the page** button. | On |
+
+#### Plan views
+
+How the plan is shown. With all three off, the plan is shown as simple lists: to book, to cancel, to keep, and gaps.
+
+| Option | What it shows | Default |
+|---|---|---|
+| **Route strip: the cities and the trips between them** | A line of the cities the band goes through, with each trip between them and its departure time. Cancellations are not shown here. | On |
+| **Itinerary: the commitments and the trips, day by day** | A day-by-day list of the commitments and the trips, in local time. Cancelled trips are crossed out and gaps are marked with ⚠️. | On |
+| **Mark the changes in the schedule table** | Colours the schedule table itself: trips to cancel or keep are marked, and the trips to book and the gaps are added as extra rows until the page reloads. | Off |
+
+#### Planning
+
+| Option | What it changes | Default | Limits |
+|---|---|---|---|
+| **Days to plan (1–60)** | How many days ahead the trips are planned. | 14 | 1 to 60 |
+| **Departure hour** | Which of the possible departure hours is booked: **Earliest**, **Latest** or **Middle**. | Earliest | – |
+| **Hours after a commitment (0–12)** | Minimum hours between the end of a commitment and the departure of the next trip. | 2 | 0 to 12 |
+| **Hours before a commitment (0–12)** | Minimum hours between the arrival of a trip and the start of the next commitment. | 1 | 0 to 12 |
+
+#### Departure hours to avoid
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Avoid departures in these hours** | Turns on the hours below. | Off |
+| **From (included)** | First hour in which no trip should leave, in the local time of the departure city. | 00:00 |
+| **To (excluded)** | The hour at which departures are allowed again. The period can go past midnight, for example from 22:00 to 06:00. If **From** and **To** are the same hour, nothing is avoided. | 06:00 |
+
+#### Commitments
+
+Shows and items of an unknown type always count. Choose which other schedule items count too. All are on by default.
+
+| Option | Default |
+|---|---|
+| **TV shows** | On |
+| **Jam sessions** | On |
+| **Recording sessions** | On |
+| **Video sessions** | On |
+| **Release parties** | On |
+| **Flights (departures and arrivals)** | On |
+| **Manual entries** | On |

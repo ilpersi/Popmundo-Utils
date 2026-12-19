@@ -1,0 +1,62 @@
+---
+title: Geliştirici seçenekleri
+description: Geliştirici sekmesinin seçenekleri ve anında yeniden yükleme sayfası.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Seçenekler sayfasının **Geliştirici** sekmesi, uzantı geliştirici modunda çalışmadıkça ya da seçenekler sayfasının
+adresi `?debug=true` ile bitmedikçe gizlidir (bkz. [Geliştirici modu](../developer-mode/)). Diğer sekmelerde olduğu
+gibi, seçenekleri yalnızca **Kaydet**'e tıkladığınızda saklanır.
+
+{/* PHASE 2 IMAGE: the Developer tab of the options page. */}
+
+## Günlük Kaydı
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Günlük Düzeyi** | Uzantının tarayıcının geliştirici konsoluna ne kadar yazdığı: **Hata Ayıklama** (her şey), **Bilgi**, **Uyarı** ya da **Hata** (yalnızca hatalar). **Hata Ayıklama** düzeyinde oyun sayfaları hata ayıklama panelini de gösterir. | Mağaza kurulumları için **Hata**, uzantı ilk kez geliştirici modunda kurulduysa **Hata Ayıklama**. |
+
+**Hata ayıklama paneli**, oyun sayfasının altında **PM Debug Log** başlıklı koyu bir çubuktur. Uzantının hata ayıklama
+mesajlarını saatleriyle listeler. Düğmeleri listeyi temizler, panoya kopyalar ya da paneli kapatır (panel bir sonraki
+mesajla geri gelir).
+
+Uyarılar ve hatalar, günlük düzeyi ne olursa olsun, [Çeşitli Seçenekler](../../features/misc-options/#tanılama)
+sekmesindeki **Tanılamayı kopyala** için de saklanır.
+
+## Araçlar
+
+Veritabanı oluşturucular, uzantıyla birlikte gelen oyun verilerini toplar. Uzantının bakımını yapan kişiler içindir.
+Her biri bir oyun sayfasına bir kutu ekler ve işi bittiğinde uzantının veri dosyalarından birinin yerini alan bir dosya
+indirir. Yalnızca geliştirici modunda çalışırlar. Hepsi varsayılan olarak kapalıdır.
+
+| Seçenek | Nerede çalışır | Ne yapar |
+|---|---|---|
+| **Eşya Kategorisi Veritabanı Oluşturucu'yu etkinleştir** | Alışveriş Asistanı sayfası | Her mağaza kategorisinin eşya türlerini, isteğe bağlı olarak birkaç oyun dilinde (hesap dilini değiştirir ve geri alır) okur ve **Eşya Kategorisi Arayıcı** için verileri indirir. |
+| **Başarım Veritabanı Oluşturucu'yu etkinleştir** | Başarımlar sayfası | Başarımların adlarını ve puanlarını, sayfadaki karakterden ya da *En Çok Başarım Puanı* sıralamasındaki her karakterden, isteğe bağlı olarak birkaç dilde okur ve **Eksik başarımları göster** için verileri indirir. |
+| **Tur Otobüsü Rotaları Veritabanı Oluşturucu'yu etkinleştir** | Bir grubun Program sayfası (VIP, grup üyesi) | Yolculuk sürelerini ölçmek için her şehir çifti için bir test ulaşımı rezerve eder ve hemen iptal eder. **Tur Otobüsü Toplu Planlayıcı**'nın rota verilerini indirir. Tam bir çalıştırma bir saatten uzun sürer ve kaldığı yerden sürdürülebilir. |
+| **Tarih Biçimleri Veritabanı Oluşturucu'yu etkinleştir** | Oyunun Dil Ayarları sayfası | Hesabınızda her **Biçimlendirme Ülkesi**'ni sırayla kaydeder ve bir VIP grubun rezervasyon formundaki tarih ve saat biçimini okur, ardından ayarlarınızı geri yükler. Toplu planlayıcının ve TV Programı Denetleyicisi'nin kullandığı tarih biçimi verilerini indirir. Yaklaşık 5 dakika sürer. |
+
+<Aside type="caution">
+Tur otobüsü ve tarih biçimi oluşturucuları, çalışırken oyun hesabınızda gerçekten değişiklik yapar: ulaşım rezerve edip
+iptal ederler ya da Biçimlendirme Ülkenizi değiştirirler. Bitirdiklerinde her şeyi geri alırlar ve yarıda kesilirlerse
+kurtarma yolları vardır, ancak bunları yalnızca ne yaptıklarını anlıyorsanız kullanın.
+</Aside>
+
+| Düğme | Ne yapar |
+|---|---|
+| **Toplanan etkileşim adlarını dışa aktar** | `interaction-names.collected.json` dosyasını indirir: uzantının oyunda okuduğu tüm etkileşim adları, her oyun dili için. Yalnızca yerel bir dosyadır; hiçbir şey gönderilmez. Henüz hiçbir şey toplanmadıysa önce bir etkileşim sayfasını ziyaret etmenizi söyler. |
+
+## Anında yeniden yükleme sayfası
+
+Geliştirici modunda, oyunun kenar çubuğundaki **Popmundo Utils** kutusunda bir **Geliştirici** bağlantısı bulunur. Bu
+bağlantı, anında yeniden yükleme (hot reload) sayfasını arka plandaki bir sekmede açar.
+
+Bu sayfa açıkken uzantının klasörünü her saniye kontrol eder. Bir dosya değiştiğinde uzantıyı yeniden yükler ve açık
+Popmundo sekmeleri kendiliğinden yeniden yüklenir; böylece değişikliğinizi hemen görürsünüz. Çalışırken anında yeniden
+yükleme sekmesini açık tutun; her yeniden yüklemeden sonra yeniden açılır.
+
+<Aside type="note">
+Anında yeniden yükleme yalnızca Google Chrome'da çalışır. Firefox'ta bunun yerine `about:debugging` sayfasındaki
+**Yeniden yükle** düğmesini kullanın.
+</Aside>

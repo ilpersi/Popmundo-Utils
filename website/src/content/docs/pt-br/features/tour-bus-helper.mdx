@@ -1,0 +1,187 @@
+---
+title: Assistente do Ônibus de Turnê
+description: Preencha as reservas do ônibus de turnê entre shows, ou planeje e reserve de uma vez todas as viagens da banda para os próximos dias.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A aba **Assistente do Ônibus de Turnê** tem duas funcionalidades para a página de Agenda da sua banda:
+
+- o **Assistente de Reserva do Ônibus de Turnê** marca os shows que não têm viagem para chegar até eles e preenche o
+  formulário de reserva para você;
+- o **Agendador em Lote do Ônibus de Turnê** planeja todas as viagens entre os compromissos da banda dos próximos dias e
+  as reserva de uma só vez.
+
+## Quem pode usar
+
+As duas funcionalidades só funcionam na página de Agenda de uma banda da qual você é membro, e só com uma conta **VIP**:
+elas usam o formulário de reserva de transporte que o jogo mostra ali para jogadores VIP.
+
+Elas também precisam ler as datas e horas da página. A extensão descobre sozinha o formato de data e hora da sua conta a
+partir das configurações de idioma do jogo. Cinco configurações de **País de formatação** não são suportadas, porque as
+datas delas usam outro calendário ou outros nomes de meses: Afeganistão, Irã, Quirguistão, Arábia Saudita e Tailândia. Se
+você usa uma delas, escolha outro País de formatação nas configurações de idioma do jogo.
+
+## Assistente de Reserva do Ônibus de Turnê
+
+Na página de Agenda da banda, o assistente olha cada par de shows seguidos em cidades diferentes. Se não houver transporte
+reservado entre eles, um ícone 🚌 aparece no fim da linha do show mais tarde.
+
+{/* PHASE 2 IMAGE: the Schedule page with a 🚌 icon on a show row and the filled booking form. */}
+
+<Steps>
+
+1. Abra a página de Agenda da banda.
+2. Aponte para um ícone 🚌. Ele mostra a viagem que sugere: de qual cidade para qual cidade, em que data e a que horas.
+3. Clique no ícone. O formulário de reserva do jogo, logo abaixo, é preenchido com essa viagem e a página rola até ele.
+4. Confira o formulário e depois clique no próprio botão de reserva do jogo. Nada é reservado até você fazer isso.
+
+</Steps>
+
+A partida sugerida é na data do show anterior. O horário depende de duas opções:
+
+| Opção | O que muda | Padrão | Limites |
+|---|---|---|---|
+| **Ativar Assistente do Ônibus de Turnê** | Mostra os ícones 🚌 na página de Agenda. | Ligado | – |
+| **Reservar rota de turnê após** | **Show Anterior**: o horário é contado a partir do início do show anterior. **Evento Anterior**: se houver outra coisa na agenda entre os dois shows (por exemplo outra viagem ou uma entrada manual), o horário é contado a partir do início do último desses itens; caso contrário, a partir do início do show anterior. | Evento Anterior | – |
+| **Reservar após quantas horas (1–5)** | Quantas horas depois desse horário de início a viagem parte. A duração do show ou do evento não é somada, então leve-a em conta. | 2 | De 1 a 5 |
+
+<Aside type="note">
+A partida é sempre na data do show anterior, e o horário nunca passa para o dia seguinte.
+</Aside>
+
+## Agendador em Lote do Ônibus de Turnê
+
+O agendador em lote planeja as viagens da banda para os próximos dias, para que a banda esteja na cidade certa para cada
+compromisso (shows, e os outros itens da agenda que você escolher). Depois ele reserva as viagens que faltam e cancela as
+que não se encaixam, de uma só vez.
+
+Ele adiciona uma caixa chamada **Agendador em Lote do Ônibus de Turnê** logo acima da tabela da agenda.
+
+{/* PHASE 2 IMAGE: the Tour Bus Batch Scheduler box with a plan shown (route strip and itinerary). */}
+
+<Aside type="caution">
+Quando você aplica um plano, **todo** transporte da banda que parte no período planejado e não corresponde ao plano é
+cancelado, não importa quem o reservou, incluindo viagens que você reservou à mão. Olhe o plano com atenção antes de
+aplicá-lo.
+</Aside>
+
+### Como usar
+
+<Steps>
+
+1. Abra a página de Agenda da banda.
+2. Na caixa **Agendador em Lote do Ônibus de Turnê**, clique em **Planejar**. A caixa lê a agenda, o veículo da banda e o
+   horário local, e depois mostra o plano: o que vai ser reservado, cancelado e mantido, e qualquer viagem que ela não
+   conseguiu planejar.
+3. Confira o plano. Veja a lista abaixo.
+4. Clique em **Aplicar**. A caixa cancela as viagens que não se encaixam, depois reserva as novas e confere o resultado.
+5. Quando terminar, a caixa mostra um resumo como *Concluído: 4 reservados, 1 cancelados, 0 com falha.* Por padrão, a
+   página então recarrega e a caixa mostra o resumo do último Aplicar.
+
+</Steps>
+
+Com o **Modo de execução** definido como **Aplicar direto**, há um único botão **Planejar e aplicar**: o plano é aplicado
+na hora se ele mudar alguma coisa.
+
+Antes de clicar em **Aplicar**, confira:
+
+- as viagens a **cancelar**: cada uma delas vai ser cancelada;
+- os **intervalos**: as viagens que o agendador não conseguiu planejar, com o motivo (veja abaixo);
+- as viagens marcadas com *substitui o que parte …*: uma nova reserva toma o lugar de uma viagem existente na mesma rota;
+- o aviso sobre o **Movimento Automático de Transporte**, se ele aparecer (veja abaixo);
+- que cada compromisso que importa para você é de um tipo que você ligou em **Compromissos**.
+
+### Como o plano é feito
+
+- O plano cobre os compromissos dos próximos **Dias a planejar**, mais o primeiro compromisso depois deles, para que a
+  banda também chegue a esse.
+- Uma viagem é planejada entre dois compromissos seguidos em cidades diferentes. Compromissos na mesma cidade são
+  agrupados.
+- Shows e itens da agenda de tipo desconhecido sempre contam como compromissos. Os outros itens da agenda só contam se
+  você ligou o tipo deles. Itens da agenda sem cidade nunca contam.
+- Uma viagem parte no mínimo **Horas após um compromisso** depois do fim do compromisso anterior, e precisa chegar no
+  máximo **Horas antes de um compromisso** antes do início do próximo.
+- De todos os horários de partida que se encaixam, o agendador escolhe o mais cedo, o mais tarde ou o do meio, conforme
+  definido em **Horário de partida**.
+- Se uma viagem já estiver em andamento, o plano começa de onde ela chega e essa viagem não é mexida.
+- Uma viagem existente que é exatamente a planejada (mesmas cidades, mesmo horário de partida) é mantida.
+
+O agendador conhece os tempos de viagem de duas velocidades de veículo: o ônibus de turnê de 100 km/h e o jato
+particular de 750 km/h. Com outro veículo, ele não consegue planejar as viagens.
+
+Um **intervalo** é uma viagem que o agendador não conseguiu planejar. O plano diz por quê, por exemplo: o tempo de viagem
+da rota não é conhecido, o jogo recusa aquela rota, nenhum horário de partida se encaixa, o horário local da cidade não é
+conhecido, ou a data está longe demais para o formulário de reserva do jogo.
+
+### Movimento Automático de Transporte
+
+Quando você clica em **Planejar**, o agendador confere as preferências da banda. Se o **Movimento Automático de
+Transporte** do jogo estiver ativo, a caixa avisa você, porque o jogo poderia mover a banda por conta própria. Clique em
+**Definir como Inativo** no aviso para desligá-lo.
+
+### O que acontece durante o Aplicar
+
+- Os cancelamentos são feitos primeiro, depois as reservas, em ordem de partida.
+- Se um passo falhar, os outros ainda são feitos. Uma reserva com falha pode deixar a viagem antiga já cancelada, então
+  leia os resultados.
+- Cada linha do plano então mostra o resultado, por exemplo *Reservado, chegada verificada* ou *Recusado pelo jogo*.
+- Não altere as opções do Ônibus de Turnê enquanto o Aplicar estiver rodando: salvar qualquer uma delas recarrega a
+  página de Agenda.
+
+### Opções
+
+As opções do agendador em lote ficam na aba **Assistente do Ônibus de Turnê**, no cartão **Agendador em Lote do Ônibus de
+Turnê**.
+
+#### Geral
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Ativar o agendador em lote** | Mostra a caixa do Agendador em Lote do Ônibus de Turnê na página de Agenda. | Ligado |
+| **Modo de execução** | **Pré-visualizar antes**: **Planejar** mostra o plano e nada muda até você clicar em **Aplicar**. **Aplicar direto**: um único botão **Planejar e aplicar** planeja e aplica com um clique. | Pré-visualizar antes |
+| **Ocultar as notificações do jogo após Aplicar** | Quando todos os passos do Aplicar funcionaram, as mensagens do jogo sobre as reservas e os cancelamentos são apagadas, para que não encham a próxima página. Depois de uma falha elas são mantidas, para que você possa ler o motivo dado pelo jogo. | Ligado |
+| **Recarregar a página quando Aplicar terminar** | Recarrega a página de Agenda depois do Aplicar, para que ela mostre a nova agenda. Quando desligado, os resultados ficam na página com um botão **Recarregar a página**. | Ligado |
+
+#### Visualizações do plano
+
+Como o plano é mostrado. Com as três desligadas, o plano é mostrado como listas simples: a reservar, a cancelar, a manter
+e intervalos.
+
+| Opção | O que mostra | Padrão |
+|---|---|---|
+| **Faixa da rota: as cidades e as viagens entre elas** | Uma linha com as cidades por onde a banda passa, com cada viagem entre elas e o horário de partida. Os cancelamentos não aparecem aqui. | Ligado |
+| **Itinerário: os compromissos e as viagens, dia a dia** | Uma lista dia a dia dos compromissos e das viagens, no horário local. As viagens canceladas aparecem riscadas e os intervalos são marcados com ⚠️. | Ligado |
+| **Marcar as mudanças na tabela da agenda** | Colore a própria tabela da agenda: as viagens a cancelar ou a manter são marcadas, e as viagens a reservar e os intervalos são adicionados como linhas extras até a página recarregar. | Desligado |
+
+#### Planejamento
+
+| Opção | O que muda | Padrão | Limites |
+|---|---|---|---|
+| **Dias a planejar (1–60)** | Quantos dias à frente as viagens são planejadas. | 14 | De 1 a 60 |
+| **Horário de partida** | Qual dos horários de partida possíveis é reservado: **Mais cedo**, **Mais tarde** ou **No meio**. | Mais cedo | – |
+| **Horas após um compromisso (0–12)** | Mínimo de horas entre o fim de um compromisso e a partida da próxima viagem. | 2 | De 0 a 12 |
+| **Horas antes de um compromisso (0–12)** | Mínimo de horas entre a chegada de uma viagem e o início do próximo compromisso. | 1 | De 0 a 12 |
+
+#### Horários de partida a evitar
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Evitar partidas nestes horários** | Ativa os horários abaixo. | Desligado |
+| **De (incluído)** | A primeira hora em que nenhuma viagem deve partir, no horário local da cidade de partida. | 00:00 |
+| **Até (excluído)** | A hora em que as partidas voltam a ser permitidas. O período pode passar da meia-noite, por exemplo das 22:00 às 06:00. Se **De** e **Até** forem a mesma hora, nada é evitado. | 06:00 |
+
+#### Compromissos
+
+Shows e itens de tipo desconhecido sempre contam. Escolha quais outros itens da agenda também contam. Todos estão ligados
+por padrão.
+
+| Opção | Padrão |
+|---|---|
+| **Programas de TV** | Ligado |
+| **Jam sessions** | Ligado |
+| **Sessões de gravação** | Ligado |
+| **Sessões de vídeo** | Ligado |
+| **Festas de lançamento** | Ligado |
+| **Voos (partidas e chegadas)** | Ligado |
+| **Entradas manuais** | Ligado |

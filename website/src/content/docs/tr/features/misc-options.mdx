@@ -1,0 +1,124 @@
+---
+title: Çeşitli Seçenekler
+description: Görünüm, gezinme, alışveriş, başarım ve dışa aktarma yardımcıları, ayrıca tanılama ve topluluk çevirileri.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Çeşitli Seçenekler** sekmesi pek çok küçük özelliği bir araya getirir. Aşağıdaki her bölüm sekmedeki bir gruba
+karşılık gelir. Sekmede ayrıca iki ek kart vardır: **Tanılama** ve **Topluluk çevirileri**.
+
+{/* PHASE 2 IMAGE: the Misc Options tab. */}
+
+## Başarımlar
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Eksik başarımları göster** | Başarımlar sayfasına, henüz sahip olmadığınız başarımların bir listesini ekler. | Kapalı |
+
+Başarımlar sayfasında, başarımlar listesinin üstünde, başlığında eksik başarım sayısı yazan **Eksik başarımlar** adlı
+bir kutu belirir. Açmak ya da kapatmak için başlığa tıklayın.
+
+- Kutu, her eksik başarımı simgesi, adı ve puanıyla listeler.
+- **Göster:** onay kutuları hangi türlerin listeleneceğini seçer: **Popmundo**, **The Great Heist**, **Genel** ve
+  **Pasif**. Pasif başarımlar, siz işaretleyene kadar gizlidir. Seçiminiz hemen saklanır.
+- Zıttına zaten sahip olduğunuz için artık alamayacağınız bir başarımın üzeri çizilir.
+- Kutu, herhangi bir karakterin Başarımlar sayfasında çalışır ve o karakterin eksik olanlarını gösterir.
+
+{/* PHASE 2 IMAGE: the Missing achievements box, open. */}
+
+## Görünüm
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **İlerleme çubuğu yüzdeleri** | Yüzdeyi oyunun ilerleme çubuklarının üzerine yazar; böylece çubuğun üzerine gelmeden okuyabilirsiniz. Karakter, grup, şehir, mekan, sıralama ve benzeri sayfalarda ve açılır pencerelerin içinde çalışır. | Açık |
+| **İlerleme yüzdesindeki metni kaldır** | Çubuklarda, çubuğun tam metni yerine yalnızca sayıyı (örneğin *75%*) gösterir. Yalnızca **İlerleme çubuğu yüzdeleri** açıkken etkilidir. | Kapalı |
+| **Puan vurgulama** | Oyunun sözlü puanlarının (bir şarkının ya da konserin kalitesi gibi) yanına, en düşük puan için kırmızıdan en iyisi için turuncuya giden gökkuşağı renklerinde renkli bir sayı ekler. Karakter, grup, şarkı, mekan ve sıralama sayfalarında ve açılır pencerelerin içinde çalışır. | Açık |
+| **Aranabilir tablolar** | Oyunun veri tablolarına bir arama kutusu ekler ve bir sütun başlığına tıklayarak onları sıralamanızı sağlar. Siz sıralayana kadar özgün sıra korunur. | Açık |
+| **Aranabilir seçim listeleri** | Oyunun açılır listelerini, seçenekleri süzmek için yazı yazdığınız bir kutuyla değiştirir. Seçmek için önerilerden bir girdi seçin. Sayfanın üstündeki karakter değiştirici değiştirilmez. | Kapalı |
+| **Mesaj yardımcısı** | Adına rağmen bu konserlerle ilgilidir. Kendi grubunuzun gelecekteki bir konserinin ayrıntılar sayfasına, mekan sahibine bilet fiyatını belirlemesini rica etmek için kopyalayıp gönderebileceğiniz hazır bir metin ekler. Önerilen fiyat grubun şöhretine bağlıdır. Metin İngilizcedir. | Kapalı |
+
+## Toplu Eşya Gönderici
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Toplu eşya göndericiyi etkinleştir** | Oyunun Eşya teklif et sayfasından bir karaktere aynı anda birkaç eşya teklif etmenizi sağlar. | Açık |
+
+<Steps>
+
+1. Eşya vermek istediğiniz karakter için **Eşya teklif et** sayfasını açın.
+2. Eşya listesinin üstünde, *Birden fazla eşya teklif etmek istiyorsanız buraya tıklayın ve listeden seçin.* yazan
+   kutuya tıklayın.
+3. Teklif etmek istediğiniz eşyaları işaretleyin. Açık tekliflerinizden birinde zaten bulunan eşyalar gri görünür.
+4. Oyunun Ver düğmesinin yerini **Birden fazla eşya teklif et** alır. Ona tıklayın.
+5. Eşyalar teker teker teklif edilir. Sayfada *Gönderiliyor: 2/5…* ve ardından kaç teklifin gönderildiği gösterilir.
+   Oyun birini reddederse gönderim orada durur.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Offer item page with the multiple-item list open and the Offer multiple items button. */}
+
+## Gezinme
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Karakteri otomatik değiştir** | Oyun sayfasının üstündeki değiştiricide başka bir karakterinizi seçtiğinizde, ek düğmeye tıklamadan geçiş hemen yapılır. | Açık |
+| **Standart girişe yönlendir** | Numaralı bir oyun sunucusunun giriş sayfasına düşerseniz (örneğin oturumu kapattıktan sonra), bir saniye sonra normal Popmundo giriş sayfasına götürülürsünüz. | Açık |
+
+## Popmundo Bible Entegrasyonu
+
+[Popmundo Bible](https://popmundo-bible.net) bir hayran web sitesidir. Bu seçenekler, karakterinizin verilerini oraya
+içe aktarabileceğiniz bir dosyaya kaydeden düğmeler ekler.
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Yetenekleri JSON olarak dışa aktar (Popmundo Bible)** | Yetenekler sayfasına bir **Yetenekleri dışa aktar (JSON)** düğmesi ekler. Yeteneklerinizi ve seviyelerini içeren bir dosya indirir. | Kapalı |
+| **Özellikleri JSON olarak dışa aktar (Popmundo Bible)** | Sağlık sayfasında, özelliklerin altına bir **Özellikleri dışa aktar (JSON)** düğmesi ekler. Özelliklerinizi ve puanlarını içeren bir dosya indirir. | Kapalı |
+
+## Puanlama
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Puan Ölçeği** | **Puan vurgulama**'nın gösterdiği sayılar. **0'dan 26'ya** oyunun kendi sayısını gösterir. **1'den 27'ye** 1 ekler, böylece en düşük puan 1 olur. | 0'dan 26'ya |
+
+## Alışveriş
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Alışveriş Asistanı'nda eşya kategorisi arayıcısını göster** | Bir eşyanın hangi mağaza kategorisinde satıldığını bulmak için Alışveriş Asistanı sayfasına bir **Eşya Kategorisi Arayıcı** kutusu ekler. | Kapalı |
+
+<Steps>
+
+1. **Alışveriş Asistanı** sayfasını açın.
+2. **Eşya Kategorisi Arayıcı** kutusuna eşya adının en az iki harfini yazın. Sonuçlar siz yazarken görünür.
+3. Düz metin yerine bir arama kalıbı kullanmak istiyorsanız **Düzenli ifade**'yi işaretleyin.
+4. Kaç sonucun listeleneceğini değiştirmek için **En fazla sonuç:** alanını kullanın (1 ile 100 arası, varsayılan 25).
+5. Bir sonuca tıklayın. Uzantı, oyunun arama formunda onun kategorisini ve eşya türünü sizin için seçer.
+
+</Steps>
+
+Eşya adları oyun dilinizi izler. Sizin dilinizde mevcut değillerse İngilizce adlar kullanılır ve kutu bunu belirtir.
+
+{/* PHASE 2 IMAGE: the Item Category Searcher box with results. */}
+
+## Tanılama
+
+Bir sorun bildirirken bu kartı kullanın.
+
+| Düğme | Ne yapar |
+|---|---|
+| **Tanılamayı kopyala** | Panoya, GitHub'daki bir hata bildirimine yapıştırılmaya hazır teknik bir rapor kopyalar. Raporda uzantı sürümü, tarayıcı sürümünüz, uzantının ne kadar depolama alanı kullandığı, uzantının en son uyarıları ve hataları ile her birinin gerçekleştiği sayfanın adresi, geçerli karakterinizin kimliği ve adı bulunur. Parolaları ya da seçeneklerinizin değerlerini içermez. |
+| **Günlüğü temizle** | **Tanılamayı kopyala**'nın eklediği son uyarılar ve hatalar listesini boşaltır. Başka hiçbir şey silinmez. |
+
+Bir sorunu, oyunun kenar çubuğundaki **Popmundo Utils** kutusunda bulunan **Sorun Bildir** bağlantısıyla da
+bildirebilirsiniz.
+
+## Topluluk çevirileri
+
+Popmundo'daki etkileşimlerin adları oyun dilinize bağlıdır. Bunları her dilde doğru göstermek için (bkz.
+[Toplu Etkileşim](../mass-interact/)), uzantı oyunda gördüğü adları geliştiricileriyle paylaşabilir.
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Etkileşim adlarını toplulukla paylaş** | Açıkken, uzantının oyunun etkileşim sayfalarında (Toplu Etkileşim ve Tüm Arkadaşları Ara'nın açtıkları dahil) okuduğu etkileşim adları ve grup adları, oyun diliniz ve anonim rastgele bir kodla birlikte gönderilir. Hiçbir karakter, hesap ya da kişisel veri gönderilmez. Kapalıyken hiçbir şey gönderilmez. | Açık |
+| **Son gönderimi görüntüle** | Son seferde tam olarak neyin gönderildiğini gösteren bir pencere açar; kapatmak için **Kapat**'a tıklayın. Yanındaki satır bunun ne zaman olduğunu ve kaç ad gönderildiğini ya da *Henüz bir şey gönderilmedi.* yazar. | – |

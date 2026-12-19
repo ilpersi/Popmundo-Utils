@@ -1,0 +1,105 @@
+---
+title: TV Programları
+description: Kabul etmeden ya da reddetmeden önce, her TV davetinin grubunuzun programına uyup uymadığını bir bakışta görün.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+**TV Programı Denetleyicisi**, grubunuzun TV Programları sayfasındaki her TV davetine bakar ve grubun programına uyup
+uymadığını size söyler. Grup, tüm zaman dilimi boyunca TV kanalının şehrinde, başka etkinliklerden boş ve yolculukta
+olmamalıdır.
+
+## Nerede bulunur
+
+Grubunuzun **TV Programları** sayfasını açın. Denetleyici her davetin altında kararını içeren renkli bir etiket gösterir.
+Program hâlâ okunurken etikette *Kontrol ediliyor…* yazar.
+
+{/* PHASE 2 IMAGE: the TV Appearances page with Fits, Tight and Clash labels and the timeline under one invitation. */}
+
+Karar vermek için denetleyici grubun Program sayfasını, her TV kanalının şehrini ve gerektiğinde bir şehrin yerel
+saatini ve grubun aracını okur. Oyunda hiçbir şeyi değiştirmez.
+
+## Kararlar
+
+| Etiket | Anlamı |
+|---|---|
+| **Uygun** | Grup kanalın şehrinde ve tüm zaman dilimi boyunca boş. |
+| **Sıkışık** | Uyuyor, ancak zaman diliminden önce ya da sonra az boş zaman var: **Kaç boş saatin altında sıkışık** içinde ayarladığınız saatten daha az. |
+| **Çakışma** | Uymuyor. Neden gösterilir, örneğin zaman dilimi bir konserle çakışıyor, otobüs şehre çok geç varıyor ya da çok erken ayrılıyor, grup yolculukta ya da başka bir şehirde, veya zaman dilimi başka bir davetle çakışıyor. |
+| **Kontrol edilemedi** | Denetleyici karar veremedi. Neden gösterilir, örneğin Program sayfası ya da kanalın şehri okunamadı. |
+
+Bir TV zaman dilimi 2 saat uzunluğunda sayılır.
+
+<Aside type="note">
+Denetleyici tarihleri ve saatleri, 12 saatlik saatler dahil, hesabınızın biçiminde okur. Biçimi oyunun dil
+ayarlarından kendiliğinden öğrenir. Beş **Biçimlendirme Ülkesi** ayarı desteklenmez: Afganistan, İran, Kırgızistan,
+Suudi Arabistan ve Tayland. Bunlardan biriyle her davet **Kontrol edilemedi** gösterir; oyunun dil ayarlarında başka bir
+Biçimlendirme Ülkesi seçin. 12 saatlik saatle denetleyici, davetlerin üstünde, öğleden sonra anlamına gelen kelimenin
+hangisi olduğunu size bir kez sorabilir. Doğru olana tıklayın, sayfa yeniden yüklenir.
+</Aside>
+
+## Nasıl kullanılır
+
+<Steps>
+
+1. Grubunuzun **TV Programları** sayfasını açın.
+2. Her davetin altındaki etiketi ve her **Çakışma** ya da **Sıkışık** için nedeni okuyun.
+3. Çakışan tüm davetleri reddetmek istiyorsanız oyunun Reddet düğmesinin yanındaki **Çakışanları seç**'e tıklayın.
+   Bu davetleri sizin için işaretler.
+4. İşaretli davetleri kontrol edin, ardından oyunun **Reddet** düğmesine tıklayın. Siz tıklayana kadar hiçbir şey
+   reddedilmez.
+
+</Steps>
+
+**Çakışanları seç** yalnızca grubun programıyla çakışan davetleri işaretler. Yalnızca başka bir davetle çakışan bir davet
+işaretlenmez; böylece hangisini tutacağınızı seçebilirsiniz. Hiçbir zaman işaret kaldırmaz.
+
+## Seçenekler
+
+Seçenekler, seçenekler sayfasının **TV Programları** sekmesindedir.
+
+### Genel
+
+| Seçenek | Neyi değiştirir | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **TV programı denetleyicisini etkinleştir** | TV Programları sayfasında kararları gösterir. | Açık | – |
+| **Düzen** | Ayrıntıların her davetin altında nasıl gösterildiği (aşağıya bakın). | Zaman çizelgesi | – |
+| **Kaç boş saatin altında sıkışık (0–12)** | Zaman diliminden önce ya da sonra bundan daha az boş saati olan bir davet **Sıkışık** olarak işaretlenir. 0, **Sıkışık** etiketini kapatır. | 1 | 0 ile 12 arası |
+
+Üç düzen:
+
+- **Zaman çizelgesi**: her davetin altında günün bir çubuğu; grubun nerede olduğunu, etkinliklerini ve TV zaman dilimini,
+  altında da boş saatler satırını gösterir. Tablonun altında bir renk açıklaması görünür.
+- **Önce / sonra**: grubun bulunduğu şehir ve zaman diliminden hemen önceki ve sonraki etkinlikler, boş ya da çakışan
+  saatlerle birlikte.
+- **Açılır pencereli rozet**: tarihin altında yalnızca küçük bir etiket. Zaman dilimi çevresindeki grup ajandasını görmek
+  için üzerine gelin.
+
+{/* PHASE 2 IMAGE: the three layouts side by side. */}
+
+### Ekstralar
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Planlanmış programları da denetle** | Zaten kabul ettiğiniz TV programları için de bir karar gösterir. | Açık |
+| **Reddet düğmesinin yanına "Çakışanları seç" düğmesi ekle** | Yukarıda açıklanan **Çakışanları seç** düğmesini ekler. Yalnızca davetleri işaretler; siz Reddet'e tıklayana kadar hiçbir şey reddedilmez. | Açık |
+| **Davetlerin üstünde bir özet satırı göster** | Davet sayısını ve kaçının uygun, sıkışık ya da çakışan olduğunu gösteren bir satır gösterir. | Açık |
+
+### Çakışma sayılanlar
+
+Bir davet, grup tüm zaman dilimi boyunca kanalın şehrinde değilse ya da zaman dilimi şu program öğelerinden biriyle
+çakışıyorsa çakışır. Türü bilinmeyen öğeler her zaman sayılır. Varsayılan olarak hepsi açıktır.
+
+| Seçenek | Varsayılan |
+|---|---|
+| **Konserler** | Açık |
+| **Kabul edilmiş TV programları** | Açık |
+| **Jam seansları** | Açık |
+| **Kayıt seansları** | Açık |
+| **Video çekimleri** | Açık |
+| **Çıkış partileri** | Açık |
+| **Uçuşlar (kalkışlar ve inişler)** | Açık |
+| **Elle girilenler** | Açık |
+
+**Uçuşlar (kalkışlar ve inişler)** seçeneğini kapatmak, yalnızca uçuşların çakışan öğe sayılmasını durdurur. Uçuşlar,
+grubun hangi şehirde olduğunu bilmek için yine de kullanılır.

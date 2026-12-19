@@ -1,0 +1,77 @@
+---
+title: Modo desenvolvedor
+description: Execute o Popmundo Utils a partir do código-fonte e mostre a aba Desenvolvedor da página de opções.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Esta seção é para quem quer testar mudanças no Popmundo Utils, ou ajudar a encontrar a causa de um problema. Você não
+precisa de nada disto para jogar com a extensão.
+
+A extensão tem um **modo desenvolvedor**. Ele liga sozinho quando você carrega a extensão a partir do código-fonte em vez
+de instalá-la por uma loja. No modo desenvolvedor:
+
+- a página de opções tem uma aba extra **Desenvolvedor** (veja [Opções de desenvolvedor](../developer-options/));
+- a caixa **Popmundo Utils** da barra lateral do jogo tem um link **Desenvolvedor** que abre a página de hot reload;
+- o nível de log começa em **Depuração**, então as páginas do jogo mostram um painel de depuração com as mensagens da
+  extensão.
+
+## Carregar a extensão a partir do código-fonte
+
+Primeiro, obtenha o código-fonte: na [página do projeto no GitHub](https://github.com/ilpersi/Popmundo-Utils), clique em
+**Code → Download ZIP** e descompacte o arquivo, ou clone o repositório com o Git. Você fica com uma pasta que contém um
+arquivo chamado `manifest.json`.
+
+<Aside type="caution">
+Se você também tem a versão da loja instalada, desative-a antes, para que as duas cópias não rodem ao mesmo tempo nas
+páginas do jogo.
+</Aside>
+
+<Tabs>
+<TabItem label="Google Chrome">
+
+<Steps>
+
+1. Abra uma nova aba e vá para `chrome://extensions/`.
+2. Ligue o **Modo do desenvolvedor** no canto superior direito.
+3. Clique em **Carregar sem compactação** e escolha a pasta que contém o `manifest.json`.
+4. O Popmundo Utils aparece na lista. Depois de alterar um arquivo, clique no ícone de recarregar no cartão dele, ou use a
+   [página de hot reload](../developer-options/#página-de-hot-reload).
+
+</Steps>
+
+</TabItem>
+<TabItem label="Mozilla Firefox">
+
+<Steps>
+
+1. Abra uma nova aba e vá para `about:debugging#/runtime/this-firefox`.
+2. Clique em **Carregar extensão temporária…** e escolha o arquivo `manifest.json` na pasta do código-fonte.
+3. O Popmundo Utils aparece em **Extensões temporárias**. Depois de alterar um arquivo, clique em **Recarregar** nessa
+   entrada.
+
+</Steps>
+
+O Firefox remove as extensões temporárias quando é fechado, então você precisa carregá-la de novo toda vez que abrir o
+Firefox. A página de hot reload não funciona no Firefox.
+
+</TabItem>
+</Tabs>
+
+## Mostrar a aba Desenvolvedor sem o modo desenvolvedor
+
+Você também pode mostrar a aba **Desenvolvedor** em uma instalação da loja, por exemplo para mudar o nível de log enquanto
+investiga um problema:
+
+<Steps>
+
+1. Abra a página de opções.
+2. Na barra de endereços, adicione `?debug=true` ao final do endereço (ele termina em `options.html`) e pressione Enter.
+3. A aba **Desenvolvedor** aparece na barra lateral.
+
+</Steps>
+
+Em uma instalação da loja, os construtores de banco de dados dessa aba continuam desligados mesmo que você os ligue: eles
+só rodam no modo desenvolvedor. **Nível de Log** e **Exportar nomes de interações coletados** funcionam nos dois casos.
+
+Adicionar `?debug=true` ao endereço de uma **página do jogo** mostra o painel de depuração naquela página.

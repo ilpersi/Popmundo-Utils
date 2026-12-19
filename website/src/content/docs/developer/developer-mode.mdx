@@ -1,0 +1,75 @@
+---
+title: Developer mode
+description: Run Popmundo Utils from its source code and show the Developer tab of the options page.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+This section is for people who want to try changes to Popmundo Utils, or help find the cause of a problem. You do not
+need any of it to play with the extension.
+
+The extension has a **developer mode**. It turns on by itself when you load the extension from its source code instead
+of installing it from a store. In developer mode:
+
+- the options page has an extra **Developer** tab (see [Developer options](../developer-options/));
+- the **Popmundo Utils** box in the game's sidebar has a **Developer** link that opens the hot-reload page;
+- the log level starts at **Debug**, so the game pages show a debug panel with the extension's messages.
+
+## Load the extension from its source code
+
+First get the source code: on the [GitHub page of the project](https://github.com/ilpersi/Popmundo-Utils), click
+**Code → Download ZIP** and unzip it, or clone the repository with Git. You get a folder that contains a file called
+`manifest.json`.
+
+<Aside type="caution">
+If you also have the store version installed, turn it off first, so the two copies do not run at the same time on the
+game pages.
+</Aside>
+
+<Tabs>
+<TabItem label="Google Chrome">
+
+<Steps>
+
+1. Open a new tab and go to `chrome://extensions/`.
+2. Switch on **Developer mode** at the top right.
+3. Click **Load unpacked** and choose the folder that contains `manifest.json`.
+4. Popmundo Utils appears in the list. After you change a file, click the reload icon on its card, or use the
+   [hot-reload page](../developer-options/#hot-reload-page).
+
+</Steps>
+
+</TabItem>
+<TabItem label="Mozilla Firefox">
+
+<Steps>
+
+1. Open a new tab and go to `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and choose the `manifest.json` file in the source folder.
+3. Popmundo Utils appears under **Temporary Extensions**. After you change a file, click **Reload** on that entry.
+
+</Steps>
+
+Firefox removes temporary add-ons when it closes, so you need to load it again each time you start Firefox. The
+hot-reload page does not work in Firefox.
+
+</TabItem>
+</Tabs>
+
+## Show the Developer tab without developer mode
+
+You can also show the **Developer** tab on a store installation, for example to change the log level while you look
+into a problem:
+
+<Steps>
+
+1. Open the options page.
+2. In the address bar, add `?debug=true` at the end of the address (it ends with `options.html`) and press Enter.
+3. The **Developer** tab appears in the sidebar.
+
+</Steps>
+
+On a store installation, the database builders on that tab stay off even if you switch them on: they only run in
+developer mode. **Log Level** and **Export collected interaction names** work in both.
+
+Adding `?debug=true` to the address of a **game page** shows the on-page debug panel on that page.

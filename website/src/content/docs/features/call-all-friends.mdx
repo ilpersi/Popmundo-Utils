@@ -1,0 +1,88 @@
+---
+title: Call All Friends
+description: Phone every friend on your Relations page with one click.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Call All Friends phones every friend listed on your Relations page, one after the other, with a single click. You choose
+which kinds of phone call it may use; for each friend it picks one of them.
+
+## Where to find it
+
+On **your own** Relations page, a box called **Call all your contacts** appears, with a **Call all relationships**
+button. It does not appear on other characters' Relations pages.
+
+{/* PHASE 2 IMAGE: the Call all your contacts box on the Relations page, with the button and the status line. */}
+
+Next to the name of each friend there is a small icon:
+
+- ✅ the friend will be called. Click it to leave this friend out.
+- 🚫 the friend is left out. Click it to call them again.
+
+Your click is saved at once. You can see and change the same list on the options page (see **Exclusions** below).
+
+## How to use it
+
+<Steps>
+
+1. On the options page, go to the **Call All Friends** tab, switch on the call types you want, and click **Save**.
+2. Open your Relations page.
+3. If you want to skip some friends, click their ✅ icon so it turns into 🚫.
+4. Click **Call all relationships**.
+5. Keep the page open. The status line first says which friend is being checked, then which friend is being called.
+6. At the end it says how many friends were called, for example *Successfully called 12 friends out of 15.*
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the status line during a run and at the end. */}
+
+What happens during a run:
+
+- Only the friends shown on the page you are on are called.
+- A friend can only be called if the game offers the Wazzup call for them, that is, if they can be phoned at all.
+  Friends who cannot be phoned are skipped.
+- Each friend gets exactly one call. The call types you switched on are shuffled and used in turn; if a friend does not
+  have the next type available, another one you switched on is used.
+- The extension waits a moment between one request and the next, so a long list takes a while.
+- To stop a run, leave or reload the page. There is no Stop button.
+- Once you have used the tool, the box also shows how many calls you have made with it in total.
+
+## Options
+
+The options are on the **Call All Friends** tab of the options page.
+
+### General
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Enable Call All Friends** | Shows the box and the ✅/🚫 icons on your Relations page. | On |
+| **Hide in-game notifications after calls** | The calls make the game show many notifications (relationship changes, gossip and so on). When this is on, they are cleared after the run so your next page stays clean. When it is off, they appear at the top of the next page you open. | On |
+
+### Interaction Types
+
+Switch on the call types you want to use. At least one must be on, otherwise the run stops with a message asking you to
+turn one on.
+
+| Option | Default |
+|---|---|
+| **Wazzup call** | On |
+| **Prank call** | Off |
+| **SMS Funny Pic** | Off |
+| **SMS Friendly Text** | Off |
+| **Gossip on phone** | Off |
+
+### Exclusions
+
+The friends you leave out are kept in a separate list for each of your characters.
+
+| Control | What it does |
+|---|---|
+| **Character** | Choose which of your characters' lists to show. Your current character is chosen for you. |
+| **Excluded Characters** | The friends left out for that character, with a **Remove** button for each one. To add friends to the list, click their ✅ icon on the Relations page in the game. |
+| **Remove All** | Empties the list of the chosen character. If no character is chosen, it empties the lists of **all** your characters. |
+
+<Aside type="caution">
+Changes you make to this list on the options page, including **Remove** and **Remove All**, only take effect after you
+click **Save**.
+</Aside>

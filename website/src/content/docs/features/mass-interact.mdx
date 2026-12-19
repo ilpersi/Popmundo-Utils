@@ -1,0 +1,188 @@
+---
+title: Mass Interact
+description: Interact with every character present in a locale with one click.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Mass Interact goes through the characters present in a locale and interacts with each of them for you. You choose which
+interactions it may use. For each character it keeps doing random interactions from your list until none of them is
+available any more for that character.
+
+## Where to find it
+
+On the **Characters present** page of a locale, a box called **Mass Interact with present characters** appears below
+the filters, with a **Mass Interact** button.
+
+{/* PHASE 2 IMAGE: the Mass Interact box on the Characters present page, with the button and the status line. */}
+
+Next to each character you can interact with there is a small icon:
+
+- ✅ the character is included. Click it to leave this character out.
+- 🚫 the character is left out. Click it to include them again.
+
+Your click is saved at once. You can see and change the same list on the options page (see **Settings** below).
+
+## How to use it
+
+<Steps>
+
+1. On the options page, go to the **Mass Interact** tab, switch on the interactions you want, and click **Save**.
+2. Go to a locale and open its **Characters present** page.
+3. If you want to skip some characters, click their ✅ icon so it turns into 🚫.
+4. Click **Mass Interact**.
+5. Keep the page open. The status line shows which character is being checked and how many interactions have been done.
+6. At the end it says how many interactions were done with how many characters.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the status line during a run and at the end. */}
+
+What happens during a run:
+
+- Characters you left out are skipped, and so are characters you cannot interact with (yourself included).
+- With **Ignore new acquaintances** on, characters who are not yet in your relations are skipped too. The extension first
+  reads all your Relations pages to know who they are, which takes a little longer.
+- For each character, the extension picks at random one of your switched-on interactions that the game offers for that
+  character, does it, and repeats until none of them is left. So one character usually gets several interactions.
+- Phone interactions are never used here. Use [Call All Friends](../call-all-friends/) for those.
+- The extension waits a moment between one request and the next, so a crowded locale takes a while.
+- To stop a run, leave or reload the page. There is no Stop button.
+- Once you have used the tool, the box also shows how many interactions you have done with it in total.
+
+## Options
+
+The options are on the **Mass Interact** tab of the options page.
+
+### General
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Enable Mass Interact** | Shows the box and the ✅/🚫 icons on the Characters present page. | On |
+| **Hide in-game notifications after interactions** | The interactions make the game show many notifications (relationship changes, experience and so on). When this is on, they are cleared after the run so your next page stays clean. When it is off, they appear at the top of the next page you open. | On |
+
+### Interactions
+
+Each interaction is a button: click it to switch it on or off. At least one must be on, otherwise the run stops with a
+message asking you to turn one on.
+
+The interactions are grouped like the game groups them on the interaction page, and they are named as in your game
+language. The options page learns your game language when you visit Popmundo. Until then, the group names are in English and the
+interaction names follow your browser's language.
+Each group has **All** and **None** buttons to switch on or off every interaction in that group, and a counter of how
+many are on.
+
+{/* PHASE 2 IMAGE: the interaction buttons on the Mass Interact tab, with a group's All/None buttons. */}
+
+### Basic
+
+| Interaction | Default |
+|---|---|
+| Greet | **On** |
+| Insult | Off |
+| Smile | **On** |
+| Wink | Off |
+
+### Verbal
+
+| Interaction | Default |
+|---|---|
+| Talk to | **On** |
+| Tease | Off |
+| Compliment | Off |
+| Have profound discussion | Off |
+| Comfort | Off |
+| Fraternize | Off |
+| Share Opinions | Off |
+| Gossip | Off |
+| Offer Advice | Off |
+| Hey sexy, how you doin'? | Off |
+| Praise | Off |
+| Tell naughty joke | Off |
+| Guide | Off |
+
+### Special
+
+| Interaction | Default |
+|---|---|
+| Tell joke | Off |
+| Sing to | Off |
+| Seek apprenticeship | Off |
+| Do funny magic | Off |
+| Serenade | Off |
+
+### Medical
+
+| Interaction | Default |
+|---|---|
+| Give Massage | Off |
+
+### Physical
+
+| Interaction | Default |
+|---|---|
+| Buy a drink | Off |
+| Hug | Off |
+| Tickle | Off |
+| Play with | Off |
+| Caress | Off |
+| Ask for a dance | Off |
+| Shake hands | Off |
+| Rub elbows | Off |
+| Pat on back | Off |
+| Braid Hair | Off |
+| Flex biceps | Off |
+| Stroll hand in hand | Off |
+| Google-Google | Off |
+
+### Close Physical
+
+| Interaction | Default |
+|---|---|
+| Kiss Cheeks | Off |
+| High Five | Off |
+| Embrace | Off |
+| Arm Wrestle | Off |
+| Pick Up | Off |
+| Change Diapers | Off |
+| Kiss on forehead | Off |
+| Kiss | Off |
+| Kiss passionately | Off |
+
+### Sexual
+
+| Interaction | Default |
+|---|---|
+| Make Love | Off |
+| 5 minute quickie | Off |
+| Tantric Sex | Off |
+| Enjoy Kobe Sutra | Off |
+
+### Spiritual
+
+| Interaction | Default |
+|---|---|
+| Bless | Off |
+
+### Best Friends
+
+| Interaction | Default |
+|---|---|
+| Share secrets | Off |
+| Hang out | Off |
+
+
+### Settings
+
+| Option | What it changes | Default | Limits |
+|---|---|---|---|
+| **Max characters (1–100)** | The most characters handled in one run. A character counts as soon as the game offers any interaction for them, even if none of yours is available. | 99 | 1 to 100 |
+| **Ignore new acquaintances** | Skips characters who are not in your relations yet. | Off | – |
+| **Character** | Choose which of your characters' exclusion lists to show. Your current character is chosen for you. | – | – |
+| **Excluded Characters** | The characters left out for that character, with a **Remove** button for each one. To add characters to the list, click their ✅ icon on the Characters present page. | Empty | – |
+| **Remove All** | Empties the list of the chosen character. If no character is chosen, it empties the lists of **all** your characters. | – | – |
+
+<Aside type="caution">
+Changes you make to the exclusion list on the options page, including **Remove** and **Remove All**, only take effect
+after you click **Save**.
+</Aside>

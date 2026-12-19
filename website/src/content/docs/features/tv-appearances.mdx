@@ -1,0 +1,103 @@
+---
+title: TV Appearances
+description: See at a glance whether each TV invitation fits your band's schedule, before you accept or decline it.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The **TV Appearance Checker** looks at every TV invitation on your band's TV Appearances page and tells you whether it
+fits the band's schedule. The band must be in the TV station's city for the whole slot, free of other commitments, and
+not travelling.
+
+## Where to find it
+
+Open the **TV Appearances** page of your band. Under each invitation, the checker shows a coloured label with its
+verdict. While it is still reading the schedule, the label says *Checking…*.
+
+{/* PHASE 2 IMAGE: the TV Appearances page with Fits, Tight and Clash labels and the timeline under one invitation. */}
+
+To decide, the checker reads the band's Schedule page, the city of each TV station and, when needed, the local time of
+a city and the band's vehicle. It does not change anything in the game.
+
+## The verdicts
+
+| Label | What it means |
+|---|---|
+| **Fits** | The band is in the station's city and free for the whole slot. |
+| **Tight** | It fits, but there is little free time before or after the slot: less than the hours you set in **Tight under how many free hours**. |
+| **Clash** | It does not fit. The reason is shown, for example the slot overlaps a show, the bus arrives in the city too late or leaves too early, the band is travelling or in another city, or the slot overlaps another invitation. |
+| **Can't check** | The checker could not decide. The reason is shown, for example the Schedule page or the city of the station could not be read. |
+
+A TV slot is counted as 2 hours long.
+
+<Aside type="note">
+The checker reads dates and times in your account's format, 12-hour clocks included. It learns the format by itself
+from the game's language settings. Five **Formatting Country** settings are not supported: Afghanistan, Iran,
+Kyrgyzstan, Saudi Arabia and Thailand. With one of them, every invitation shows **Can't check**; choose another
+Formatting Country in the game's language settings. With a 12-hour clock, the checker may ask you once, above the
+invitations, which word means afternoon. Click the right one and the page reloads.
+</Aside>
+
+## How to use it
+
+<Steps>
+
+1. Open your band's **TV Appearances** page.
+2. Read the label under each invitation, and the reason for any **Clash** or **Tight**.
+3. If you want to decline all the invitations that clash, click **Select clashes** next to the game's Decline button.
+   It ticks those invitations for you.
+4. Check the ticked invitations, then click the game's **Decline** button. Nothing is declined until you do.
+
+</Steps>
+
+**Select clashes** only ticks invitations that clash with the band's schedule. An invitation that only overlaps another
+invitation is not ticked, so you can choose which one to keep. It never unticks anything.
+
+## Options
+
+The options are on the **TV Appearances** tab of the options page.
+
+### General
+
+| Option | What it changes | Default | Limits |
+|---|---|---|---|
+| **Enable the TV appearance checker** | Shows the verdicts on the TV Appearances page. | On | – |
+| **Layout** | How the details are shown under each invitation (see below). | Timeline | – |
+| **Tight under how many free hours (0–12)** | An invitation with fewer free hours than this before or after its slot is marked **Tight**. 0 turns **Tight** off. | 1 | 0 to 12 |
+
+The three layouts:
+
+- **Timeline**: a bar of the day under each invitation, showing where the band is, its commitments and the TV slot, with
+  a line of free hours below. A colour legend appears under the table.
+- **Before / after**: the city the band is in, and the commitments right before and after the slot, with the free or
+  overlapping hours.
+- **Badge with pop-up**: only a small label under the date. Point at it to see the band's agenda around the slot.
+
+{/* PHASE 2 IMAGE: the three layouts side by side. */}
+
+### Extras
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Check the scheduled appearances too** | Also shows a verdict for the TV appearances you have already accepted. | On |
+| **Add a "Select clashes" button next to Decline** | Adds the **Select clashes** button described above. It only ticks invitations; nothing is declined until you click Decline. | On |
+| **Show a summary line above the invitations** | Shows a line with the number of invitations and how many fit, are tight or clash. | On |
+
+### What counts as a clash
+
+An invitation clashes when the band is not in the station's city for the whole slot, or when its slot overlaps one of
+these schedule items. Items of an unknown type always count. All are on by default.
+
+| Option | Default |
+|---|---|
+| **Shows** | On |
+| **TV appearances already accepted** | On |
+| **Jam sessions** | On |
+| **Recording sessions** | On |
+| **Video sessions** | On |
+| **Release parties** | On |
+| **Flights (departures and arrivals)** | On |
+| **Manual entries** | On |
+
+Switching **Flights (departures and arrivals)** off only stops flights from counting as overlapping items. Flights are
+still used to know which city the band is in.

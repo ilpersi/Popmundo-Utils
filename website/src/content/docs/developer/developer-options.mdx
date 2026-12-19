@@ -1,0 +1,61 @@
+---
+title: Developer options
+description: The options of the Developer tab and the hot-reload page.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **Developer** tab of the options page is hidden unless the extension runs in developer mode, or the options page
+address ends with `?debug=true` (see [Developer mode](../developer-mode/)). Like the other tabs, its options are stored
+only when you click **Save**.
+
+{/* PHASE 2 IMAGE: the Developer tab of the options page. */}
+
+## Logging
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Log Level** | How much the extension writes to the browser's developer console: **Debug** (everything), **Info**, **Warn** or **Error** (errors only). At **Debug**, the game pages also show the debug panel. | **Error** for store installations, **Debug** when the extension was first installed in developer mode. |
+
+The **debug panel** is a dark bar at the bottom of the game page, titled **PM Debug Log**. It lists the extension's
+debug messages with their time. Its buttons clear the list, copy it to the clipboard, or close the panel (it comes back
+with the next message).
+
+Warnings and errors are also kept, whatever the log level, for **Copy diagnostics** on the
+[Misc Options](../../features/misc-options/#diagnostics) tab.
+
+## Tools
+
+The database builders collect game data that the extension ships with. They are meant for the people who maintain the
+extension. Each one adds a box to a game page and, when it is done, downloads a file that replaces one of the
+extension's data files. They only run in developer mode. All of them are off by default.
+
+| Option | Where it runs | What it does |
+|---|---|---|
+| **Enable Item Category Database Builder** | Shopping Assistant page | Reads the item types of every shop category, optionally in several game languages (it switches the account language and puts it back), and downloads the data for the **Item Category Searcher**. |
+| **Enable Achievement Database Builder** | Achievements page | Reads the names and points of the achievements, from the character on the page or from every character of the *Most Achievement Points* chart, optionally in several languages, and downloads the data for **Show missing achievements**. |
+| **Enable Tour Bus Routes Database Builder** | A band's Schedule page (VIP, band member) | Books a test transport for each pair of cities and cancels it straight away, to measure the travel times. It downloads the route data of the **Tour Bus Batch Scheduler**. A full run takes more than an hour and can be resumed. |
+| **Enable Date Formats Database Builder** | The game's Language Settings page | Saves each **Formatting Country** in turn on your account and reads the date and time format of a VIP band's booking form, then puts your settings back. It downloads the date format data used by the batch scheduler and the TV Appearance Checker. It takes about 5 minutes. |
+
+<Aside type="caution">
+The tour bus and date format builders really change things on your game account while they run: they book and cancel
+transports, or change your Formatting Country. They put things back when they finish, and have a way to recover if they
+are interrupted, but only use them if you understand what they do.
+</Aside>
+
+| Button | What it does |
+|---|---|
+| **Export collected interaction names** | Downloads `interaction-names.collected.json`: all the interaction names the extension has read in the game, for every game language. It is a local file only; nothing is sent. If nothing has been collected yet, it says to visit an interaction page first. |
+
+## Hot-reload page
+
+In developer mode, the **Popmundo Utils** box in the game's sidebar has a **Developer** link. It opens the hot-reload
+page in a background tab.
+
+While that page is open, it checks the extension's folder every second. When a file changes, it reloads the extension,
+and the open Popmundo tabs reload themselves, so you see your change at once. Keep the hot-reload tab open while you
+work; it opens again after each reload.
+
+<Aside type="note">
+Hot reload works in Google Chrome only. In Firefox, use the **Reload** button on `about:debugging` instead.
+</Aside>

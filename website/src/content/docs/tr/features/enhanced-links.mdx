@@ -1,0 +1,89 @@
+---
+title: Gelişmiş Bağlantılar
+description: Grup, karakter, şehir ve mekan bağlantılarının yanında, sizi doğrudan sık kullanılan bir işleme götüren küçük simgeler.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Gelişmiş Bağlantılar, herhangi bir Popmundo sayfasında grup, karakter, şehir ve mekan adlarının hemen arkasına küçük
+simgeler ekler. Her simge bir kısayoldur: normalde iki üç tıklamayla ulaşacağınız bir sayfaya tek tıklamayla gidersiniz,
+örneğin bir şehrin uçuş rezervasyon sayfasına ya da bir mekanın "oraya git" sayfasına.
+
+{/* PHASE 2 IMAGE: a game page with quick-link icons next to a character name, a city name and a locale name. */}
+
+## Simgeler nerede görünür
+
+- Simgeler, bir gruba, karaktere, şehre ya da mekana bağlantı gösteren her oyun sayfasında görünür.
+- Ne yaptığını görmek için bir simgenin üzerine gelin. O sayfaya gitmek için tıklayın.
+- Zaten simgenin götürdüğü sayfadaysanız o simge eklenmez.
+- Karakter simgeleri Konuşmalar listesinde ve sayfasına baktığınız karakterin yanında gösterilmez.
+- Grup simgeleri yalnızca Popmundo'da görünür. Ekip simgeleri ve Keşif simgesi yalnızca The Great Heist'te görünür.
+- Oyun sayfasının üstündeki kısayol çubuğuna simge eklenmez.
+
+## Nasıl kullanılır
+
+<Steps>
+
+1. Seçenekler sayfasını açın ve **Gelişmiş Bağlantılar** sekmesine gidin.
+2. Açmak için bir bağlantı adına tıklayın. Vurgulanmış bir ad, o bağlantının açık olduğu anlamına gelir.
+3. İsterseniz bağlantı adının yanındaki küçük kutuya farklı bir simge yazın.
+4. Sayfanın altındaki çubukta **Kaydet**'e tıklayın.
+5. Oyun sayfasını yeniden yükleyin. Simgeler, eşleşen bağlantıların yanında görünür.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Enhanced Links tab with one link turned on and its icon box. */}
+
+## Hızlı bağlantılar
+
+Her bağlantı ayrı ayrı açılıp kapatılabilir. **Mekana Git bağlantısı** dışında hepsi varsayılan olarak kapalıdır.
+
+### Grup
+
+| Seçenek | Simgenin göründüğü yer | Sizi götürdüğü yer | Varsayılan | Simge |
+|---|---|---|---|---|
+| **Popülerlik bağlantısı** | Grup adlarının yanında (yalnızca Popmundo) | Grubun popülerlik sayfası | Kapalı | ⭐ |
+| **Yaklaşan Konserler bağlantısı** | Grup adlarının yanında (yalnızca Popmundo) | Grubun yaklaşan konserleri | Kapalı | 📅 |
+
+### Karakter
+
+| Seçenek | Simgenin göründüğü yer | Sizi götürdüğü yer | Varsayılan | Simge |
+|---|---|---|---|---|
+| **Mesaj Gönder bağlantısı** | Karakter adlarının yanında | O karakterle yeni bir konuşma | Kapalı | ✉️ |
+| **Ara bağlantısı** | Karakter adlarının yanında | O karakteri arama sayfası | Kapalı | 📱 |
+| **Eşya Teklif Et bağlantısı** | Karakter adlarının yanında | O karaktere eşya teklif etme sayfası | Kapalı | 📦 |
+
+### Şehir
+
+| Seçenek | Simgenin göründüğü yer | Sizi götürdüğü yer | Varsayılan | Simge |
+|---|---|---|---|---|
+| **Normal Uçuş Rezervasyonu bağlantısı** | Şehir adlarının yanında | O şehir için uçuş rezervasyon sayfası | Kapalı | ✈️ |
+| **VIP Jet Kirala bağlantısı** | Şehir adlarının yanında | O şehir için özel jet sayfası | Kapalı | 🛩️ |
+| **Diğer Araçlar bağlantısı** | Şehir adlarının yanında | O şehir için kara yolculuğu sayfası | Kapalı | 🚗 |
+| **Mekan Bul bağlantısı** | Şehir adlarının yanında | O şehirdeki mekanların listesi | Kapalı | 🔍 |
+
+### Mekan
+
+| Seçenek | Simgenin göründüğü yer | Sizi götürdüğü yer | Varsayılan | Simge |
+|---|---|---|---|---|
+| **Mevcut Karakterler bağlantısı** | Mekan adlarının yanında | O mekandaki karakterlerin listesi | Kapalı | 🧑‍🤝‍🧑 |
+| **Mekana Git bağlantısı** | Mekan adlarının yanında | O mekana gitme sayfası | **Açık** | 🚶 |
+| **Keşif bağlantısı** | Mekan adlarının yanında (yalnızca The Great Heist) | O mekanın keşif sayfası | Kapalı | 👀 |
+
+### Ekip
+
+| Seçenek | Simgenin göründüğü yer | Sizi götürdüğü yer | Varsayılan | Simge |
+|---|---|---|---|---|
+| **En İyi Soygunlar bağlantısı** | Ekip adlarının yanında (yalnızca The Great Heist) | Ekibin en iyi soygunlar sayfası | Kapalı | ⭐ |
+
+### Kendi simgenizi seçme
+
+Her bağlantı adının yanındaki kutu, oyunda gösterilen simgeyi içerir. Bunu herhangi bir emoji ya da en fazla 10
+karakterlik kısa bir metinle değiştirebilirsiniz. Kutuyu boşaltırsanız yerleşik simge kullanılır.
+
+## Genel
+
+| Seçenek | Neyi değiştirir | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **Simge Yazı Boyutu** | Simgelerin piksel cinsinden boyutu. Diğer özelliklerin eklediği simgelerin boyutunu da belirler: Tur Otobüsü Yardımcısı otobüs simgesi, eşya zamanlayıcı simgeleri ve Tüm Arkadaşları Ara ile Toplu Etkileşim'in dahil et/hariç tut simgeleri. | 16 | En küçük veya en büyük değer yoktur. Kutuyu boş bırakmayın. |
+| **Simgeleri Varsayılana Sıfırla** | Bir düğme. Her simge kutusunu yerleşik simgesine geri döndürür. Hangi bağlantıların açık olduğunu ya da yazı boyutunu değiştirmez. Değişikliği saklamak için ardından **Kaydet**'e tıklayın. | – | – |

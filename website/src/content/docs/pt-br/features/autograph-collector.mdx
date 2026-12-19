@@ -1,0 +1,83 @@
+---
+title: Coletor de Autógrafos
+description: Colete autógrafos das pessoas famosas da sua cidade com todos os seus livros de autógrafos, automaticamente.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+O Coletor de Autógrafos usa os livros de autógrafos do seu inventário para coletar autógrafos dos personagens famosos que
+estão na sua cidade. Você clica em **Iniciar** uma vez. A extensão encontra um personagem famoso disponível, leva seu
+personagem até o local onde ele está, usa um livro nele e passa para o próximo. Enquanto todos os seus livros estão
+descansando, ela espera e depois continua.
+
+## Onde encontrar
+
+Na página do seu inventário (**Personagem → Itens**), uma caixa chamada **Coletar Autógrafos** aparece acima da lista dos
+seus itens.
+
+{/* PHASE 2 IMAGE: the Collect Autographs box on the Items page, with the Start button, the counter and the log. */}
+
+A caixa contém:
+
+- uma breve descrição e um link **Como usar?** que abre os passos em uma pequena janela;
+- uma linha com o número total de autógrafos que você coletou com esta ferramenta;
+- os botões **Limpar personagens bloqueados** e **Iniciar**;
+- uma linha de espera, mostrada enquanto todos os seus livros estão descansando, como *Aguardando: faltam 3 minutos e 20 segundos...*;
+- um registro de tudo o que o coletor faz, com a hora, o tipo de mensagem e a mensagem.
+
+## Antes de começar
+
+- Você precisa de um ou mais livros de autógrafos no seu inventário.
+- Seu personagem precisa estar em uma cidade, sem estar viajando e sem estar ocupado (por exemplo gravando, ensaiando ou
+  em um encontro).
+- A opção **Nome do item do livro de autógrafos** precisa corresponder exatamente ao nome do livro como o seu inventário
+  o mostra, no idioma do seu jogo. Se não corresponder, o botão **Iniciar** mostra **Sem livros** e não pode ser clicado.
+
+## Como usar
+
+<Steps>
+
+1. Confira a opção **Nome do item do livro de autógrafos** (veja abaixo) para o idioma do seu jogo e salve.
+2. Abra a página do seu inventário. O registro diz quantos livros foram encontrados.
+3. Clique em **Iniciar**.
+4. Deixe a página aberta. O registro mostra cada personagem que o coletor visita e cada autógrafo que ele consegue.
+5. Para parar, saia da página ou recarregue-a. Não existe botão de parar.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the log while the collector runs, with a waiting line. */}
+
+- Cada livro é usado no máximo uma vez a cada 6 minutos. Quando todos os seus livros estão descansando, o coletor espera
+  até que o primeiro esteja pronto de novo.
+- Se ninguém puder ser visitado agora, o coletor tenta de novo depois de um minuto.
+- Alguns personagens não aceitam itens. O coletor os coloca em uma lista de **bloqueados** durante a sessão atual do
+  navegador, para não tentar com eles várias vezes. Clique em **Limpar personagens bloqueados** para esvaziar essa lista e
+  deixar que ele tente com eles de novo.
+
+<Aside type="note">
+O texto de ajuda dentro da caixa do jogo diz que o nome do livro fica em **Opções Diversas**. Na verdade ele fica na aba
+**Coletor de Autógrafos** da página de opções.
+</Aside>
+
+## Opções
+
+As opções ficam na aba **Coletor de Autógrafos** da página de opções.
+
+### Geral
+
+| Opção | O que muda | Padrão | Limites |
+|---|---|---|---|
+| **Ativar coleta de autógrafos** | Mostra a caixa Coletar Autógrafos na página do seu inventário. Desligue para esconder a caixa. | Ligado | – |
+| **Rolar a visualização até a última linha do registro.** | Enquanto o coletor está rodando, a página rola para que a linha mais recente do registro esteja sempre visível. | Ligado | – |
+| **Nome do item do livro de autógrafos** | O nome do item livro de autógrafos no idioma do seu jogo. O coletor procura itens com esse nome no seu inventário. Letras maiúsculas e minúsculas precisam corresponder. | Autograph book | Precisa corresponder ao nome no seu inventário. |
+| **Máximo de linhas do registro** | Quantas linhas o registro guarda. Quando o registro está cheio, a linha mais antiga é removida. 0 guarda todas as linhas. | 0 (sem limite) | 0 ou mais |
+
+### Manter Ativo
+
+O jogo pode desconectar você durante uma coleta longa. A opção de manter ativo recarrega a página de tempos em tempos
+para manter você conectado. Depois de recarregar, o coletor continua sozinho de onde parou.
+
+| Opção | O que muda | Padrão | Limites |
+|---|---|---|---|
+| **Ativar recarregamento da página para manter a sessão ativa** | Recarrega a página do inventário de vez em quando enquanto o coletor está rodando. | Desligado | – |
+| **Intervalo de recarregamento (minutos)** | Quantos minutos entre dois recarregamentos. O recarregamento acontece entre dois autógrafos, então, enquanto o coletor espera por um livro, ele pode acontecer um pouco mais tarde. | 5 | No mínimo 5. Números menores são tratados como 5. |

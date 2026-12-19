@@ -1,0 +1,103 @@
+---
+title: Aparições na TV
+description: Veja de relance se cada convite da TV cabe na agenda da sua banda, antes de aceitá-lo ou recusá-lo.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+O **Verificador de aparições na TV** olha cada convite da TV na página de Aparições na TV da sua banda e diz se ele cabe na
+agenda da banda. A banda precisa estar na cidade da emissora durante todo o horário, livre de outros compromissos e sem
+estar viajando.
+
+## Onde encontrar
+
+Abra a página de **Aparições na TV** da sua banda. Abaixo de cada convite, o verificador mostra um rótulo colorido com o
+veredito. Enquanto ainda está lendo a agenda, o rótulo diz *Verificando…*.
+
+{/* PHASE 2 IMAGE: the TV Appearances page with Fits, Tight and Clash labels and the timeline under one invitation. */}
+
+Para decidir, o verificador lê a página de Agenda da banda, a cidade de cada emissora de TV e, quando precisa, o horário
+local de uma cidade e o veículo da banda. Ele não muda nada no jogo.
+
+## Os vereditos
+
+| Rótulo | O que significa |
+|---|---|
+| **Cabe** | A banda está na cidade da emissora e livre durante todo o horário. |
+| **Apertado** | Cabe, mas há pouco tempo livre antes ou depois do horário: menos do que as horas que você definiu em **Apertado com menos de quantas horas livres**. |
+| **Conflito** | Não cabe. O motivo é mostrado, por exemplo: o horário se sobrepõe a um show, o ônibus chega na cidade tarde demais ou sai cedo demais, a banda está viajando ou em outra cidade, ou o horário se sobrepõe a outro convite. |
+| **Sem verificação** | O verificador não conseguiu decidir. O motivo é mostrado, por exemplo: não foi possível ler a página de Agenda ou a cidade da emissora. |
+
+Um horário de TV é contado como tendo 2 horas de duração.
+
+<Aside type="note">
+O verificador lê datas e horas no formato da sua conta, incluindo relógios de 12 horas. Ele descobre o formato sozinho a
+partir das configurações de idioma do jogo. Cinco configurações de **País de formatação** não são suportadas: Afeganistão,
+Irã, Quirguistão, Arábia Saudita e Tailândia. Com uma delas, todo convite mostra **Sem verificação**; escolha outro País
+de formatação nas configurações de idioma do jogo. Com um relógio de 12 horas, o verificador pode perguntar uma vez,
+acima dos convites, qual palavra significa tarde. Clique na certa e a página recarrega.
+</Aside>
+
+## Como usar
+
+<Steps>
+
+1. Abra a página de **Aparições na TV** da sua banda.
+2. Leia o rótulo abaixo de cada convite, e o motivo de cada **Conflito** ou **Apertado**.
+3. Se quiser recusar todos os convites em conflito, clique em **Selecionar conflitos** ao lado do botão Recusar do jogo.
+   Ele marca esses convites para você.
+4. Confira os convites marcados e depois clique no botão **Recusar** do jogo. Nada é recusado até você fazer isso.
+
+</Steps>
+
+**Selecionar conflitos** só marca convites que estão em conflito com a agenda da banda. Um convite que só se sobrepõe a
+outro convite não é marcado, para que você possa escolher qual manter. Ele nunca desmarca nada.
+
+## Opções
+
+As opções ficam na aba **Aparições na TV** da página de opções.
+
+### Geral
+
+| Opção | O que muda | Padrão | Limites |
+|---|---|---|---|
+| **Ativar o verificador de aparições na TV** | Mostra os vereditos na página de Aparições na TV. | Ligado | – |
+| **Layout** | Como os detalhes são mostrados abaixo de cada convite (veja abaixo). | Linha do tempo | – |
+| **Apertado com menos de quantas horas livres (0–12)** | Um convite com menos horas livres do que isto antes ou depois do horário é marcado como **Apertado**. 0 desliga o **Apertado**. | 1 | De 0 a 12 |
+
+Os três layouts:
+
+- **Linha do tempo**: uma barra do dia abaixo de cada convite, mostrando onde a banda está, os compromissos dela e o
+  horário da TV, com uma linha de horas livres embaixo. Uma legenda de cores aparece abaixo da tabela.
+- **Antes / depois**: a cidade em que a banda está, e os compromissos logo antes e logo depois do horário, com as horas
+  livres ou sobrepostas.
+- **Selo com pop-up**: só um pequeno rótulo abaixo da data. Aponte para ele para ver a agenda da banda em volta do horário.
+
+{/* PHASE 2 IMAGE: the three layouts side by side. */}
+
+### Extras
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Verificar também as aparições agendadas** | Também mostra um veredito para as aparições na TV que você já aceitou. | Ligado |
+| **Adicionar um botão "Selecionar conflitos" ao lado de Recusar** | Adiciona o botão **Selecionar conflitos** descrito acima. Ele só marca convites; nada é recusado até você clicar em Recusar. | Ligado |
+| **Mostrar uma linha de resumo acima dos convites** | Mostra uma linha com o número de convites e quantos cabem, estão apertados ou em conflito. | Ligado |
+
+### O que conta como conflito
+
+Um convite está em conflito quando a banda não está na cidade da emissora durante todo o horário, ou quando o horário se
+sobrepõe a um destes itens da agenda. Itens de tipo desconhecido sempre contam. Todos estão ligados por padrão.
+
+| Opção | Padrão |
+|---|---|
+| **Shows** | Ligado |
+| **Aparições na TV já aceitas** | Ligado |
+| **Jam sessions** | Ligado |
+| **Sessões de gravação** | Ligado |
+| **Sessões de vídeo** | Ligado |
+| **Festas de lançamento** | Ligado |
+| **Voos (partidas e chegadas)** | Ligado |
+| **Entradas manuais** | Ligado |
+
+Desligar **Voos (partidas e chegadas)** só faz com que os voos deixem de contar como itens sobrepostos. Os voos continuam
+sendo usados para saber em qual cidade a banda está.

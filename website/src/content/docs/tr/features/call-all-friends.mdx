@@ -1,0 +1,90 @@
+---
+title: Tüm Arkadaşları Ara
+description: İlişkiler sayfanızdaki her arkadaşınızı tek tıkla arayın.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tüm Arkadaşları Ara, İlişkiler sayfanızda listelenen her arkadaşınızı tek bir tıklamayla, birbiri ardına arar. Hangi
+telefon araması türlerini kullanabileceğini siz seçersiniz; her arkadaş için bunlardan birini seçer.
+
+## Nerede bulunur
+
+**Kendi** İlişkiler sayfanızda, **Tüm ilişkileri ara** düğmesini içeren **Tüm kişilerinizi arayın** adlı bir kutu
+belirir. Diğer karakterlerin İlişkiler sayfalarında görünmez.
+
+{/* PHASE 2 IMAGE: the Call all your contacts box on the Relations page, with the button and the status line. */}
+
+Her arkadaşın adının yanında küçük bir simge vardır:
+
+- ✅ arkadaş aranacak. Bu arkadaşı dışarıda bırakmak için tıklayın.
+- 🚫 arkadaş dışarıda bırakıldı. Onu yeniden aramak için tıklayın.
+
+Tıklamanız hemen kaydedilir. Aynı listeyi seçenekler sayfasında görebilir ve değiştirebilirsiniz (aşağıdaki
+**Hariç Tutulanlar** bölümüne bakın).
+
+## Nasıl kullanılır
+
+<Steps>
+
+1. Seçenekler sayfasında **Tüm Arkadaşları Ara** sekmesine gidin, istediğiniz arama türlerini açın ve **Kaydet**'e
+   tıklayın.
+2. İlişkiler sayfanızı açın.
+3. Bazı arkadaşları atlamak istiyorsanız ✅ simgelerine tıklayarak 🚫 olmalarını sağlayın.
+4. **Tüm ilişkileri ara**'ya tıklayın.
+5. Sayfayı açık tutun. Durum satırı önce hangi arkadaşın kontrol edildiğini, sonra hangi arkadaşın arandığını söyler.
+6. Sonunda kaç arkadaşın arandığını söyler, örneğin *15 arkadaştan 12 tanesi başarıyla arandı.*
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the status line during a run and at the end. */}
+
+Bir çalıştırma sırasında olanlar:
+
+- Yalnızca bulunduğunuz sayfada gösterilen arkadaşlar aranır.
+- Bir arkadaş ancak oyun onun için "Naber?" aramasını sunuyorsa, yani o arkadaş hiç aranabiliyorsa aranabilir.
+  Aranamayan arkadaşlar atlanır.
+- Her arkadaş tam olarak bir arama alır. Açtığınız arama türleri karıştırılır ve sırayla kullanılır; bir arkadaş için
+  sıradaki tür mevcut değilse, açtığınız başka bir tür kullanılır.
+- Uzantı bir istekle bir sonraki arasında biraz bekler, bu yüzden uzun bir liste biraz zaman alır.
+- Bir çalıştırmayı durdurmak için sayfadan ayrılın ya da sayfayı yeniden yükleyin. Durdur düğmesi yoktur.
+- Aracı bir kez kullandıktan sonra kutu, onunla toplamda kaç arama yaptığınızı da gösterir.
+
+## Seçenekler
+
+Seçenekler, seçenekler sayfasının **Tüm Arkadaşları Ara** sekmesindedir.
+
+### Genel
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Tüm Arkadaşları Ara'yı etkinleştir** | İlişkiler sayfanızda kutuyu ve ✅/🚫 simgelerini gösterir. | Açık |
+| **Aramalardan sonra oyun içi bildirimleri gizle** | Aramalar, oyunun çok sayıda bildirim göstermesine neden olur (ilişki değişiklikleri, dedikodu vb.). Bu açıkken, bildirimler çalıştırmadan sonra temizlenir ve bir sonraki sayfanız temiz kalır. Kapalıyken, açtığınız bir sonraki sayfanın üstünde görünürler. | Açık |
+
+### Etkileşim Türleri
+
+Kullanmak istediğiniz arama türlerini açın. En az biri açık olmalıdır; aksi hâlde çalıştırma, birini açmanızı isteyen
+bir mesajla durur.
+
+| Seçenek | Varsayılan |
+|---|---|
+| **"Naber?" araması** | Açık |
+| **Şaka araması** | Kapalı |
+| **Komik fotoğraflı SMS** | Kapalı |
+| **Samimi metinli SMS** | Kapalı |
+| **Telefonda dedikodu** | Kapalı |
+
+### Hariç Tutulanlar
+
+Dışarıda bıraktığınız arkadaşlar, karakterlerinizin her biri için ayrı bir listede tutulur.
+
+| Denetim | Ne yapar |
+|---|---|
+| **Karakter** | Hangi karakterinizin listesinin gösterileceğini seçin. Geçerli karakteriniz sizin için seçilidir. |
+| **Hariç Tutulan Karakterler** | O karakter için dışarıda bırakılan arkadaşlar, her biri için bir **Kaldır** düğmesiyle. Listeye arkadaş eklemek için oyundaki İlişkiler sayfasında onların ✅ simgesine tıklayın. |
+| **Tümünü Kaldır** | Seçilen karakterin listesini boşaltır. Hiçbir karakter seçili değilse, **tüm** karakterlerinizin listelerini boşaltır. |
+
+<Aside type="caution">
+Bu listede seçenekler sayfasında yaptığınız değişiklikler, **Kaldır** ve **Tümünü Kaldır** dahil, yalnızca **Kaydet**'e
+tıkladıktan sonra geçerli olur.
+</Aside>

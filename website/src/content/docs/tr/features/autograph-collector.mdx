@@ -1,0 +1,80 @@
+---
+title: İmza Toplayıcı
+description: Tüm imza defterlerinizle, şehrinizdeki ünlülerden otomatik olarak imza toplayın.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+İmza Toplayıcı, envanterinizdeki imza defterlerini kullanarak şehrinizdeki ünlü karakterlerden imza toplar. **Başlat**'a
+bir kez basarsınız. Uzantı uygun bir ünlü karakter bulur, karakterinizi onun bulunduğu mekana götürür, onun üzerinde bir
+defter kullanır ve bir sonrakine geçer. Tüm defterleriniz dinlenirken bekler ve sonra devam eder.
+
+## Nerede bulunur
+
+Envanter sayfanızda (**Karakter → Eşyalar**), eşyalarınızın listesinin üstünde **İmza Topla** adlı bir kutu belirir.
+
+{/* PHASE 2 IMAGE: the Collect Autographs box on the Items page, with the Start button, the counter and the log. */}
+
+Kutuda şunlar bulunur:
+
+- kısa bir açıklama ve adımları küçük bir pencerede açan **Nasıl kullanılır?** bağlantısı;
+- bu araçla topladığınız toplam imza sayısını gösteren bir satır;
+- **Engellenen karakterleri temizle** ve **Başlat** düğmeleri;
+- tüm defterleriniz dinlenirken gösterilen bir bekleme satırı, örneğin *Bekleniyor: 3 dakika 20 saniye kaldı...*;
+- toplayıcının yaptığı her şeyin, saati, mesaj türü ve mesajın kendisiyle birlikte tutulduğu bir günlük.
+
+## Başlamadan önce
+
+- Envanterinizde bir ya da daha fazla imza defteri olmalıdır.
+- Karakteriniz bir şehirde olmalı, seyahat ediyor olmamalı ve meşgul olmamalıdır (örneğin kayıt, prova ya da randevu).
+- **İmza defteri eşya adı** seçeneği, defterin adıyla envanterinizde göründüğü şekliyle, oyun dilinizde tam olarak
+  eşleşmelidir. Eşleşmezse **Başlat** düğmesinde **Defter yok** yazar ve düğmeye tıklanamaz.
+
+## Nasıl kullanılır
+
+<Steps>
+
+1. Oyun diliniz için **İmza defteri eşya adı** seçeneğini (aşağıya bakın) kontrol edin ve kaydedin.
+2. Envanter sayfanızı açın. Günlük, kaç defter bulunduğunu söyler.
+3. **Başlat**'a tıklayın.
+4. Sayfayı açık bırakın. Günlük, toplayıcının ziyaret ettiği her karakteri ve aldığı her imzayı gösterir.
+5. Durdurmak için sayfadan ayrılın ya da sayfayı yeniden yükleyin. Durdur düğmesi yoktur.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the log while the collector runs, with a waiting line. */}
+
+- Her defter en fazla 6 dakikada bir kullanılır. Tüm defterleriniz dinlenirken toplayıcı, ilki yeniden hazır olana
+  kadar bekler.
+- Şu anda kimse ziyaret edilemiyorsa toplayıcı bir dakika sonra yeniden dener.
+- Bazı karakterler eşya kabul etmez. Toplayıcı, onları tekrar tekrar denememek için geçerli tarayıcı oturumu boyunca bir
+  **engellenenler** listesine koyar. Bu listeyi boşaltıp onları yeniden denemesini sağlamak için **Engellenen
+  karakterleri temizle**'ye tıklayın.
+
+<Aside type="note">
+Oyundaki kutunun içindeki yardım metni, defter adının **Çeşitli Seçenekler** altında olduğunu söyler. Aslında
+seçenekler sayfasının **İmza Toplayıcı** sekmesindedir.
+</Aside>
+
+## Seçenekler
+
+Seçenekler, seçenekler sayfasının **İmza Toplayıcı** sekmesindedir.
+
+### Genel
+
+| Seçenek | Neyi değiştirir | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **İmza toplamayı etkinleştir** | Envanter sayfanızda İmza Topla kutusunu gösterir. Kutuyu gizlemek için kapatın. | Açık | – |
+| **Görünümü günlüğün son satırına kaydır.** | Toplayıcı çalışırken sayfa, en yeni günlük satırı her zaman görünür olacak şekilde kayar. | Açık | – |
+| **İmza defteri eşya adı** | İmza defteri eşyasının oyun dilinizdeki adı. Toplayıcı envanterinizde bu ada sahip eşyaları arar. Büyük ve küçük harfler eşleşmelidir. | Autograph book | Envanterinizdeki adla eşleşmelidir. |
+| **Günlük En Fazla Satır** | Günlüğün kaç satır tuttuğu. Günlük dolduğunda en eski satır silinir. 0 her satırı tutar. | 0 (sınır yok) | 0 veya daha fazla |
+
+### Oturumu Açık Tut
+
+Oyun, uzun bir toplama sırasında oturumunuzu kapatabilir. Oturumu açık tutma seçeneği, oturumunuzun açık kalması için
+sayfayı zaman zaman yeniden yükler. Yeniden yüklemeden sonra toplayıcı kaldığı yerden kendiliğinden devam eder.
+
+| Seçenek | Neyi değiştirir | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **Oturumu açık tutmak için sayfayı yeniden yüklemeyi etkinleştir** | Toplayıcı çalışırken envanter sayfasını ara sıra yeniden yükler. | Kapalı | – |
+| **Yeniden yükleme aralığı (dakika)** | İki yeniden yükleme arasında kaç dakika olduğu. Yeniden yükleme iki imza arasında yapılır, bu yüzden toplayıcı bir defteri beklerken biraz daha geç olabilir. | 5 | En az 5. Daha küçük sayılar 5 kabul edilir. |
