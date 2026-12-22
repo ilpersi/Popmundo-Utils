@@ -225,7 +225,7 @@
 
     /**
      * Gets the autograph book name configured by the user.
-     * @returns {Promise<string>} Book name (e.g. "Autograph book").
+     * @returns {Promise<string>} Book name (e.g. "Autograph Book").
      */
     function getBookName() {
         return new Promise((resolve) => {
@@ -533,7 +533,7 @@
             }
 
             const bookName = await getBookName();
-            const fallbackNames = ['Livro de autógrafos', 'Autograph book'];
+            const fallbackNames = ['Livro de autógrafos', 'Autograph Book'];
             const searchNames = bookName ? [bookName, ...fallbackNames] : fallbackNames;
 
             const options = new CssSelectorHelper('option', select).getAll();
