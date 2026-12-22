@@ -1,0 +1,33 @@
+{
+  "skill": {
+    "kicker": {
+      "en": "Your Skills page",
+      "pt_BR": "Sua página de Habilidades",
+      "tr": "Yetenekler sayfanız"
+    },
+    "title": "{msg:navPopupOptions}",
+    "steps": [
+      {
+        "target": "link",
+        "text": {
+          "en": "Point at a skill name.",
+          "pt_BR": "Aponte para o nome de uma habilidade.",
+          "tr": "Bir yetenek adının üzerine gelin."
+        }
+      },
+      {
+        "target": "popup",
+        "text": {
+          "en": "The {msg:optPopupSkills} shows the details, without leaving the page.",
+          "pt_BR": "O {msg:optPopupSkills} mostra os detalhes, sem sair da página.",
+          "tr": "{msg:optPopupSkills}, sayfadan ayrılmadan ayrıntıları gösterir."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Move the mouse away and the popup closes.",
+      "pt_BR": "Afaste o mouse e o pop-up fecha.",
+      "tr": "Fareyi uzaklaştırdığınızda açılır pencere kapanır."
+    }
+  }
+}

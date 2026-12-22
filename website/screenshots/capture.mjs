@@ -4,6 +4,9 @@
 //   node capture.mjs <feature> [--lang en|pt_BR|tr|all] [--shot <name>]   mock page (fixtures/)
 //   node capture.mjs <feature> --live [--lang ...]                         real game
 //
+// A shot with `extensionPage` (a path inside the extension, such as options/options.html)
+// opens that page of the real extension. It needs no game, no fixture and no --live.
+//
 // Live mode reads the character id and server from the environment (never from a file in git):
 //   POPMUNDO_CHAR_ID=<id> POPMUNDO_HOST=<host> node capture.mjs <feature> --live
 // (--char <id> and --host <host> work too). It uses the session saved by `npm run login`.
@@ -39,15 +42,16 @@ if (live) {
 }
 
 async function captureLang(lang, gameLang) {
-  const { page, close } = await launch({ lang, live });
+  const { page, close, extensionId } = await launch({ lang, live });
   const restores = [];
   const onRestore = fn => restores.unshift(fn); // undo in reverse order
   try {
     if (gameLang) await gameLang.enter(page);
     for (const [name, shot] of shots) {
       const info = live ? ctxInfo : { charId: shot.mock?.charId ?? '1234', host: 'www.popmundo.com' };
-      const url = shot.url(info);
-      if (!live) {
+      const ext = shot.extensionPage;
+      const url = ext ? `chrome-extension://${extensionId}/${ext}` : shot.url(info);
+      if (!live && !ext) {
         if (!shot.mock?.fixture) { console.log(`  ${lang}/${name}: no mock fixture, skipped`); continue; }
         const body = fs.readFileSync(path.join(HERE, 'fixtures', shot.mock.fixture), 'utf8');
         await page.context().unrouteAll();
@@ -68,9 +72,11 @@ async function captureLang(lang, gameLang) {
 
       const dir = path.join(OUT, feature, lang);
       fs.mkdirSync(dir, { recursive: true });
-      await page.screenshot({ path: path.join(dir, `${name}.raw.png`), fullPage: true, clip });
+      // fullPage: false for shots of fixed elements (such as a bar at the bottom of the window).
+      await page.screenshot({ path: path.join(dir, `${name}.raw.png`), fullPage: shot.fullPage ?? true, clip });
+      // `live` means "real, may be published": the live game, or a real extension page.
       fs.writeFileSync(path.join(dir, `${name}.boxes.json`),
-        JSON.stringify({ meta: { width: clip.width, height: clip.height, live, lang }, targets: relativeTo(clip, targets) }, null, 2));
+        JSON.stringify({ meta: { width: clip.width, height: clip.height, live: live || !!ext, lang }, targets: relativeTo(clip, targets) }, null, 2));
       console.log(`  ${lang}/${name}: ${clip.width}x${clip.height}`);
 
       // Undo any change made only for the picture before the next shot.

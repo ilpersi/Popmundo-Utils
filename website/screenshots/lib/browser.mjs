@@ -2,6 +2,7 @@
 import { chromium } from 'playwright';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
 import { HERE, REPO, AUTH_STATE, LANGS } from './config.mjs';
 import { paceGameRequests } from './pace.mjs';
 
@@ -29,19 +30,23 @@ function launchOptions(lang) {
 // Returns { ctx, page, close }. With `live`, loads the cookies saved by login.mjs.
 export async function launch({ lang = 'en', live = false, viewport = { width: 1000, height: 900 } } = {}) {
   // A fresh, separate profile for every launch: reusing one folder lets a new browser start
-  // while the previous one still holds the profile lock, and that launch then hangs.
-  fs.mkdirSync(path.join(HERE, '.profile'), { recursive: true });
+  // while the previous one still holds the profile lock, and that launch then hangs. Profiles
+  // go in the system temp folder: a synced folder (such as OneDrive) races the clean-up.
+  const removeProfile = p => {
+    try { fs.rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
+    catch (e) { console.error(`  (could not remove the browser profile ${p}: ${e.code})`); }
+  };
   let profile, ctx;
   // A headed launch on macOS now and then starts Chromium but never connects to it: give each
   // attempt 30 seconds and try up to three times.
   for (let attempt = 1; !ctx; attempt++) {
-    profile = fs.mkdtempSync(path.join(HERE, '.profile', `${lang}-`));
+    profile = fs.mkdtempSync(path.join(os.tmpdir(), `popmundo-docs-${lang}-`));
     try {
       ctx = await chromium.launchPersistentContext(profile, {
         ...launchOptions(lang), viewport, deviceScaleFactor: 2, locale: LANGS[lang].browser, timeout: 30000,
       });
     } catch (e) {
-      fs.rmSync(profile, { recursive: true, force: true });
+      removeProfile(profile);
       if (attempt === 3 || e.name !== 'TimeoutError') throw e;
       console.log(`  (${lang}: browser launch timed out, retrying)`);
     }
@@ -51,7 +56,7 @@ export async function launch({ lang = 'en', live = false, viewport = { width: 10
     // the newest login for the next browser.
     if (live) await saveSession(ctx).catch(e => console.error('  could not save the login:', e.message));
     await ctx.close();
-    fs.rmSync(profile, { recursive: true, force: true });
+    removeProfile(profile);
   };
   const sw = ctx.serviceWorkers()[0] ?? await ctx.waitForEvent('serviceworker', { timeout: 20000 });
   const uiLang = await sw.evaluate(() => chrome.i18n.getUILanguage());
