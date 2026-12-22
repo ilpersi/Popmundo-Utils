@@ -12,7 +12,7 @@ export default defineConfig({
 		starlight({
 			title: 'Popmundo Utils',
 			description: 'User guide for the Popmundo Utils browser extension.',
-			logo: { src: './src/assets/logo.png', alt: 'Popmundo Utils' },
+			logo: { light: './src/assets/logo-light.png', dark: './src/assets/logo.png', alt: 'Popmundo Utils' },
 			favicon: '/favicon.png',
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/ilpersi/Popmundo-Utils' }],
 			// English is the root locale and the source of truth. One folder per other language,
