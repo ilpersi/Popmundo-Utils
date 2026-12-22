@@ -38,11 +38,12 @@ if (live) {
   ctxInfo = { charId, host };
 }
 
-async function captureLang(lang) {
+async function captureLang(lang, gameLang) {
   const { page, close } = await launch({ lang, live });
   const restores = [];
   const onRestore = fn => restores.unshift(fn); // undo in reverse order
   try {
+    if (gameLang) await gameLang.enter(page);
     for (const [name, shot] of shots) {
       const info = live ? ctxInfo : { charId: shot.mock?.charId ?? '1234', host: 'www.popmundo.com' };
       const url = shot.url(info);
@@ -56,6 +57,8 @@ async function captureLang(lang) {
       await page.goto(url);
       try { await page.waitForSelector(shot.ready, { timeout: 20000 }); }
       catch { throw new Error(`${lang}/${name}: ${shot.notReady ?? 'the extension did not show up'}`); }
+      // The log level is set to Error at launch, so there should be no debug panel at all.
+      if (await page.locator('#pm-debug-host').count()) console.log(`  ${lang}/${name}: WARNING: debug panel present (hidden)`);
       await hideDebugPanel(page);
 
       const state = await shot.prepare?.({ page, live, lang, opt, flag, onRestore }) ?? {};
@@ -73,15 +76,20 @@ async function captureLang(lang) {
       // Undo any change made only for the picture before the next shot.
       while (restores.length) await restores.shift()().catch(e => console.error('  restore failed:', e.message));
     }
+  } catch (e) {
+    // Print it now: an error while putting the language back would otherwise hide it.
+    console.error(`  ${lang}: capture failed: ${e.message}`);
+    throw e;
   } finally {
     while (restores.length) await restores.shift()().catch(e => console.error('  restore failed:', e.message));
-    await close();
+    try { if (gameLang) await gameLang.leave(page); }
+    finally { await close(); }
   }
 }
 
 console.log(`${live ? 'Live' : 'Mock'} capture: ${feature} [${langs.join(', ')}]`);
 if (live) {
-  // Switches the game's language for each docs language and always puts the original back.
+  // Switches the game's language for each docs language and puts the original back each time.
   await withGameLanguage(ctxInfo, langs, captureLang);
 } else {
   for (const lang of langs) await captureLang(lang);

@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import path from 'path';
 import fs from 'fs';
 import { HERE, REPO, AUTH_STATE, LANGS } from './config.mjs';
+import { paceGameRequests } from './pace.mjs';
 
 // The extension's strings (chrome.i18n) follow the browser's UI language, not the page's.
 // - Linux/Windows: Chromium's --lang flag sets it.
@@ -45,20 +46,47 @@ export async function launch({ lang = 'en', live = false, viewport = { width: 10
       console.log(`  (${lang}: browser launch timed out, retrying)`);
     }
   }
-  const close = async () => { await ctx.close(); fs.rmSync(profile, { recursive: true, force: true }); };
+  const close = async () => {
+    // The game hands out new session cookies while you browse and drops the old ones, so keep
+    // the newest login for the next browser.
+    if (live) await saveSession(ctx).catch(e => console.error('  could not save the login:', e.message));
+    await ctx.close();
+    fs.rmSync(profile, { recursive: true, force: true });
+  };
   const sw = ctx.serviceWorkers()[0] ?? await ctx.waitForEvent('serviceworker', { timeout: 20000 });
   const uiLang = await sw.evaluate(() => chrome.i18n.getUILanguage());
   if (!uiLang.toLowerCase().startsWith(LANGS[lang].browser.toLowerCase().slice(0, 2))) {
     await close();
     throw new Error(`Extension runs in "${uiLang}", expected "${LANGS[lang].browser}"`);
   }
+  // An unpacked extension is a development install, and on first install background.js sets
+  // the log level to Debug (0). Debug shows the debug panel and logs much more. Set it to
+  // Error (3), what a store install gets, before any game page opens.
+  const level = await sw.evaluate(async () => {
+    for (let i = 0; i < 50; i++) { // wait for the install seeding, so it cannot overwrite ours
+      if ((await chrome.storage.sync.get('log_level')).log_level !== undefined) break;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    await chrome.storage.sync.set({ log_level: 3 });
+    return (await chrome.storage.sync.get('log_level')).log_level;
+  });
+  if (level !== 3) { await close(); throw new Error(`Log level is ${level}, expected 3 (Error)`); }
   if (live) {
     if (!fs.existsSync(AUTH_STATE)) { await close(); throw new Error('No saved session. Run: npm run login'); }
+    await paceGameRequests(ctx);
     await ctx.addCookies(JSON.parse(fs.readFileSync(AUTH_STATE, 'utf8')).cookies);
   }
-  for (const p of ctx.pages()) if (p.url().startsWith('chrome-error:')) await p.close();
-  const page = ctx.pages()[0] ?? await ctx.newPage();
+  // Use a new tab: a start-up tab can still be loading (about:blank, or the error page from
+  // the macOS language argument) and would cut off our first navigation.
+  const page = await ctx.newPage();
+  for (const p of ctx.pages()) if (p !== page) await p.close();
   return { ctx, page, extensionId: new URL(sw.url()).host, close };
+}
+
+// Write the browser's current Popmundo cookies to the login file (owner-only permissions).
+export async function saveSession(ctx) {
+  const cookies = (await ctx.cookies()).filter(c => c.domain.includes('popmundo'));
+  if (cookies.length) fs.writeFileSync(AUTH_STATE, JSON.stringify({ cookies }, null, 2), { mode: 0o600 });
 }
 
 // The extension's developer debug panel lists real character names and ids: never capture it.
