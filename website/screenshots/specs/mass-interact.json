@@ -1,0 +1,44 @@
+{
+  "tab": {
+    "kicker": {
+      "en": "Options page",
+      "pt_BR": "Página de opções",
+      "tr": "Seçenekler sayfası"
+    },
+    "title": "{msg:navMassInteract}",
+    "steps": [
+      {
+        "target": "chip",
+        "text": {
+          "en": "Click an interaction to switch it on or off. A highlighted one is on.",
+          "pt_BR": "Clique em uma interação para ligá-la ou desligá-la. Uma interação destacada está ligada.",
+          "tr": "Açmak ya da kapatmak için bir etkileşime tıklayın. Vurgulanmış olan açıktır."
+        },
+        "badgeSide": "bottom"
+      },
+      {
+        "target": "count",
+        "text": {
+          "en": "The counter shows how many interactions of the group are on.",
+          "pt_BR": "O contador mostra quantas interações do grupo estão ligadas.",
+          "tr": "Sayaç, gruptaki etkileşimlerden kaçının açık olduğunu gösterir."
+        },
+        "badgeSide": "top"
+      },
+      {
+        "target": "actions",
+        "text": {
+          "en": "{msg:optMiSelectAll} and {msg:optMiSelectNone} switch every interaction in that group on or off.",
+          "pt_BR": "{msg:optMiSelectAll} e {msg:optMiSelectNone} ligam ou desligam todas as interações daquele grupo.",
+          "tr": "{msg:optMiSelectAll} ve {msg:optMiSelectNone}, o gruptaki tüm etkileşimleri açar ya da kapatır."
+        },
+        "badgeSide": "bottom"
+      }
+    ],
+    "tip": {
+      "en": "At least one interaction must be on.",
+      "pt_BR": "Pelo menos uma interação precisa estar ligada.",
+      "tr": "En az bir etkileşim açık olmalıdır."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "tab": {
+    "kicker": {
+      "en": "Options page",
+      "pt_BR": "Página de opções",
+      "tr": "Seçenekler sayfası"
+    },
+    "title": "{msg:navMiscOptions}",
+    "steps": [
+      {
+        "target": "achievements",
+        "text": {
+          "en": "{msg:optMiscAchievementTrackerEnable} adds the achievements you do not have yet to the Achievements page.",
+          "pt_BR": "{msg:optMiscAchievementTrackerEnable} adiciona à página de Conquistas as conquistas que você ainda não tem.",
+          "tr": "{msg:optMiscAchievementTrackerEnable}, henüz sahip olmadığınız başarımları Başarımlar sayfasına ekler."
+        }
+      },
+      {
+        "target": "display",
+        "text": {
+          "en": "Display: progress bar percentages, score colours, searchable tables and lists.",
+          "pt_BR": "Exibição: porcentagens nas barras de progresso, cores das pontuações, tabelas e listas pesquisáveis.",
+          "tr": "Görünüm: ilerleme çubuğu yüzdeleri, puan renkleri, aranabilir tablolar ve listeler."
+        }
+      },
+      {
+        "target": "sender",
+        "text": {
+          "en": "{msg:optMiscMassItemSenderEnabled}: offer several items to a character at once.",
+          "pt_BR": "{msg:optMiscMassItemSenderEnabled}: ofereça vários itens a um personagem de uma vez.",
+          "tr": "{msg:optMiscMassItemSenderEnabled}: bir karaktere aynı anda birkaç eşya teklif edin."
+        }
+      },
+      {
+        "target": "shopping",
+        "text": {
+          "en": "{msg:optMiscItemCategorySearcherEnable}: find in which shop category an item is sold.",
+          "pt_BR": "{msg:optMiscItemCategorySearcherEnable}: descubra em qual categoria de loja um item é vendido.",
+          "tr": "{msg:optMiscItemCategorySearcherEnable}: bir eşyanın hangi mağaza kategorisinde satıldığını bulun."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Each group on the tab has its own section on this page.",
+      "pt_BR": "Cada grupo da aba tem sua própria seção nesta página.",
+      "tr": "Sekmedeki her grubun bu sayfada kendi bölümü vardır."
+    }
+  }
+}

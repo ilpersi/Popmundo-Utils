@@ -6,6 +6,8 @@
 //
 // A shot with `extensionPage` (a path inside the extension, such as options/options.html)
 // opens that page of the real extension. It needs no game, no fixture and no --live.
+// A shot with `storage` sets those extension options in the throwaway profile before the page
+// opens (for example to turn on a feature that is off by default).
 //
 // Live mode reads the character id and server from the environment (never from a file in git):
 //   POPMUNDO_CHAR_ID=<id> POPMUNDO_HOST=<host> node capture.mjs <feature> --live
@@ -42,7 +44,7 @@ if (live) {
 }
 
 async function captureLang(lang, gameLang) {
-  const { page, close, extensionId } = await launch({ lang, live });
+  const { page, sw, close, extensionId } = await launch({ lang, live });
   const restores = [];
   const onRestore = fn => restores.unshift(fn); // undo in reverse order
   try {
@@ -58,6 +60,8 @@ async function captureLang(lang, gameLang) {
         await page.context().route('https://*.popmundo.com/**', r =>
           r.request().url() === url ? r.fulfill({ contentType: 'text/html', body }) : r.fulfill({ status: 204, body: '' }));
       }
+      // Options the shot needs, set in this throwaway profile only (never in your own browser).
+      if (shot.storage) await sw.evaluate(s => chrome.storage.sync.set(s), shot.storage);
       await page.goto(url);
       try { await page.waitForSelector(shot.ready, { timeout: 20000 }); }
       catch { throw new Error(`${lang}/${name}: ${shot.notReady ?? 'the extension did not show up'}`); }

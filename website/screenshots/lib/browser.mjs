@@ -85,7 +85,7 @@ export async function launch({ lang = 'en', live = false, viewport = { width: 10
   // the macOS language argument) and would cut off our first navigation.
   const page = await ctx.newPage();
   for (const p of ctx.pages()) if (p !== page) await p.close();
-  return { ctx, page, extensionId: new URL(sw.url()).host, close };
+  return { ctx, page, sw, extensionId: new URL(sw.url()).host, close };
 }
 
 // Write the browser's current Popmundo cookies to the login file (owner-only permissions).
