@@ -17,9 +17,13 @@ function toggleNotFullyJamed() {
     while ((songRow = songNodes.iterateNext())) {
         i += 1;
 
-        // We use a regex to get the completition percentage
-        let percentJam = parseInt(songRow.getAttribute('title').match(/(\d{1,3})%/)[1]);
-        
+        // We use a regex to get the completition percentage. The % sign comes after the number in
+        // most game languages ("55%") and before it in others (Turkish: "%55").
+        let percentMatch = (songRow.getAttribute('title') || '').match(/(\d{1,3})\s*%|%\s*(\d{1,3})/);
+        // A song whose percentage can't be read is left as it is
+        if (!percentMatch) continue;
+        let percentJam = parseInt(percentMatch[1] ?? percentMatch[2]);
+
         // We dinamically build the XPath for the checkbox
         const checkBoxXPATH = '//tr[contains(@id, "ctl00_cphLeftColumn_ctl")][' + i + ']/td[1]/input';
         let checkBoxXpathHelper = new XPathHelper(checkBoxXPATH);
