@@ -17,7 +17,7 @@ export const LANGS = {
 };
 
 // Options that take a value (--name value). Every other --name is an on/off flag.
-const VALUE_OPTS = new Set(['lang', 'char', 'host', 'rows', 'shot', 'skill']);
+const VALUE_OPTS = new Set(['lang', 'char', 'host', 'rows', 'shot', 'skill', 'part', 'entries', 'minutes', 'ticks', 'book']);
 
 // Command-line helpers: flag('live'), opt('lang', 'all'), positional = the feature names
 export function parseArgs(argv = process.argv.slice(2)) {
@@ -29,6 +29,8 @@ export function parseArgs(argv = process.argv.slice(2)) {
     if (VALUE_OPTS.has(name)) values[name] = argv[++i];
     else flags.add(name);
   }
+  // Only the feature name is positional: anything else is a value given to an unknown option.
+  if (positional.length > 1) throw new Error(`Unexpected argument "${positional[1]}". Options that take a value: ${[...VALUE_OPTS].map(o => '--' + o).join(', ')}`);
   return { flag: n => flags.has(n), opt: (n, d) => values[n] ?? d, positional };
 }
 

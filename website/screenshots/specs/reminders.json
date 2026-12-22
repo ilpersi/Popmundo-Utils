@@ -48,5 +48,33 @@
       "pt_BR": "Depois clique em {msg:optSaveButton} na página de opções. Os lembretes só são guardados quando você salva.",
       "tr": "Ardından seçenekler sayfasında {msg:optSaveButton}'e tıklayın. Hatırlatıcılar yalnızca kaydettiğinizde saklanır."
     }
+  },
+  "notification": {
+    "kicker": {
+      "en": "Your Character page",
+      "pt_BR": "Sua página de Personagem",
+      "tr": "Karakter sayfanız"
+    },
+    "title": "{msg:navReminders}",
+    "steps": [
+      {
+        "target": "reminder",
+        "badgeSide": "left",
+        "text": {
+          "en": "A reminder: today's date, your text, and {msg:remDismissLink} to hide it until next time.",
+          "pt_BR": "Um lembrete: a data de hoje, o seu texto e {msg:remDismissLink} para escondê-lo até a próxima vez.",
+          "tr": "Bir hatırlatıcı: bugünün tarihi, metniniz ve bir sonraki zamana kadar gizlemek için {msg:remDismissLink}."
+        }
+      },
+      {
+        "target": "ready",
+        "badgeSide": "left",
+        "text": {
+          "en": "An item you used is ready again. {msg:remUseLink} opens the item.",
+          "pt_BR": "Um item que você usou está pronto de novo. {msg:remUseLink} abre o item.",
+          "tr": "Kullandığınız bir eşya yeniden hazır. {msg:remUseLink} eşyayı açar."
+        }
+      }
+    ]
   }
 }

@@ -1,4 +1,71 @@
 {
+  "box": {
+    "kicker": {
+      "en": "A locale's Characters present page",
+      "pt_BR": "Página Personagens Presentes de um local",
+      "tr": "Bir mekânın Mevcut Karakterler sayfası"
+    },
+    "title": "{msg:navMassInteract}",
+    "steps": [
+      {
+        "target": "button",
+        "text": {
+          "en": "Click {msg:miButton} to interact with every character in the list.",
+          "pt_BR": "Clique em {msg:miButton} para interagir com cada personagem da lista.",
+          "tr": "Listedeki her karakterle etkileşime girmek için {msg:miButton} düğmesine tıklayın."
+        }
+      },
+      {
+        "target": "included",
+        "badgeSide": "left",
+        "text": {
+          "en": "✅ The character is included. Click it to leave this character out.",
+          "pt_BR": "✅ O personagem está incluído. Clique nele para deixar esse personagem de fora.",
+          "tr": "✅ Karakter dahil. Bu karakteri dışarıda bırakmak için tıklayın."
+        }
+      },
+      {
+        "target": "excluded",
+        "badgeSide": "left",
+        "text": {
+          "en": "🚫 The character is left out. Click it to include them again.",
+          "pt_BR": "🚫 O personagem está de fora. Clique nele para incluí-lo de novo.",
+          "tr": "🚫 Karakter dışarıda bırakıldı. Onu yeniden dahil etmek için tıklayın."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Your click is saved at once. The same list is on the options page.",
+      "pt_BR": "Seu clique é salvo na hora. A mesma lista está na página de opções.",
+      "tr": "Tıklamanız hemen kaydedilir. Aynı liste seçenekler sayfasında da var."
+    }
+  },
+  "run": {
+    "kicker": {
+      "en": "A locale's Characters present page",
+      "pt_BR": "Página Personagens Presentes de um local",
+      "tr": "Bir mekânın Mevcut Karakterler sayfası"
+    },
+    "title": "{msg:navMassInteract}",
+    "steps": [
+      {
+        "target": "during",
+        "text": {
+          "en": "Keep the page open. The status line shows which character is being checked and how many interactions have been done.",
+          "pt_BR": "Mantenha a página aberta. A linha de status mostra qual personagem está sendo verificado e quantas interações já foram feitas.",
+          "tr": "Sayfayı açık tutun. Durum satırı hangi karakterin kontrol edildiğini ve kaç etkileşim yapıldığını gösterir."
+        }
+      },
+      {
+        "target": "end",
+        "text": {
+          "en": "At the end it says how many interactions were done with how many characters.",
+          "pt_BR": "No final, ela diz quantas interações foram feitas com quantos personagens.",
+          "tr": "Sonunda kaç karakterle kaç etkileşim yapıldığını söyler."
+        }
+      }
+    ]
+  },
   "tab": {
     "kicker": {
       "en": "Options page",

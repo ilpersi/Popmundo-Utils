@@ -9,7 +9,9 @@ const PACED = new Set(['document', 'xhr', 'fetch']);
 let queue = Promise.resolve();
 let lastCall = 0;
 
-function nextSlot() {
+// Waits for the next free slot. Also for page routes that fetch a game page themselves (a page
+// route runs before the context route below, so it would skip the pause).
+export function nextSlot() {
   const slot = queue.then(async () => {
     const wait = lastCall + DELAY - Date.now();
     if (wait > 0) await new Promise(r => setTimeout(r, wait));

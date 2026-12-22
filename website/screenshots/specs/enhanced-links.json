@@ -39,5 +39,47 @@
       "pt_BR": "Clique em {msg:optSaveButton} e recarregue a página do jogo. Os ícones aparecem ao lado dos links correspondentes.",
       "tr": "{msg:optSaveButton}'e tıklayın ve oyun sayfasını yeniden yükleyin. Simgeler, eşleşen bağlantıların yanında görünür."
     }
+  },
+  "icons": {
+    "kicker": {
+      "en": "Your Character page",
+      "pt_BR": "Sua página de Personagem",
+      "tr": "Karakter sayfanız"
+    },
+    "title": "{msg:navEnhancedLinks}",
+    "steps": [
+      {
+        "target": "city",
+        "badgeSide": "bottom",
+        "text": {
+          "en": "After a city: ✈️ {msg:linkBookFlight}.",
+          "pt_BR": "Depois de uma cidade: ✈️ {msg:linkBookFlight}.",
+          "tr": "Bir şehirden sonra: ✈️ {msg:linkBookFlight}."
+        }
+      },
+      {
+        "target": "locale",
+        "badgeSide": "bottom",
+        "text": {
+          "en": "After a locale: 🧑‍🤝‍🧑 {msg:linkCharactersPresent} and 🚶 {msg:linkMoveToLocale}.",
+          "pt_BR": "Depois de um local: 🧑‍🤝‍🧑 {msg:linkCharactersPresent} e 🚶 {msg:linkMoveToLocale}.",
+          "tr": "Bir mekandan sonra: 🧑‍🤝‍🧑 {msg:linkCharactersPresent} ve 🚶 {msg:linkMoveToLocale}."
+        }
+      },
+      {
+        "target": "character",
+        "badgeSide": "right",
+        "text": {
+          "en": "After a character: 📱 {msg:linkCall} and ✉️ {msg:linkSendMessage}.",
+          "pt_BR": "Depois de um personagem: 📱 {msg:linkCall} e ✉️ {msg:linkSendMessage}.",
+          "tr": "Bir karakterden sonra: 📱 {msg:linkCall} ve ✉️ {msg:linkSendMessage}."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Turn each icon on or off on the {msg:navEnhancedLinks} tab of the options page.",
+      "pt_BR": "Ligue ou desligue cada ícone na aba {msg:navEnhancedLinks} da página de opções.",
+      "tr": "Her simgeyi seçenekler sayfasının {msg:navEnhancedLinks} sekmesinde açın ya da kapatın."
+    }
   }
 }

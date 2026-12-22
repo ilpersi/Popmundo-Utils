@@ -31,14 +31,23 @@ const DISPLAY_W = 720;   // Starlight's content width (--sl-content-width: 45rem
 const PAD = 24;          // outer padding
 const SIDE = 40;         // margin beside the screenshot, where badges may go
 const OUTLINE_PAD = 3.5; // gap between a target and its outline
+// Frame width in CSS px. The docs page zooms a narrow image up to the column width; past
+// MAX_ZOOM the frame gets wider instead and the screenshot sits centred in it, so a very narrow
+// shot is not blown up.
+const MAX_ZOOM = 1.25;
+const frameWidth = W => Math.max(Math.round(DISPLAY_W / MAX_ZOOM), W + SIDE * 2 + PAD * 2);
 
 // A spec text is either one string for every language or { en, pt_BR, tr }.
 const pick = (v, lang) => typeof v === 'string' ? v : v?.[lang] ?? (() => { throw new Error(`Missing ${lang} text in ${feature} spec`); })();
 const plain = (lang, text) => text.replace(/\{msg:([A-Za-z0-9_]+)\}/g, (_, k) => msg(lang, k));
 
-function render(lang, shotName, s, captured, shotUri) {
+function render(lang, shotName, spec, captured, shotUri) {
+  // A step with `langs` is only for those languages (when the game page differs between them).
+  // A step with `optional` is left out when the capture has no box for it (something the live
+  // page did not show this time, such as the Autograph Collector's waiting line).
+  const s = { ...spec, steps: spec.steps.filter(st => (!st.langs || st.langs.includes(lang)) && (!st.optional || captured.targets[st.target])) };
   const W = Math.round(captured.meta.width), H = Math.round(captured.meta.height);
-  const width = W + SIDE * 2 + PAD * 2;
+  const width = frameWidth(W);
   const scale = DISPLAY_W / width;                      // how much the docs page shrinks the image
   const px = v => +(v / scale).toFixed(2);              // CSS size that shows as `v` px on the page
   const targets = s.steps.map(st => {
@@ -56,11 +65,11 @@ body{margin:0;width:${width}px;padding:${PAD}px;font-family:"Lucida Grande",Verd
  background:#63767f radial-gradient(ellipse at top,#71848d,#5a6c74 70%)}
 .card{background:#eee;border-radius:${px(8)}px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .bar{padding:${px(7)}px ${px(12)}px;color:#fff;background:#56686f linear-gradient(#6b7e86,#4d5e65);
- display:flex;align-items:center;justify-content:space-between;gap:16px}
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px}
 .bar h1{margin:0;font-size:${px(17)}px;letter-spacing:.01em}
-.bar .kicker{font-size:${px(11.5)}px;opacity:.85;display:flex;align-items:center;gap:${px(6)}px}
+.bar .kicker{font-size:${px(11.5)}px;opacity:.85;display:flex;align-items:center;gap:${px(6)}px;white-space:nowrap}
 .bar img{width:${px(15)}px;height:${px(15)}px}
-.stage{position:relative;width:${W}px;height:${H}px;margin:${PAD}px ${SIDE}px}
+.stage{position:relative;width:${W}px;height:${H}px;margin:${PAD}px auto}
 .stage>img{display:block;width:${W}px;height:${H}px;border-radius:${px(5)}px;box-shadow:0 0 0 1px #a3afb4,0 3px 10px rgba(0,0,0,.18)}
 ol{list-style:none;margin:0;padding:0 ${px(12)}px ${px(4)}px}
 li{display:flex;align-items:center;gap:${px(9)}px;padding:${px(7)}px 0}
@@ -89,8 +98,9 @@ try {
       if (!fs.existsSync(boxesFile)) { console.log(`  ${lang}/${shotName}: not captured yet, skipped`); continue; }
       const captured = JSON.parse(fs.readFileSync(boxesFile, 'utf8'));
       const html = render(lang, shotName, s, captured, dataUri(path.join(dir, `${shotName}.raw.png`)));
-      const width = Math.round(captured.meta.width) + SIDE * 2 + PAD * 2;
-      const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width, height: 600 } });
+      const width = frameWidth(Math.round(captured.meta.width));
+      // A low viewport, so the full-page screenshot is as tall as the content and no taller.
+      const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width, height: 100 } });
       await page.setContent(html);
       // The page places the badges itself (lib/marks.mjs) and then marks <body>.
       await page.waitForSelector('body[data-ready], body[data-error]', { timeout: 20000 });

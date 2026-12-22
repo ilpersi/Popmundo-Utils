@@ -1,0 +1,102 @@
+{
+  "book": {
+    "kicker": {
+      "en": "Your band's Schedule page",
+      "pt_BR": "Página de Agenda da sua banda",
+      "tr": "Grubunuzun Program sayfası"
+    },
+    "title": {
+      "en": "Tour Bus Book Helper",
+      "pt_BR": "Assistente de Reserva do Ônibus de Turnê",
+      "tr": "Tur Otobüsü Rezervasyon Yardımcısı"
+    },
+    "steps": [
+      {
+        "target": "icon",
+        "text": {
+          "en": "No trip reaches this show yet. Point at the 🚌 icon to see the trip it suggests, then click it.",
+          "pt_BR": "Nenhuma viagem chega a este show ainda. Aponte para o ícone 🚌 para ver a viagem que ele sugere e depois clique nele.",
+          "tr": "Bu konsere henüz giden bir yolculuk yok. Önerdiği yolculuğu görmek için 🚌 simgesinin üzerine gelin, ardından tıklayın."
+        }
+      },
+      {
+        "target": "form",
+        "text": {
+          "en": "The game's booking form is filled in with that trip: from which city to which city, on which date and at what time.",
+          "pt_BR": "O formulário de reserva do jogo é preenchido com essa viagem: de qual cidade para qual cidade, em que data e a que horas.",
+          "tr": "Oyunun rezervasyon formu bu yolculukla doldurulur: hangi şehirden hangi şehre, hangi tarihte ve saat kaçta."
+        }
+      },
+      {
+        "target": "button",
+        "text": {
+          "en": "Check the form, then click the game's own booking button. Nothing is booked until you do.",
+          "pt_BR": "Confira o formulário e depois clique no próprio botão de reserva do jogo. Nada é reservado até você fazer isso.",
+          "tr": "Formu kontrol edin, ardından oyunun kendi rezervasyon düğmesine tıklayın. Siz tıklayana kadar hiçbir şey rezerve edilmez."
+        }
+      }
+    ]
+  },
+  "batch": {
+    "kicker": {
+      "en": "Your band's Schedule page",
+      "pt_BR": "Página de Agenda da sua banda",
+      "tr": "Grubunuzun Program sayfası"
+    },
+    "title": {
+      "en": "Tour Bus Batch Scheduler",
+      "pt_BR": "Agendador em Lote do Ônibus de Turnê",
+      "tr": "Tur Otobüsü Toplu Planlayıcı"
+    },
+    "steps": [
+      {
+        "target": "plan",
+        "text": {
+          "en": "Click {msg:tbBatchPlan}. The box reads the schedule, the band's vehicle and the local time.",
+          "pt_BR": "Clique em {msg:tbBatchPlan}. A caixa lê a agenda, o veículo da banda e o horário local.",
+          "tr": "{msg:tbBatchPlan}'ya tıklayın. Kutu programı, grubun aracını ve yerel saati okur."
+        }
+      },
+      {
+        "target": "counts",
+        "text": {
+          "en": "What the plan will book, cancel and keep, and the trips it could not plan.",
+          "pt_BR": "O que o plano vai reservar, cancelar e manter, e as viagens que ele não conseguiu planejar.",
+          "tr": "Planın neyi rezerve edeceği, iptal edeceği ve koruyacağı ile planlayamadığı yolculuklar."
+        },
+        "badgeSide": "left"
+      },
+      {
+        "target": "route",
+        "text": {
+          "en": "{msg:tbBatchRouteHeading}: the cities the band goes through, with each trip between them.",
+          "pt_BR": "{msg:tbBatchRouteHeading}: as cidades pelas quais a banda passa, com cada viagem entre elas.",
+          "tr": "{msg:tbBatchRouteHeading}: grubun geçtiği şehirler ve aralarındaki her yolculuk."
+        },
+        "badgeSide": "left"
+      },
+      {
+        "target": "itinerary",
+        "text": {
+          "en": "{msg:tbBatchItineraryHeading}: the commitments and the trips, day by day, in local time.",
+          "pt_BR": "{msg:tbBatchItineraryHeading}: os compromissos e as viagens, dia a dia, no horário local.",
+          "tr": "{msg:tbBatchItineraryHeading}: taahhütler ve yolculuklar, gün gün, yerel saatle."
+        },
+        "badgeSide": "left"
+      },
+      {
+        "target": "apply",
+        "text": {
+          "en": "Check the plan, then click {msg:tbBatchApply}. Nothing is booked or cancelled until you do.",
+          "pt_BR": "Confira o plano e depois clique em {msg:tbBatchApply}. Nada é reservado ou cancelado até você fazer isso.",
+          "tr": "Planı kontrol edin, ardından {msg:tbBatchApply}'ya tıklayın. Siz tıklayana kadar hiçbir şey rezerve edilmez veya iptal edilmez."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Apply cancels every transport in the planned days that is not in the plan, including trips you booked by hand.",
+      "pt_BR": "Aplicar cancela todo transporte dos dias planejados que não está no plano, incluindo viagens que você reservou à mão.",
+      "tr": "Uygula, planlanan günlerde plana uymayan her ulaşımı, elle rezerve ettiğiniz yolculuklar dahil iptal eder."
+    }
+  }
+}

@@ -37,5 +37,31 @@
       "pt_BR": "Seu clique é salvo na hora.",
       "tr": "Tıklamanız hemen kaydedilir."
     }
+  },
+  "run": {
+    "kicker": {
+      "en": "Your Relations page",
+      "pt_BR": "Sua página de Relacionamentos",
+      "tr": "İlişkiler sayfanız"
+    },
+    "title": "{msg:navCallAllFriends}",
+    "steps": [
+      {
+        "target": "during",
+        "text": {
+          "en": "Keep the page open. The status line first says which friend is being checked, then which friend is being called.",
+          "pt_BR": "Mantenha a página aberta. A linha de status primeiro diz qual amigo está sendo verificado, depois para qual amigo está ligando.",
+          "tr": "Sayfayı açık tutun. Durum satırı önce hangi arkadaşın kontrol edildiğini, sonra hangi arkadaşın arandığını söyler."
+        }
+      },
+      {
+        "target": "end",
+        "text": {
+          "en": "At the end it says how many friends were called.",
+          "pt_BR": "No final, ela diz para quantos amigos foram feitas ligações.",
+          "tr": "Sonunda kaç arkadaşın arandığını söyler."
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,33 @@
+{
+  "menu": {
+    "kicker": {
+      "en": "Any game page",
+      "pt_BR": "Qualquer página do jogo",
+      "tr": "Herhangi bir oyun sayfası"
+    },
+    "title": {
+      "en": "Open the options page",
+      "pt_BR": "Abrir a página de opções",
+      "tr": "Seçenekler sayfasını açın"
+    },
+    "steps": [
+      {
+        "target": "box",
+        "badgeSide": "right",
+        "text": {
+          "en": "In the side menu of the game, find the box called {msg:menuTitle}.",
+          "pt_BR": "No menu lateral do jogo, encontre a caixa chamada {msg:menuTitle}.",
+          "tr": "Oyunun yan menüsünde {msg:menuTitle} adlı kutuyu bulun."
+        }
+      },
+      {
+        "target": "options",
+        "text": {
+          "en": "Click {msg:menuOptions}. The options page opens in a new tab.",
+          "pt_BR": "Clique em {msg:menuOptions}. A página de opções abre em uma nova aba.",
+          "tr": "{msg:menuOptions}'e tıklayın. Seçenekler sayfası yeni bir sekmede açılır."
+        }
+      }
+    ]
+  }
+}
