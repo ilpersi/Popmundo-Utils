@@ -191,7 +191,8 @@ async function timerOnClickList(btnNode) {
  */
 async function injectUseAndTimerList(fontSize) {
 
-    const USE_BTN_SELECTOR = "input[type='image'][title='Use'][src*='Static/Icons/Item_Use'], input[type='image'][title='Tune'][src*='Static/Icons/Item_Tune']";
+    // Matched by icon, not by title: the title is in the game language ("Use" only in English).
+    const USE_BTN_SELECTOR = "input[type='image'][src*='Static/Icons/Item_Use'], input[type='image'][src*='Static/Icons/Item_Tune']";
     let btnHelper = new CssSelectorHelper(USE_BTN_SELECTOR);
     let btnResults = btnHelper.getAll();
 
