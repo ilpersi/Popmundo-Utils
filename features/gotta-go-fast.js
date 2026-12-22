@@ -12,7 +12,7 @@
 
     const fetcher = new TimedFetch();
     const notifications = new Notifications();
-    const JQ = jQuery.noConflict();
+    let JQ; // set at start-up, once the shared jQuery has loaded (see the end of this file)
     const BOOK_COOLDOWN_MS = 6 * 60 * 1000; // 6 minutes per book
     const STORAGE_KEYS = {
         BOOK_NAME: 'autograph_book_name',
@@ -691,7 +691,7 @@
     // Initialization (DOM ready)
     // =============================================================================
 
-    JQ(document).ready(async function () {
+    async function init() {
         const {
             collect_autograph: isEnabled = true,
             collect_autograph_scroll: scrollIntoViewOptionLocal,
@@ -883,6 +883,15 @@
             keepAliveLastReload = Date.now();
             JQ('#start-collection').trigger('click');
         }
-    });
+    }
+
+    // jQuery comes from another manifest entry, which Chrome can run after this script:
+    // start once it has loaded.
+    Utils.waitForJQuery()
+        .then(jq => {
+            JQ = jq.noConflict();
+            JQ(document).ready(init);
+        })
+        .catch(e => Logger.error('Autograph Collector:', e.message));
 
 })();
