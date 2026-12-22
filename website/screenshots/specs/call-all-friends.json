@@ -9,7 +9,6 @@
     "steps": [
       {
         "target": "icons",
-        "badgeSide": "left",
         "text": {
           "en": "✅ the friend will be called. Click it to leave this friend out.",
           "pt_BR": "✅ o amigo vai receber a ligação. Clique nele para deixar esse amigo de fora.",
@@ -18,7 +17,6 @@
       },
       {
         "target": "excluded",
-        "badgeSide": "left",
         "text": {
           "en": "🚫 the friend is left out. Click it to call them again.",
           "pt_BR": "🚫 o amigo está de fora. Clique nele para voltar a ligar para ele.",
@@ -27,7 +25,6 @@
       },
       {
         "target": "button",
-        "badgeSide": "left",
         "text": {
           "en": "Click {msg:cafButton}.",
           "pt_BR": "Clique em {msg:cafButton}.",

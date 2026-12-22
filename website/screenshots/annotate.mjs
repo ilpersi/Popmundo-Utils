@@ -8,12 +8,15 @@
 // never end up in the docs.
 //
 // Layout: the docs show images at most 720 px wide, so everything is in one column (title bar,
-// screenshot, numbered steps) with text sized to stay readable after that scaling.
+// screenshot, numbered steps) with every size set as the size it shows at on that page.
+// Targets get a thin padded outline and a numbered badge placed where it covers the least of the
+// screenshot (lib/marks.mjs). A step's optional "badgeSide" (left|right|top|bottom) forces the side.
 import { chromium } from 'playwright';
 import path from 'path';
 import fs from 'fs';
 import { HERE, OUT, ASSETS, REPO, LANGS, parseArgs, langsFromArgs } from './lib/config.mjs';
 import { msg, resolve, escapeHtml } from './lib/i18n.mjs';
+import { placeMarks, ACCENT, INK } from './lib/marks.mjs';
 
 const { opt, positional } = parseArgs();
 const feature = positional[0];
@@ -26,8 +29,8 @@ const icon = dataUri(path.join(REPO, 'icons/icon48-new.png'));
 
 const DISPLAY_W = 720;   // Starlight's content width (--sl-content-width: 45rem)
 const PAD = 24;          // outer padding
-const SIDE = 44;         // room beside the screenshot for badges
-const BADGE = 34, RING_PAD = 3;
+const SIDE = 40;         // margin beside the screenshot, where badges may go
+const OUTLINE_PAD = 3.5; // gap between a target and its outline
 
 // A spec text is either one string for every language or { en, pt_BR, tr }.
 const pick = (v, lang) => typeof v === 'string' ? v : v?.[lang] ?? (() => { throw new Error(`Missing ${lang} text in ${feature} spec`); })();
@@ -37,50 +40,44 @@ function render(lang, shotName, s, captured, shotUri) {
   const W = Math.round(captured.meta.width), H = Math.round(captured.meta.height);
   const width = W + SIDE * 2 + PAD * 2;
   const scale = DISPLAY_W / width;                      // how much the docs page shrinks the image
-  const fs_ = px => Math.round(px / scale);             // CSS size that shows as `px` on the page
-  const marks = s.steps.map((st, i) => {
+  const px = v => +(v / scale).toFixed(2);              // CSS size that shows as `v` px on the page
+  const targets = s.steps.map(st => {
     const b = captured.targets[st.target];
     if (!b) throw new Error(`${feature}/${shotName}: no box for target "${st.target}"`);
-    const r = { x: b.x - RING_PAD, y: b.y - RING_PAD, w: b.w + RING_PAD * 2, h: b.h + RING_PAD * 2 };
-    const side = st.badgeSide ?? 'left';
-    const cx = side === 'left' ? r.x - BADGE / 2 - 6 : side === 'right' ? r.x + r.w + BADGE / 2 + 6 : r.x + r.w / 2;
-    const cy = side === 'top' ? r.y - BADGE / 2 - 4 : side === 'bottom' ? r.y + r.h + BADGE / 2 + 4 : r.y + r.h / 2;
-    return `<div class="ring" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px"></div>
-      <div class="badge" style="left:${cx - BADGE / 2}px;top:${cy - BADGE / 2}px">${i + 1}</div>`;
-  }).join('');
-  const steps = s.steps.map((st, i) => `<li><span class="badge n">${i + 1}</span><p>${resolve(lang, escapeHtml(pick(st.text, lang)))}</p></li>`).join('');
-  const tip = s.tip ? `<div class="tip">${resolve(lang, escapeHtml(pick(s.tip, lang)))}</div>` : '';
+    return { x: b.x - OUTLINE_PAD, y: b.y - OUTLINE_PAD, w: b.w + OUTLINE_PAD * 2, h: b.h + OUTLINE_PAD * 2, side: st.badgeSide };
+  });
+  const marks = { W, H, side: SIDE, r: px(11), stroke: px(2.5), radius: px(6), maxGap: px(75), fontSize: px(13), accent: ACCENT, ink: INK, targets };
+  const steps = s.steps.map((st, i) => `<li><span class="num">${i + 1}</span><p>${resolve(lang, escapeHtml(pick(st.text, lang)))}</p></li>`).join('');
+  const tip = s.tip ? `<div class="tip"><p>${resolve(lang, escapeHtml(pick(s.tip, lang)))}</p></div>` : '';
 
   return `<!DOCTYPE html><html lang="${LANGS[lang].browser}"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}
-body{margin:0;width:${width}px;padding:${PAD}px;font-family:"Lucida Grande",Verdana,sans-serif;color:#000;
+body{margin:0;width:${width}px;padding:${PAD}px;font-family:"Lucida Grande",Verdana,sans-serif;color:${INK};
  background:#63767f radial-gradient(ellipse at top,#71848d,#5a6c74 70%)}
-.card{background:#eee;border-radius:9px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.bar{padding:${fs_(6)}px ${fs_(10)}px;color:#fff;background:#56686f linear-gradient(#6b7e86,#4d5e65);
+.card{background:#eee;border-radius:${px(8)}px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.bar{padding:${px(7)}px ${px(12)}px;color:#fff;background:#56686f linear-gradient(#6b7e86,#4d5e65);
  display:flex;align-items:center;justify-content:space-between;gap:16px}
-.bar h1{margin:0;font-size:${fs_(17)}px}
-.bar .kicker{font-size:${fs_(11.5)}px;opacity:.9;display:flex;align-items:center;gap:8px}
-.bar img{width:${fs_(16)}px;height:${fs_(16)}px}
+.bar h1{margin:0;font-size:${px(17)}px;letter-spacing:.01em}
+.bar .kicker{font-size:${px(11.5)}px;opacity:.85;display:flex;align-items:center;gap:${px(6)}px}
+.bar img{width:${px(15)}px;height:${px(15)}px}
 .stage{position:relative;width:${W}px;height:${H}px;margin:${PAD}px ${SIDE}px}
-.stage>img{display:block;width:${W}px;height:${H}px;border-radius:7px;box-shadow:0 0 0 1px #9aa7ad,0 4px 14px rgba(0,0,0,.25)}
-.ring{position:absolute;border:4px solid #ffcc00;border-radius:7px;box-shadow:0 0 0 2px #1a1a1a,inset 0 0 0 2px #1a1a1a}
-.badge{position:absolute;width:${BADGE}px;height:${BADGE}px;border-radius:50%;background:#ffcc00;color:#1a1a1a;
- font-weight:bold;font-size:18px;display:flex;align-items:center;justify-content:center;
- box-shadow:0 0 0 2px #1a1a1a,0 2px 6px rgba(0,0,0,.4)}
-ol{list-style:none;margin:0;padding:0 ${fs_(10)}px ${fs_(8)}px}
-li{display:flex;align-items:center;gap:${fs_(9)}px;padding:${fs_(6)}px 0}
-li+li{border-top:1px solid #d6d6d6}
-.n{position:static;flex:none;width:${fs_(24)}px;height:${fs_(24)}px;font-size:${fs_(13)}px}
-li p{margin:0;font-size:${fs_(13.5)}px;line-height:1.4}
-li b{color:#09639a}
-.tip{margin:0 ${fs_(10)}px ${fs_(10)}px;border-radius:7px;background:#fff2bf;border:1px solid #e6b800;
- padding:${fs_(6)}px ${fs_(9)}px;font-size:${fs_(12.5)}px;line-height:1.4}
+.stage>img{display:block;width:${W}px;height:${H}px;border-radius:${px(5)}px;box-shadow:0 0 0 1px #a3afb4,0 3px 10px rgba(0,0,0,.18)}
+ol{list-style:none;margin:0;padding:0 ${px(12)}px ${px(4)}px}
+li{display:flex;align-items:center;gap:${px(9)}px;padding:${px(7)}px 0}
+li+li{border-top:1px solid #d9d9d9}
+.num{flex:none;width:${px(22)}px;height:${px(22)}px;border-radius:50%;background:${ACCENT};color:${INK};
+ font-weight:bold;font-size:${px(13)}px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 ${px(1.5)}px ${INK}}
+li p{margin:0;font-size:${px(14)}px;line-height:1.42}
+li b,.tip b{color:#09639a}
+.tip{margin:${px(4)}px ${px(12)}px ${px(12)}px;border-radius:${px(6)}px;background:#fff6d9;border:1px solid #f1d58a;
+ border-left:${px(4)}px solid ${ACCENT};padding:${px(7)}px ${px(10)}px}
+.tip p{margin:0;font-size:${px(13)}px;line-height:1.42}
 </style></head><body><div class="card">
 <div class="bar"><h1>${escapeHtml(plain(lang, pick(s.title, lang)))}</h1>
  <span class="kicker">${escapeHtml(pick(s.kicker, lang))} · <img src="${icon}" alt="">Popmundo Utils</span></div>
-<div class="stage"><img src="${shotUri}" alt="">${marks}</div>
+<div class="stage"><img id="shot" src="${shotUri}" alt=""></div>
 <ol>${steps}</ol>${tip}
-</div></body></html>`;
+</div><script>window.MARKS=${JSON.stringify(marks)};(${placeMarks.toString()})();</script></body></html>`;
 }
 
 const browser = await chromium.launch();
@@ -95,7 +92,10 @@ try {
       const width = Math.round(captured.meta.width) + SIDE * 2 + PAD * 2;
       const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width, height: 600 } });
       await page.setContent(html);
-      await page.waitForLoadState('load');
+      // The page places the badges itself (lib/marks.mjs) and then marks <body>.
+      await page.waitForSelector('body[data-ready], body[data-error]', { timeout: 20000 });
+      const placeError = await page.evaluate(() => document.body.dataset.error);
+      if (placeError) throw new Error(`${feature}/${lang}/${shotName}: ${placeError}`);
       // Only live captures go into the docs. Mock ones stay in out/ for checking the layout.
       const outDir = captured.meta.live ? path.join(ASSETS, LANGS[lang].docs) : dir;
       fs.mkdirSync(outDir, { recursive: true });
