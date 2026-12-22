@@ -1,0 +1,187 @@
+---
+title: Tur Otobüsü Yardımcısı
+description: Konserler arasındaki tur otobüsü rezervasyonlarını doldurun ya da grubun önümüzdeki günlerdeki tüm yolculuklarını tek seferde planlayıp rezerve edin.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+**Tur Otobüsü Yardımcısı** sekmesinde grubunuzun Program sayfası için iki özellik vardır:
+
+- **Tur Otobüsü Rezervasyon Yardımcısı**, kendisine ulaşmak için yolculuğu olmayan konserleri işaretler ve rezervasyon
+  formunu sizin için doldurur;
+- **Tur Otobüsü Toplu Planlayıcı**, grubun önümüzdeki günlerdeki etkinlikleri arasındaki tüm yolculukları planlar ve
+  hepsini tek seferde rezerve eder.
+
+## Kimler kullanabilir
+
+Her iki özellik de yalnızca üyesi olduğunuz bir grubun Program sayfasında ve yalnızca bir **VIP** hesapla çalışır: oyunun
+orada VIP oyunculara gösterdiği ulaşım rezervasyon formunu kullanırlar.
+
+Ayrıca sayfadaki tarihleri ve saatleri okumaları gerekir. Uzantı, hesabınızın tarih ve saat biçimini oyunun dil
+ayarlarından kendiliğinden öğrenir. Beş **Biçimlendirme Ülkesi** ayarı desteklenmez, çünkü tarihleri başka bir takvim ya
+da ay adları kullanır: Afganistan, İran, Kırgızistan, Suudi Arabistan ve Tayland. Bunlardan birini kullanıyorsanız oyunun
+dil ayarlarında başka bir Biçimlendirme Ülkesi seçin.
+
+## Tur Otobüsü Rezervasyon Yardımcısı
+
+Grubun Program sayfasında yardımcı, farklı şehirlerde birbirini izleyen her konser çiftine bakar. Aralarında
+rezerve edilmiş bir ulaşım yoksa, sonraki konserin satırının sonunda bir 🚌 simgesi belirir.
+
+{/* PHASE 2 IMAGE: the Schedule page with a 🚌 icon on a show row and the filled booking form. */}
+
+<Steps>
+
+1. Grubun Program sayfasını açın.
+2. Bir 🚌 simgesinin üzerine gelin. Önerdiği yolculuğu gösterir: hangi şehirden hangi şehre, hangi tarihte ve saat
+   kaçta.
+3. Simgeye tıklayın. Aşağıdaki oyun rezervasyon formu bu yolculukla doldurulur ve sayfa forma kayar.
+4. Formu kontrol edin, ardından oyunun kendi rezervasyon düğmesine tıklayın. Siz tıklayana kadar hiçbir şey rezerve
+   edilmez.
+
+</Steps>
+
+Önerilen kalkış, önceki konserin tarihindedir. Saati iki seçeneğe bağlıdır:
+
+| Seçenek | Neyi değiştirir | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **Tur Otobüsü Yardımcısı'nı etkinleştir** | Program sayfasında 🚌 simgelerini gösterir. | Açık | – |
+| **Tur rotasını şundan sonra rezerve et** | **Önceki Konser**: saat, önceki konserin başlangıcından itibaren sayılır. **Önceki Etkinlik**: iki konser arasında programda başka bir şey varsa (örneğin başka bir yolculuk ya da elle girilmiş bir kayıt), saat bunların sonuncusunun başlangıcından itibaren sayılır; yoksa önceki konserin başlangıcından. | Önceki Etkinlik | – |
+| **Kaç saat sonra rezerve edilsin (1–5)** | Yolculuğun bu başlangıç saatinden kaç saat sonra kalkacağı. Konserin ya da etkinliğin süresi eklenmez, bu yüzden onu da hesaba katın. | 2 | 1 ile 5 arası |
+
+<Aside type="note">
+Kalkış her zaman önceki konserin tarihindedir ve saat hiçbir zaman ertesi güne kaymaz.
+</Aside>
+
+## Tur Otobüsü Toplu Planlayıcı
+
+Toplu planlayıcı, grubun her etkinlik (konserler ve seçtiğiniz diğer program öğeleri) için doğru şehirde olması amacıyla
+grubun önümüzdeki günlerdeki yolculuklarını planlar. Ardından eksik yolculukları rezerve eder ve uymayanları iptal eder,
+hepsini tek seferde.
+
+Program tablosunun hemen üstüne **Tur Otobüsü Toplu Planlayıcı** adlı bir kutu ekler.
+
+{/* PHASE 2 IMAGE: the Tour Bus Batch Scheduler box with a plan shown (route strip and itinerary). */}
+
+<Aside type="caution">
+Bir planı uyguladığınızda, grubun planlanan dönemde kalkan ve plana uymayan **her** ulaşımı, kim rezerve etmiş olursa
+olsun, elle rezerve ettiğiniz yolculuklar dahil iptal edilir. Uygulamadan önce plana dikkatle bakın.
+</Aside>
+
+### Nasıl kullanılır
+
+<Steps>
+
+1. Grubun Program sayfasını açın.
+2. **Tur Otobüsü Toplu Planlayıcı** kutusunda **Planla**'ya tıklayın. Kutu programı, grubun aracını ve yerel saati
+   okur, ardından planı gösterir: neyin rezerve edileceği, iptal edileceği ve korunacağı ile planlayamadığı yolculuklar.
+3. Planı kontrol edin. Aşağıdaki listeye bakın.
+4. **Uygula**'ya tıklayın. Kutu uymayan yolculukları iptal eder, ardından yenilerini rezerve eder ve sonucu kontrol eder.
+5. İşlem bittiğinde kutu *Tamamlandı: 4 rezerve edildi, 1 iptal edildi, 0 başarısız.* gibi bir özet gösterir.
+   Varsayılan olarak sayfa ardından yeniden yüklenir ve kutu son Uygula işleminin özetini gösterir.
+
+</Steps>
+
+**Çalışma modu** **Doğrudan uygula** olarak ayarlandığında, bunun yerine tek bir **Planla ve uygula** düğmesi vardır:
+plan bir şeyi değiştiriyorsa hemen uygulanır.
+
+**Uygula**'ya tıklamadan önce şunları kontrol edin:
+
+- **iptal edilecek** yolculuklar: her biri iptal edilecektir;
+- **boşluklar**: planlayıcının planlayamadığı yolculuklar ve nedenleri (aşağıya bakın);
+- *… kalkışlı olanın yerine* olarak işaretlenen yolculuklar: yeni bir rezervasyon, aynı rotadaki mevcut bir yolculuğun
+  yerini alır;
+- görünürse, **Otomatik Ulaşım Hareketi** uyarısı (aşağıya bakın);
+- önem verdiğiniz her etkinliğin, **Etkinlikler** altında açtığınız bir türde olduğu.
+
+### Plan nasıl yapılır
+
+- Plan, önümüzdeki **Planlanacak gün** içindeki etkinlikleri ve grubun ona da ulaşması için onlardan sonraki ilk
+  etkinliği kapsar.
+- Farklı şehirlerde birbirini izleyen iki etkinlik arasında bir yolculuk planlanır. Aynı şehirdeki etkinlikler
+  birleştirilir.
+- Konserler ve türü bilinmeyen program öğeleri her zaman etkinlik sayılır. Diğer program öğeleri yalnızca türlerini
+  açtıysanız sayılır. Şehri olmayan program öğeleri hiçbir zaman sayılmaz.
+- Bir yolculuk, önceki etkinliğin bitişinden en erken **Etkinlikten sonra saat** sonra kalkar ve bir sonrakinin
+  başlangıcından en geç **Etkinlikten önce saat** önce varmalıdır.
+- Uyan tüm kalkış saatleri arasından planlayıcı, **Kalkış saati** ayarına göre en erkeni, en geçi ya da ortadakini seçer.
+- Bir yolculuk zaten devam ediyorsa plan, onun vardığı yerden başlar ve o yolculuğa dokunulmaz.
+- Planlananla tam olarak aynı olan (aynı şehirler, aynı kalkış saati) mevcut bir yolculuk korunur.
+
+Planlayıcı iki araç hızının yolculuk sürelerini bilir: 100 km/s tur otobüsü ve 750 km/s özel jet. Başka bir araçla
+yolculukları planlayamaz.
+
+**Boşluk**, planlayıcının planlayamadığı bir yolculuktur. Plan nedenini söyler, örneğin: rotanın yolculuk süresi
+bilinmiyor, oyun o rotayı reddediyor, hiçbir kalkış saati uymuyor, şehrin yerel saati bilinmiyor ya da tarih oyunun
+rezervasyon formu için çok ileride.
+
+### Otomatik Ulaşım Hareketi
+
+**Planla**'ya tıkladığınızda planlayıcı grubun tercihlerini kontrol eder. Oyunun **Otomatik Ulaşım Hareketi** etkinse,
+oyun grubu kendi başına hareket ettirebileceği için kutu sizi uyarır. Kapatmak için uyarıdaki **Devre dışı bırak**'a
+tıklayın.
+
+### Uygula sırasında olanlar
+
+- Önce iptaller, ardından rezervasyonlar, kalkış sırasına göre yapılır.
+- Bir adım başarısız olursa diğerleri yine de yapılır. Başarısız bir rezervasyon, eski yolculuğunu zaten iptal edilmiş
+  hâlde bırakabilir; bu yüzden sonuçları okuyun.
+- Ardından planın her satırı kendi sonucunu gösterir, örneğin *Rezerve edildi, varış doğrulandı* ya da *Oyun tarafından
+  reddedildi*.
+- Uygula çalışırken Tur Otobüsü seçeneklerini değiştirmeyin: bunlardan herhangi birini kaydetmek Program sayfasını
+  yeniden yükler.
+
+### Seçenekler
+
+Toplu planlayıcının seçenekleri **Tur Otobüsü Yardımcısı** sekmesinde, **Tur Otobüsü Toplu Planlayıcı** kartındadır.
+
+#### Genel
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Toplu planlayıcıyı etkinleştir** | Program sayfasında Tur Otobüsü Toplu Planlayıcı kutusunu gösterir. | Açık |
+| **Çalışma modu** | **Önce önizle**: **Planla** planı gösterir ve siz **Uygula**'ya tıklayana kadar hiçbir şey değişmez. **Doğrudan uygula**: tek bir **Planla ve uygula** düğmesi tek tıkla planlar ve uygular. | Önce önizle |
+| **Uygula sonrasında oyun bildirimlerini gizle** | Uygula işleminin her adımı başarılı olduğunda, oyunun rezervasyonlar ve iptallerle ilgili mesajları temizlenir; böylece sonraki sayfayı doldurmazlar. Bir hatadan sonra saklanırlar, böylece oyunun gösterdiği nedeni okuyabilirsiniz. | Açık |
+| **Uygula bitince sayfayı yenile** | Uygula'dan sonra Program sayfasını yeniden yükler, böylece sayfa yeni programı gösterir. Kapalıyken sonuçlar bir **Sayfayı yenile** düğmesiyle sayfada kalır. | Açık |
+
+#### Plan görünümleri
+
+Planın nasıl gösterildiği. Üçü de kapalıyken plan basit listeler olarak gösterilir: rezerve edilecek, iptal edilecek,
+korunacak ve boşluklar.
+
+| Seçenek | Ne gösterir | Varsayılan |
+|---|---|---|
+| **Rota şeridi: şehirler ve aralarındaki yolculuklar** | Grubun geçtiği şehirlerin bir satırı; aralarındaki her yolculuk ve kalkış saatiyle. İptaller burada gösterilmez. | Açık |
+| **Güzergâh: gün gün etkinlikler ve yolculuklar** | Etkinliklerin ve yolculukların yerel saatle gün gün listesi. İptal edilen yolculukların üzeri çizilir ve boşluklar ⚠️ ile işaretlenir. | Açık |
+| **Değişiklikleri program tablosunda işaretle** | Program tablosunun kendisini renklendirir: iptal edilecek ya da korunacak yolculuklar işaretlenir, rezerve edilecek yolculuklar ve boşluklar ise sayfa yeniden yüklenene kadar ek satırlar olarak eklenir. | Kapalı |
+
+#### Planlama
+
+| Seçenek | Neyi değiştirir | Varsayılan | Sınırlar |
+|---|---|---|---|
+| **Planlanacak gün (1–60)** | Yolculukların kaç gün ilerisi için planlandığı. | 14 | 1 ile 60 arası |
+| **Kalkış saati** | Olası kalkış saatlerinden hangisinin rezerve edildiği: **En erken**, **En geç** ya da **Ortada**. | En erken | – |
+| **Etkinlikten sonra saat (0–12)** | Bir etkinliğin bitişi ile sonraki yolculuğun kalkışı arasındaki en az saat. | 2 | 0 ile 12 arası |
+| **Etkinlikten önce saat (0–12)** | Bir yolculuğun varışı ile sonraki etkinliğin başlangıcı arasındaki en az saat. | 1 | 0 ile 12 arası |
+
+#### Kaçınılacak kalkış saatleri
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Bu saatlerde kalkıştan kaçın** | Aşağıdaki saatleri etkinleştirir. | Kapalı |
+| **Başlangıç (dahil)** | Kalkış şehrinin yerel saatiyle, hiçbir yolculuğun kalkmaması gereken ilk saat. | 00:00 |
+| **Bitiş (hariç)** | Kalkışlara yeniden izin verilen saat. Dönem gece yarısını aşabilir, örneğin 22:00'den 06:00'ya. **Başlangıç** ve **Bitiş** aynı saatse hiçbir saatten kaçınılmaz. | 06:00 |
+
+#### Etkinlikler
+
+Konserler ve türü bilinmeyen öğeler her zaman sayılır. Başka hangi program öğelerinin de sayılacağını seçin. Varsayılan
+olarak hepsi açıktır.
+
+| Seçenek | Varsayılan |
+|---|---|
+| **TV programları** | Açık |
+| **Jam seansları** | Açık |
+| **Kayıt seansları** | Açık |
+| **Video çekimleri** | Açık |
+| **Çıkış partileri** | Açık |
+| **Uçuşlar (kalkışlar ve varışlar)** | Açık |
+| **Manuel girişler** | Açık |

@@ -1,0 +1,75 @@
+---
+title: Seçenekler sayfasını kullanma
+description: Popmundo Utils seçenekler sayfasında seçenekleri bulma, değiştirme ve kaydetme.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Seçenekler sayfası, Popmundo Utils özelliklerini açıp kapattığınız ve nasıl çalıştıklarını değiştirdiğiniz yerdir.
+Açmak için oyunun sol kenar çubuğundaki **Popmundo Utils** kutusunda **Seçenekler**'e tıklayın (bkz.
+[Giriş](../../introduction/)).
+
+{/* PHASE 2 IMAGE: the whole options page, with the sidebar tabs, the search box, the theme button and the save bar marked. */}
+
+## Sekmeler
+
+Sayfanın sol tarafında her özellik grubu için bir sekme listelenir. Seçeneklerini görmek için bir sekmeye tıklayın. Her
+sekmenin bu kılavuzda kendi sayfası vardır:
+
+- [İmza Toplayıcı](../autograph-collector/)
+- [Tüm Arkadaşları Ara](../call-all-friends/)
+- [Gelişmiş Bağlantılar](../enhanced-links/)
+- [Toplu Etkileşim](../mass-interact/)
+- [Çeşitli Seçenekler](../misc-options/)
+- [Açılır Pencere Seçenekleri](../popup-options/)
+- [Hatırlatıcılar](../reminders/)
+- [Tur Otobüsü Yardımcısı](../tour-bus-helper/)
+- [TV Programları](../tv-appearances/)
+
+Her sekme adının yanında **3/5** gibi küçük bir sayaç, o sekmedeki anahtarlardan kaçının açık olduğunu ve toplam kaç
+anahtar olduğunu gösterir. Bir özelliğin tamamını açanlar gibi bazı genel anahtarlar sayılmaz. Sayaç, kaydetmeden önce
+bile, tıkladığınız anda değişir.
+
+Kenar çubuğunun altında, kurulu uzantının sürümü gösterilir.
+
+## Seçeneklerde arama
+
+Sayfanın üstündeki kutu, tüm sekmelerde aynı anda arama yapar.
+
+- Kutuya tıklayın ya da **Ctrl+K** (Mac'te **⌘K**) tuşlarına basın ve bir seçenek adının bir kısmını yazın.
+- Yalnızca adı eşleşen seçenekler, tüm sekmelerden, görünür kalır. Hiçbir şey eşleşmezse sayfada
+  **Aramanızla eşleşen seçenek yok.** yazar.
+- Aramayı temizlemek için **Esc** tuşuna basın ya da kutudaki **×** işaretine tıklayın. Bulunduğunuz sekmeye geri
+  dönersiniz.
+
+Arama, seçenek adlarına ve kart başlıklarına bakar. Uzun açıklamalarda arama yapmaz.
+
+## Açık ve koyu tema
+
+Sağ üstteki ay ya da güneş düğmesi, seçenekler sayfasını açık ve koyu görünüm arasında değiştirir. Seçiminiz hemen
+saklanır; Kaydet'e tıklamanız gerekmez. Siz bir seçim yapana kadar sayfa oyunda kullandığınız kaplamayı izler: oyun
+kaplamanız koyuysa koyu, değilse açık.
+
+## Değişikliklerinizi kaydedin
+
+<Steps>
+
+1. Herhangi bir seçeneği değiştirin. Sayfanın altında **Kaydedilmemiş değişiklikleriniz var.** mesajını içeren bir
+   çubuk belirir.
+2. O çubuktaki **Kaydet**'e tıklayın.
+3. Küçük bir **Seçenekler kaydedildi.** mesajı görünür ve çubuk kaybolur.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the save bar at the bottom of the page, then the "Options saved." message. */}
+
+- Kaydet, tüm sekmelerin tüm seçeneklerini aynı anda saklar.
+- Çoğu özellik yeni ayarları bir oyun sayfasını bir sonraki açışınızda ya da yeniden yüklediğinizde kullanır. Açılır
+  pencereler gibi bazıları ise zaten açık olan sayfalarda hemen değişir.
+- Kaydedilmemiş değişikliklerle sayfadan ayrılmaya çalışırsanız tarayıcınız onaylamanızı ister.
+
+<Aside type="caution">
+Birkaç şey Kaydet düğmesi olmadan, hemen kaydedilir: tema ve oyun sayfalarında [Tüm Arkadaşları Ara](../call-all-friends/)
+ile [Toplu Etkileşim](../mass-interact/) için tıkladığınız dahil et/hariç tut simgeleri. Bu sayfadaki diğer her şey için
+**Kaydet** gerekir.
+</Aside>

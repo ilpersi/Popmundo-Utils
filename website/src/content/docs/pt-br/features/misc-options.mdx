@@ -1,0 +1,124 @@
+---
+title: Opções Diversas
+description: Ajudas de exibição, navegação, compras, conquistas e exportação, além de diagnóstico e traduções da comunidade.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+A aba **Opções Diversas** reúne muitas pequenas funcionalidades. Cada seção abaixo corresponde a um grupo da aba. A aba
+também tem dois cartões extras: **Diagnóstico** e **Traduções da comunidade**.
+
+{/* PHASE 2 IMAGE: the Misc Options tab. */}
+
+## Conquistas
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Mostrar conquistas faltantes** | Adiciona à página de Conquistas uma lista das conquistas que você ainda não tem. | Desligado |
+
+Na página de Conquistas, uma caixa chamada **Conquistas faltantes** aparece acima da lista de conquistas, com o número de
+conquistas faltantes no título. Clique no título para abri-la ou fechá-la.
+
+- A caixa lista cada conquista faltante com o ícone, o nome e os pontos.
+- As caixas de seleção **Mostrar:** escolhem quais tipos são listados: **Popmundo**, **The Great Heist**, **Genéricas** e
+  **Passivas**. As conquistas passivas ficam escondidas até você marcá-las. Sua escolha é guardada na hora.
+- Uma conquista que você não pode mais conseguir, porque já tem a oposta, aparece riscada.
+- A caixa funciona na página de Conquistas de qualquer personagem e mostra o que falta àquele personagem.
+
+{/* PHASE 2 IMAGE: the Missing achievements box, open. */}
+
+## Exibição
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Porcentagens nas barras de progresso** | Escreve a porcentagem em cima das barras de progresso do jogo, para que você possa lê-la sem apontar para a barra. Funciona nas páginas de personagem, banda, cidade, local, ranking e semelhantes, e dentro dos pop-ups. | Ligado |
+| **Remover texto da porcentagem de progresso** | Mostra só o número (por exemplo *75%*) nas barras, em vez do texto completo da barra. Só tem efeito quando **Porcentagens nas barras de progresso** está ligado. | Desligado |
+| **Destaque de pontuação** | Adiciona um número colorido ao lado das pontuações em palavras do jogo (como a qualidade de uma música ou de um show), em cores de arco-íris, do vermelho para a pontuação mais baixa até o laranja para a melhor. Funciona nas páginas de personagem, banda, música, local e ranking, e dentro dos pop-ups. | Ligado |
+| **Tabelas pesquisáveis** | Adiciona uma caixa de busca às tabelas de dados do jogo e permite ordená-las clicando no título de uma coluna. A ordem original é mantida até você ordenar. | Ligado |
+| **Seletores pesquisáveis** | Troca as listas suspensas do jogo por uma caixa em que você digita para filtrar as opções. Escolha uma entrada nas sugestões para selecioná-la. O seletor de personagem no topo da página não é alterado. | Desligado |
+| **Assistente de mensagens** | Apesar do nome, isto é sobre shows. Na página de detalhes de um show futuro da sua própria banda, ele adiciona um texto pronto que você pode copiar e enviar ao dono da casa de show, pedindo que ele defina o preço do ingresso. O preço sugerido depende da fama da banda. O texto é em inglês. | Desligado |
+
+## Envio de Itens em Massa
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Ativar envio de itens em massa** | Permite oferecer vários itens a um personagem de uma vez, a partir da página Oferecer item do jogo. | Ligado |
+
+<Steps>
+
+1. Abra a página **Oferecer item** do personagem a quem você quer dar itens.
+2. Acima da lista de itens, clique na caixa que diz *Se quiser oferecer vários itens, clique aqui e selecione-os na lista.*
+3. Marque os itens que você quer oferecer. Os itens que já estão em uma das suas ofertas abertas aparecem em cinza.
+4. O botão de dar do jogo é trocado por **Oferecer vários itens**. Clique nele.
+5. Os itens são oferecidos um de cada vez. A página mostra *Enviando 2 de 5…* e depois quantas ofertas foram enviadas. Se
+   o jogo recusar uma, o envio para ali.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the Offer item page with the multiple-item list open and the Offer multiple items button. */}
+
+## Navegação
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Trocar de personagem automaticamente** | Quando você escolhe outro dos seus personagens no seletor no topo da página do jogo, a troca acontece na hora, sem clicar no botão extra. | Ligado |
+| **Redirecionar para o login padrão** | Se você cair na página de login de um servidor numerado do jogo (por exemplo depois de sair), você é levado para a página de login normal do Popmundo depois de um segundo. | Ligado |
+
+## Integração com a Bíblia do Popmundo
+
+A [Bíblia do Popmundo](https://popmundo-bible.net) é um site de fãs. Estas opções adicionam botões que salvam os dados do
+seu personagem em um arquivo que você pode importar lá.
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Exportar habilidades para JSON (Bíblia do Popmundo)** | Na página de Habilidades, adiciona um botão **Exportar habilidades (JSON)**. Ele baixa um arquivo com suas habilidades e os níveis delas. | Desligado |
+| **Exportar atributos para JSON (Bíblia do Popmundo)** | Na página de Saúde, adiciona um botão **Exportar atributos (JSON)** abaixo dos atributos. Ele baixa um arquivo com seus atributos e as pontuações deles. | Desligado |
+
+## Pontuação
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Escala de Pontuação** | Os números mostrados pelo **Destaque de pontuação**. **De 0 a 26** mostra o próprio número do jogo. **De 1 a 27** soma 1, então a pontuação mais baixa é 1. | De 0 a 26 |
+
+## Compras
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Mostrar o buscador de categorias de itens no Assistente de Compras** | Adiciona uma caixa **Buscador de Categorias de Itens** à página do Assistente de Compras, para descobrir em qual categoria de loja um item é vendido. | Desligado |
+
+<Steps>
+
+1. Abra a página **Assistente de Compras**.
+2. Na caixa **Buscador de Categorias de Itens**, digite pelo menos duas letras do nome do item. Os resultados aparecem
+   enquanto você digita.
+3. Marque **Expressão regular** se quiser usar um padrão de busca em vez de texto simples.
+4. Use **Máx. de resultados:** para mudar quantos resultados são listados (de 1 a 100, 25 por padrão).
+5. Clique em um resultado. A extensão seleciona a categoria e o tipo de item dele no formulário de busca do jogo para você.
+
+</Steps>
+
+Os nomes dos itens seguem o idioma do seu jogo. Se não estiverem disponíveis no seu idioma, são usados os nomes em inglês
+e a caixa avisa isso.
+
+{/* PHASE 2 IMAGE: the Item Category Searcher box with results. */}
+
+## Diagnóstico
+
+Use este cartão quando for relatar um problema.
+
+| Botão | O que faz |
+|---|---|
+| **Copiar diagnóstico** | Copia um relatório técnico para a área de transferência, pronto para colar em um relato de bug no GitHub. Ele contém a versão da extensão, a versão do seu navegador, quanto armazenamento a extensão usa, os avisos e erros mais recentes da extensão com o endereço da página onde cada um aconteceu, e o id e o nome do seu personagem atual. Ele não contém senhas nem os valores das suas opções. |
+| **Limpar registro** | Esvazia a lista de avisos e erros recentes que o **Copiar diagnóstico** inclui. Nada mais é apagado. |
+
+Você também pode relatar um problema com o link **Relatar um Problema** na caixa **Popmundo Utils** da barra lateral do jogo.
+
+## Traduções da comunidade
+
+Os nomes das interações no Popmundo dependem do idioma do seu jogo. Para mostrá-los corretamente em todos os idiomas (veja
+[Interação em Massa](../mass-interact/)), a extensão pode compartilhar com os desenvolvedores os nomes que ela vê no jogo.
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Compartilhar nomes de interações com a comunidade** | Quando ligado, os nomes das interações e dos grupos que a extensão lê nas páginas de interação do jogo (também as que a Interação em Massa e o Ligar para Todos os Amigos abrem) são enviados, junto com o idioma do seu jogo e um código aleatório anônimo. Nenhum dado de personagem, conta ou pessoal é enviado. Quando desligado, nada é enviado. | Ligado |
+| **Ver o último envio** | Abre uma janela que mostra exatamente o que foi enviado da última vez; clique em **Fechar** para fechá-la. A linha ao lado diz quando foi isso e quantos nomes foram enviados, ou *Nada enviado ainda.* | – |

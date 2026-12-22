@@ -1,0 +1,90 @@
+---
+title: Ligar para Todos os Amigos
+description: Ligue para todos os amigos da sua página de Relacionamentos com um clique.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Ligar para Todos os Amigos liga para cada amigo listado na sua página de Relacionamentos, um depois do outro, com um único
+clique. Você escolhe quais tipos de ligação ela pode usar; para cada amigo ela escolhe um deles.
+
+## Onde encontrar
+
+Na **sua própria** página de Relacionamentos, aparece uma caixa chamada **Ligue para todos os seus contatos**, com um
+botão **Ligar para todos os relacionamentos**. Ela não aparece nas páginas de Relacionamentos de outros personagens.
+
+{/* PHASE 2 IMAGE: the Call all your contacts box on the Relations page, with the button and the status line. */}
+
+Ao lado do nome de cada amigo há um pequeno ícone:
+
+- ✅ o amigo vai receber a ligação. Clique nele para deixar esse amigo de fora.
+- 🚫 o amigo está de fora. Clique nele para voltar a ligar para ele.
+
+Seu clique é salvo na hora. Você pode ver e alterar a mesma lista na página de opções (veja **Exclusões** abaixo).
+
+## Como usar
+
+<Steps>
+
+1. Na página de opções, vá até a aba **Ligar para Todos os Amigos**, ligue os tipos de ligação que você quer e clique em
+   **Salvar**.
+2. Abra sua página de Relacionamentos.
+3. Se quiser pular alguns amigos, clique no ícone ✅ deles para que ele vire 🚫.
+4. Clique em **Ligar para todos os relacionamentos**.
+5. Mantenha a página aberta. A linha de status primeiro diz qual amigo está sendo verificado, depois para qual amigo está
+   ligando.
+6. No final, ela diz para quantos amigos foram feitas ligações, por exemplo *Ligações feitas com sucesso para 12 amigos de 15.*
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the status line during a run and at the end. */}
+
+O que acontece durante uma execução:
+
+- Só os amigos mostrados na página em que você está recebem ligações.
+- Só é possível ligar para um amigo se o jogo oferecer a ligação para papear com ele, ou seja, se for possível ligar para
+  ele. Amigos para quem não é possível ligar são pulados.
+- Cada amigo recebe exatamente uma ligação. Os tipos de ligação que você ligou são embaralhados e usados em sequência; se
+  um amigo não tiver o próximo tipo disponível, outro que você ligou é usado.
+- A extensão espera um pouco entre um pedido e o próximo, então uma lista longa demora um tempo.
+- Para parar uma execução, saia da página ou recarregue-a. Não existe botão de parar.
+- Depois que você usa a ferramenta, a caixa também mostra quantas ligações você já fez com ela no total.
+
+## Opções
+
+As opções ficam na aba **Ligar para Todos os Amigos** da página de opções.
+
+### Geral
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Ativar Ligar para Todos os Amigos** | Mostra a caixa e os ícones ✅/🚫 na sua página de Relacionamentos. | Ligado |
+| **Ocultar notificações do jogo após as ligações** | As ligações fazem o jogo mostrar muitas notificações (mudanças de relacionamento, fofocas e assim por diante). Quando isto está ligado, elas são apagadas depois da execução para que sua próxima página fique limpa. Quando está desligado, elas aparecem no topo da próxima página que você abrir. | Ligado |
+
+### Tipos de Interação
+
+Ligue os tipos de ligação que você quer usar. Pelo menos um precisa estar ligado; caso contrário, a execução para com uma
+mensagem pedindo que você ligue um.
+
+| Opção | Padrão |
+|---|---|
+| **Ligar para papear** | Ligado |
+| **Trote por telefone** | Desligado |
+| **SMS com foto engraçada** | Desligado |
+| **SMS com texto amigável** | Desligado |
+| **Fofoca por telefone** | Desligado |
+
+### Exclusões
+
+Os amigos que você deixa de fora ficam em uma lista separada para cada um dos seus personagens.
+
+| Controle | O que faz |
+|---|---|
+| **Personagem** | Escolha a lista de qual dos seus personagens mostrar. Seu personagem atual já vem escolhido. |
+| **Personagens Excluídos** | Os amigos deixados de fora para esse personagem, com um botão **Remover** para cada um. Para adicionar amigos à lista, clique no ícone ✅ deles na página de Relacionamentos do jogo. |
+| **Remover Todos** | Esvazia a lista do personagem escolhido. Se nenhum personagem estiver escolhido, esvazia as listas de **todos** os seus personagens. |
+
+<Aside type="caution">
+As alterações que você faz nesta lista na página de opções, incluindo **Remover** e **Remover Todos**, só valem depois que
+você clica em **Salvar**.
+</Aside>

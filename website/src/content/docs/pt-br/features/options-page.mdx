@@ -1,0 +1,73 @@
+---
+title: Usando a página de opções
+description: Como encontrar, alterar e salvar opções na página de opções do Popmundo Utils.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A página de opções é onde você liga ou desliga as funcionalidades do Popmundo Utils e muda como elas funcionam. Para
+abri-la, clique em **Opções** na caixa **Popmundo Utils** da barra lateral esquerda do jogo (veja a
+[Introdução](../../introduction/)).
+
+{/* PHASE 2 IMAGE: the whole options page, with the sidebar tabs, the search box, the theme button and the save bar marked. */}
+
+## Abas
+
+O lado esquerdo da página lista uma aba por grupo de funcionalidades. Clique em uma aba para ver suas opções. Cada aba
+tem sua própria página neste guia:
+
+- [Coletor de Autógrafos](../autograph-collector/)
+- [Ligar para Todos os Amigos](../call-all-friends/)
+- [Links Aprimorados](../enhanced-links/)
+- [Interação em Massa](../mass-interact/)
+- [Opções Diversas](../misc-options/)
+- [Opções de Pop-up](../popup-options/)
+- [Lembretes](../reminders/)
+- [Assistente do Ônibus de Turnê](../tour-bus-helper/)
+- [Aparições na TV](../tv-appearances/)
+
+Ao lado do nome de cada aba, um pequeno contador como **3/5** mostra quantos dos interruptores daquela aba estão ligados,
+de quantos no total. Alguns interruptores gerais, como os que ligam uma funcionalidade inteira, não são contados. O
+contador muda assim que você clica, mesmo antes de salvar.
+
+A parte de baixo da barra lateral mostra a versão da extensão que você tem instalada.
+
+## Buscar nas opções
+
+A caixa no topo da página busca em todas as abas ao mesmo tempo.
+
+- Clique na caixa, ou pressione **Ctrl+K** (**⌘K** no Mac), e digite parte do nome de uma opção.
+- Só as opções cujo nome corresponde continuam visíveis, de todas as abas. Se nada corresponder, a página diz
+  **Nenhuma opção corresponde à sua busca.**
+- Pressione **Esc** ou clique no **×** da caixa para limpar a busca. Você volta para a aba em que estava.
+
+A busca olha os nomes das opções e os títulos dos cartões. Ela não busca nas descrições mais longas.
+
+## Tema claro e escuro
+
+O botão de lua ou sol no canto superior direito alterna a página de opções entre uma aparência clara e uma escura. Sua
+escolha é guardada na hora; você não precisa clicar em Salvar. Até você escolher, a página segue a skin que você usa no
+jogo: escura se a skin do seu jogo for escura, clara caso contrário.
+
+## Salvar suas alterações
+
+<Steps>
+
+1. Altere qualquer opção. Uma barra aparece na parte de baixo da página com a mensagem **Você tem alterações não salvas.**
+2. Clique em **Salvar** nessa barra.
+3. Uma pequena mensagem **Opções salvas.** aparece e a barra some.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the save bar at the bottom of the page, then the "Options saved." message. */}
+
+- Salvar guarda todas as opções de todas as abas de uma vez.
+- A maioria das funcionalidades passa a usar as novas configurações na próxima vez que você abrir ou recarregar uma página
+  do jogo. Algumas, como os pop-ups, mudam na hora nas páginas que já estão abertas.
+- Se você tentar sair da página com alterações não salvas, o navegador pede que você confirme.
+
+<Aside type="caution">
+Algumas coisas são salvas na hora, sem o botão Salvar: o tema e os ícones de incluir/excluir que você clica nas páginas
+do jogo para [Ligar para Todos os Amigos](../call-all-friends/) e [Interação em Massa](../mass-interact/). Todo o resto
+desta página precisa de **Salvar**.
+</Aside>

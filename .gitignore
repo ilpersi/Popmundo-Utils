@@ -29,5 +29,10 @@ wrangler.local.toml
 .dev.vars
 node_modules/
 
+# Documentation site (website/): dependencies, build output and Astro cache
+website/node_modules/
+website/dist/
+website/.astro/
+
 # Throwaway probe scripts used while developing (never committed)
 probes/

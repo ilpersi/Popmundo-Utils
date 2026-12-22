@@ -1,0 +1,56 @@
+---
+title: Her zaman açık
+description: Uzantı kurulur kurulmaz çalışan ve seçeneği olmayan özellikler.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Bu özelliklerin seçenekler sayfasında bir seçeneği yoktur: her zaman açıktırlar.
+
+## Open Houses
+
+Şehir sayfalarında, baktığınız şehrin bilinen açık evleri (open house) varsa, sol kenar çubuğunda **Open Houses** adlı
+bir menü belirir. Menü bunları alfabetik sırayla listeler; o mekanı açmak için bir ada tıklayın.
+
+Açık evler listesi, oyuncuların oyun forumunda paylaştığı listelerden uzantının içine yerleştirilmiştir ve yalnızca
+uzantının yeni sürümleriyle değişir. Bilinen açık evi olmayan şehirlerde menü görünmez.
+
+{/* PHASE 2 IMAGE: the Open Houses menu in the sidebar of a City page. */}
+
+## Jam Yardımcısı
+
+Grubunuzun **Repertuvar** sayfasında, oyunun düğmelerinin yanında bir **Check not 100% Jammed** düğmesi belirir.
+Henüz tam olarak jam yapılmamış her şarkıyı işaretlemek ve diğerlerinin işaretini kaldırmak için ona tıklayın; böylece
+listeyi elle gözden geçirmeden hepsiyle jam yapabilirsiniz.
+
+Düğme yalnızca üyesi olduğunuz bir grubun Repertuvar sayfasında görünür.
+
+{/* PHASE 2 IMAGE: the Repertoire page with the Check not 100% Jammed button and the songs ticked. */}
+
+## Eşya zamanlayıcı araçları
+
+Pek çok eşya ancak belirli bir süre sonra yeniden kullanılabilir. Birini çok erken kullandığınızda oyun size ne kadar
+beklemeniz gerektiğini söyler. Popmundo Utils bu mesajı okur ve eşyanın ne zaman hazır olacağını hatırlar.
+
+- Bir **eşyanın ayrıntılar sayfasında**, oyunun kullanma düğmesinin yanında, adının sonunda **ve Zamanlayıcı** bulunan
+  ikinci bir düğme vardır. Bu düğme eşyayı kullanır, ardından oyunun size bekleme süresini söylemesini sağlar; böylece
+  uzantı bu süreyi hatırlayabilir.
+- **Eşyalar** sayfanızda, bir eşyanın kullanma simgesinin yanındaki ⚡ simgesi de aynı şeyi yapar.
+- Eşyalar sayfanızdan bir eşyayı oyunun kendi kullanma simgesiyle kullandığınızda da oyunun gösterdiği bekleme süresi
+  hatırlanır.
+- **Eşyalar** sayfanızda, zamanlayıcısı olan eşyalar beklemeniz gerekirken ⏳ simgesi, eşya hazır olduğunda ise ⏰
+  simgesi alır. Tarihi ve saati görmek için simgenin üzerine gelin.
+
+Süre dolduğunda karakterinizin ana sayfası da eşyanın hazır olduğunu size bildirir. Bu bildirimleri
+[Hatırlatıcılar](../reminders/) sekmesindeki **Eşya zamanlayıcı bildirimlerini göster** ile kapatabilirsiniz, ancak bu
+sayfadaki araçlar açık kalır.
+
+<Steps>
+
+1. Kullanmak istediğiniz bir eşyanın ayrıntılar sayfasını ya da Eşyalar sayfanızı açın.
+2. Eşyayı **ve Zamanlayıcı** düğmesiyle ya da ⚡ simgesiyle kullanın.
+3. Daha sonra Eşyalar sayfanızdaki ⏳ / ⏰ simgelerine bakın ya da karakterinizin ana sayfasındaki bildirimi bekleyin.
+
+</Steps>
+
+{/* PHASE 2 IMAGE: the & Timer button on an item details page, and the ⚡ and ⏳/⏰ icons on the Items page. */}
