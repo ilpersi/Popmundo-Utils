@@ -1,0 +1,44 @@
+{
+  "relations": {
+    "kicker": {
+      "en": "Your Relations page",
+      "pt_BR": "Sua página de Relacionamentos",
+      "tr": "İlişkiler sayfanız"
+    },
+    "title": "{msg:navCallAllFriends}",
+    "steps": [
+      {
+        "target": "icons",
+        "badgeSide": "left",
+        "text": {
+          "en": "✅ the friend will be called. Click it to leave this friend out.",
+          "pt_BR": "✅ o amigo vai receber a ligação. Clique nele para deixar esse amigo de fora.",
+          "tr": "✅ arkadaş aranacak. Bu arkadaşı dışarıda bırakmak için tıklayın."
+        }
+      },
+      {
+        "target": "excluded",
+        "badgeSide": "left",
+        "text": {
+          "en": "🚫 the friend is left out. Click it to call them again.",
+          "pt_BR": "🚫 o amigo está de fora. Clique nele para voltar a ligar para ele.",
+          "tr": "🚫 arkadaş dışarıda bırakıldı. Onu yeniden aramak için tıklayın."
+        }
+      },
+      {
+        "target": "button",
+        "badgeSide": "left",
+        "text": {
+          "en": "Click {msg:cafButton}.",
+          "pt_BR": "Clique em {msg:cafButton}.",
+          "tr": "{msg:cafButton}'ya tıklayın."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Your click is saved at once.",
+      "pt_BR": "Seu clique é salvo na hora.",
+      "tr": "Tıklamanız hemen kaydedilir."
+    }
+  }
+}

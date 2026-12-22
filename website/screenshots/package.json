@@ -1,0 +1,16 @@
+{
+  "name": "docs-screenshots",
+  "version": "1.0.0",
+  "description": "Screenshots and annotated infographics for the Popmundo Utils docs",
+  "scripts": {
+    "login": "node login.mjs",
+    "capture": "node capture.mjs",
+    "annotate": "node annotate.mjs",
+    "shot": "node shot.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.66.1"
+  },
+  "private": true
+}

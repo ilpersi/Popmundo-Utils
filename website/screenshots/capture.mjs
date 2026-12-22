@@ -1,0 +1,88 @@
+// Capture raw screenshots of one feature, with the real extension loaded, and record the
+// positions of the elements the infographic points at.
+//
+//   node capture.mjs <feature> [--lang en|pt_BR|tr|all] [--shot <name>]   mock page (fixtures/)
+//   node capture.mjs <feature> --live [--lang ...]                         real game
+//
+// Live mode reads the character id and server from the environment (never from a file in git):
+//   POPMUNDO_CHAR_ID=<id> POPMUNDO_HOST=<host> node capture.mjs <feature> --live
+// (--char <id> and --host <host> work too). It uses the session saved by `npm run login`.
+// --no-anonymize keeps real character names: only for checking, never for images you publish.
+//
+// Output: out/<feature>/<lang>/<shot>.raw.png and <shot>.boxes.json
+import path from 'path';
+import fs from 'fs';
+import { HERE, OUT, LANGS, parseArgs, langsFromArgs } from './lib/config.mjs';
+import { launch, hideDebugPanel, anonymizeCharacters } from './lib/browser.mjs';
+import { relativeTo } from './lib/measure.mjs';
+import { withGameLanguage } from './lib/game-language.mjs';
+
+const { flag, opt, positional } = parseArgs();
+const feature = positional[0];
+if (!feature || !fs.existsSync(path.join(HERE, 'features', `${feature}.mjs`))) {
+  const all = fs.readdirSync(path.join(HERE, 'features')).map(f => f.replace(/\.mjs$/, ''));
+  console.error(`Usage: node capture.mjs <feature> [--live] [--lang ...]\nFeatures: ${all.join(', ')}`);
+  process.exit(1);
+}
+const live = flag('live');
+const langs = langsFromArgs(opt);
+const { default: mod } = await import(`./features/${feature}.mjs`);
+const shots = Object.entries(mod.shots).filter(([name]) => !opt('shot') || name === opt('shot'));
+
+let ctxInfo;
+if (live) {
+  const charId = opt('char', process.env.POPMUNDO_CHAR_ID);
+  const host = opt('host', process.env.POPMUNDO_HOST ?? 'www.popmundo.com');
+  if (!/^\d+$/.test(charId ?? '')) { console.error('Live mode needs POPMUNDO_CHAR_ID (or --char <id>)'); process.exit(1); }
+  if (!/^[a-z0-9.-]+\.popmundo\.com$/.test(host)) { console.error(`Not a Popmundo host: ${host}`); process.exit(1); }
+  ctxInfo = { charId, host };
+}
+
+async function captureLang(lang) {
+  const { page, close } = await launch({ lang, live });
+  const restores = [];
+  const onRestore = fn => restores.unshift(fn); // undo in reverse order
+  try {
+    for (const [name, shot] of shots) {
+      const info = live ? ctxInfo : { charId: shot.mock?.charId ?? '1234', host: 'www.popmundo.com' };
+      const url = shot.url(info);
+      if (!live) {
+        if (!shot.mock?.fixture) { console.log(`  ${lang}/${name}: no mock fixture, skipped`); continue; }
+        const body = fs.readFileSync(path.join(HERE, 'fixtures', shot.mock.fixture), 'utf8');
+        await page.context().unrouteAll();
+        await page.context().route('https://*.popmundo.com/**', r =>
+          r.request().url() === url ? r.fulfill({ contentType: 'text/html', body }) : r.fulfill({ status: 204, body: '' }));
+      }
+      await page.goto(url);
+      try { await page.waitForSelector(shot.ready, { timeout: 20000 }); }
+      catch { throw new Error(`${lang}/${name}: ${shot.notReady ?? 'the extension did not show up'}`); }
+      await hideDebugPanel(page);
+
+      const state = await shot.prepare?.({ page, live, lang, opt, flag, onRestore }) ?? {};
+      if (live && !flag('no-anonymize')) await anonymizeCharacters(page);
+      await page.evaluate(() => scrollTo(0, 0));
+      const { clip, targets } = await shot.measure({ page, live, lang }, state);
+
+      const dir = path.join(OUT, feature, lang);
+      fs.mkdirSync(dir, { recursive: true });
+      await page.screenshot({ path: path.join(dir, `${name}.raw.png`), fullPage: true, clip });
+      fs.writeFileSync(path.join(dir, `${name}.boxes.json`),
+        JSON.stringify({ meta: { width: clip.width, height: clip.height, live, lang }, targets: relativeTo(clip, targets) }, null, 2));
+      console.log(`  ${lang}/${name}: ${clip.width}x${clip.height}`);
+
+      // Undo any change made only for the picture before the next shot.
+      while (restores.length) await restores.shift()().catch(e => console.error('  restore failed:', e.message));
+    }
+  } finally {
+    while (restores.length) await restores.shift()().catch(e => console.error('  restore failed:', e.message));
+    await close();
+  }
+}
+
+console.log(`${live ? 'Live' : 'Mock'} capture: ${feature} [${langs.join(', ')}]`);
+if (live) {
+  // Switches the game's language for each docs language and always puts the original back.
+  await withGameLanguage(ctxInfo, langs, captureLang);
+} else {
+  for (const lang of langs) await captureLang(lang);
+}
