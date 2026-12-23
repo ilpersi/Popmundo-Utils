@@ -1,0 +1,67 @@
+{
+  "relations": {
+    "kicker": {
+      "en": "Your Relations page",
+      "pt_BR": "Sua página de Relacionamentos",
+      "tr": "İlişkiler sayfanız"
+    },
+    "title": "{msg:navCallAllFriends}",
+    "steps": [
+      {
+        "target": "icons",
+        "text": {
+          "en": "✅ the friend will be called. Click it to leave this friend out.",
+          "pt_BR": "✅ o amigo vai receber a ligação. Clique nele para deixar esse amigo de fora.",
+          "tr": "✅ arkadaş aranacak. Bu arkadaşı dışarıda bırakmak için tıklayın."
+        }
+      },
+      {
+        "target": "excluded",
+        "text": {
+          "en": "🚫 the friend is left out. Click it to call them again.",
+          "pt_BR": "🚫 o amigo está de fora. Clique nele para voltar a ligar para ele.",
+          "tr": "🚫 arkadaş dışarıda bırakıldı. Onu yeniden aramak için tıklayın."
+        }
+      },
+      {
+        "target": "button",
+        "text": {
+          "en": "Click {msg:cafButton}.",
+          "pt_BR": "Clique em {msg:cafButton}.",
+          "tr": "{msg:cafButton}'ya tıklayın."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Your click is saved at once.",
+      "pt_BR": "Seu clique é salvo na hora.",
+      "tr": "Tıklamanız hemen kaydedilir."
+    }
+  },
+  "run": {
+    "kicker": {
+      "en": "Your Relations page",
+      "pt_BR": "Sua página de Relacionamentos",
+      "tr": "İlişkiler sayfanız"
+    },
+    "title": "{msg:navCallAllFriends}",
+    "steps": [
+      {
+        "target": "during",
+        "text": {
+          "en": "Keep the page open. The status line first says which friend is being checked, then which friend is being called.",
+          "pt_BR": "Mantenha a página aberta. A linha de status primeiro diz qual amigo está sendo verificado, depois para qual amigo está ligando.",
+          "tr": "Sayfayı açık tutun. Durum satırı önce hangi arkadaşın kontrol edildiğini, sonra hangi arkadaşın arandığını söyler."
+        }
+      },
+      {
+        "target": "end",
+        "text": {
+          "en": "At the end it says how many friends were called.",
+          "pt_BR": "No final, ela diz para quantos amigos foram feitas ligações.",
+          "tr": "Sonunda kaç arkadaşın arandığını söyler."
+        }
+      }
+    ]
+  }
+}

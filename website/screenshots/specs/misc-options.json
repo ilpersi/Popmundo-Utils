@@ -1,0 +1,172 @@
+{
+  "tab": {
+    "kicker": {
+      "en": "Options page",
+      "pt_BR": "Página de opções",
+      "tr": "Seçenekler sayfası"
+    },
+    "title": "{msg:navMiscOptions}",
+    "steps": [
+      {
+        "target": "achievements",
+        "text": {
+          "en": "{msg:optMiscAchievementTrackerEnable} adds the achievements you do not have yet to the Achievements page.",
+          "pt_BR": "{msg:optMiscAchievementTrackerEnable} adiciona à página de Conquistas as conquistas que você ainda não tem.",
+          "tr": "{msg:optMiscAchievementTrackerEnable}, henüz sahip olmadığınız başarımları Başarımlar sayfasına ekler."
+        }
+      },
+      {
+        "target": "display",
+        "text": {
+          "en": "Display: progress bar percentages, score colours, searchable tables and lists.",
+          "pt_BR": "Exibição: porcentagens nas barras de progresso, cores das pontuações, tabelas e listas pesquisáveis.",
+          "tr": "Görünüm: ilerleme çubuğu yüzdeleri, puan renkleri, aranabilir tablolar ve listeler."
+        }
+      },
+      {
+        "target": "sender",
+        "text": {
+          "en": "{msg:optMiscMassItemSenderEnabled}: offer several items to a character at once.",
+          "pt_BR": "{msg:optMiscMassItemSenderEnabled}: ofereça vários itens a um personagem de uma vez.",
+          "tr": "{msg:optMiscMassItemSenderEnabled}: bir karaktere aynı anda birkaç eşya teklif edin."
+        }
+      },
+      {
+        "target": "shopping",
+        "text": {
+          "en": "{msg:optMiscItemCategorySearcherEnable}: find in which shop category an item is sold.",
+          "pt_BR": "{msg:optMiscItemCategorySearcherEnable}: descubra em qual categoria de loja um item é vendido.",
+          "tr": "{msg:optMiscItemCategorySearcherEnable}: bir eşyanın hangi mağaza kategorisinde satıldığını bulun."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Each group on the tab has its own section on this page.",
+      "pt_BR": "Cada grupo da aba tem sua própria seção nesta página.",
+      "tr": "Sekmedeki her grubun bu sayfada kendi bölümü vardır."
+    }
+  },
+  "achievements": {
+    "kicker": {
+      "en": "Achievements page",
+      "pt_BR": "Página de Conquistas",
+      "tr": "Başarımlar sayfası"
+    },
+    "title": {
+      "en": "Missing achievements",
+      "pt_BR": "Conquistas faltantes",
+      "tr": "Eksik başarımlar"
+    },
+    "steps": [
+      {
+        "target": "title",
+        "text": {
+          "en": "Click the title to open or close the box. It shows how many achievements are missing.",
+          "pt_BR": "Clique no título para abrir ou fechar a caixa. Ele mostra quantas conquistas faltam.",
+          "tr": "Kutuyu açmak ya da kapatmak için başlığa tıklayın. Başlık kaç başarımın eksik olduğunu gösterir."
+        }
+      },
+      {
+        "target": "filters",
+        "badgeSide": "right",
+        "text": {
+          "en": "Choose which kinds are listed. Passive achievements are hidden until you tick them.",
+          "pt_BR": "Escolha quais tipos são listados. As conquistas passivas ficam escondidas até você marcá-las.",
+          "tr": "Hangi türlerin listeleneceğini seçin. Pasif başarımlar, siz işaretleyene kadar gizlidir."
+        }
+      },
+      {
+        "target": "list",
+        "badgeSide": "left",
+        "text": {
+          "en": "Each missing achievement with its icon, its name and its points.",
+          "pt_BR": "Cada conquista faltante com o ícone, o nome e os pontos.",
+          "tr": "Her eksik başarım simgesi, adı ve puanıyla."
+        }
+      }
+    ],
+    "tip": {
+      "en": "An achievement you can no longer get, because you already have its opposite, is crossed out.",
+      "pt_BR": "Uma conquista que você não pode mais conseguir, porque já tem a oposta, aparece riscada.",
+      "tr": "Zıttına zaten sahip olduğunuz için artık alamayacağınız bir başarımın üzeri çizilir."
+    }
+  },
+  "searcher": {
+    "kicker": {
+      "en": "Shopping Assistant page",
+      "pt_BR": "Página do Assistente de Compras",
+      "tr": "Alışveriş Asistanı sayfası"
+    },
+    "title": "{msg:itemCategorySearcherTitle}",
+    "steps": [
+      {
+        "target": "search",
+        "badgeSide": "right",
+        "text": {
+          "en": "Type at least two letters of the item name. The results appear as you type.",
+          "pt_BR": "Digite pelo menos duas letras do nome do item. Os resultados aparecem enquanto você digita.",
+          "tr": "Eşya adının en az iki harfini yazın. Sonuçlar siz yazarken görünür."
+        }
+      },
+      {
+        "target": "results",
+        "badgeSide": "left",
+        "text": {
+          "en": "Each result shows the shop category the item is sold in.",
+          "pt_BR": "Cada resultado mostra a categoria de loja em que o item é vendido.",
+          "tr": "Her sonuç, eşyanın satıldığı mağaza kategorisini gösterir."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Click a result: the extension selects its category and item type in the game's search form for you.",
+      "pt_BR": "Clique em um resultado: a extensão seleciona a categoria e o tipo de item dele no formulário de busca do jogo para você.",
+      "tr": "Bir sonuca tıklayın: uzantı, oyunun arama formunda onun kategorisini ve eşya türünü sizin için seçer."
+    }
+  },
+  "offer": {
+    "kicker": {
+      "en": "The Offer item page of another character",
+      "pt_BR": "A página Oferecer item de outro personagem",
+      "tr": "Başka bir karakterin Eşya teklif et sayfası"
+    },
+    "title": {
+      "en": "Mass Item Sender",
+      "pt_BR": "Envio de Itens em Massa",
+      "tr": "Toplu Eşya Gönderici"
+    },
+    "steps": [
+      {
+        "target": "header",
+        "text": {
+          "en": "Click this box to open the list of your items.",
+          "pt_BR": "Clique nesta caixa para abrir a lista dos seus itens.",
+          "tr": "Eşyalarınızın listesini açmak için bu kutuya tıklayın."
+        },
+        "badgeSide": "left"
+      },
+      {
+        "target": "ticked",
+        "badgeSide": "right",
+        "text": {
+          "en": "Tick the items you want to offer. Items that are already in one of your open offers are greyed out.",
+          "pt_BR": "Marque os itens que você quer oferecer. Os itens que já estão em uma das suas ofertas abertas aparecem em cinza.",
+          "tr": "Teklif etmek istediğiniz eşyaları işaretleyin. Açık tekliflerinizden birinde zaten bulunan eşyalar gri görünür."
+        }
+      },
+      {
+        "target": "button",
+        "text": {
+          "en": "The game's Give button is replaced by {msg:misOfferMultiSubmit}. Click it.",
+          "pt_BR": "O botão de dar do jogo é trocado por {msg:misOfferMultiSubmit}. Clique nele.",
+          "tr": "Oyunun Ver düğmesinin yerini {msg:misOfferMultiSubmit} alır. Ona tıklayın."
+        }
+      }
+    ],
+    "tip": {
+      "en": "The items are offered one at a time. If the game refuses one, the sending stops there.",
+      "pt_BR": "Os itens são oferecidos um de cada vez. Se o jogo recusar um, o envio para ali.",
+      "tr": "Eşyalar teker teker teklif edilir. Oyun birini reddederse gönderim orada durur."
+    }
+  }
+}

@@ -835,6 +835,24 @@ class Utils {
     }
 
     /**
+     * Wait until the shared jQuery has loaded, then return it.
+     * jQuery comes from its own manifest entry, and Chrome does not promise to run separate
+     * entries in manifest order: a script from another entry can start before jQuery exists.
+     *
+     * @static
+     * @param {number} [timeout=10000] How long to wait, in milliseconds
+     * @return {Promise<Function>} jQuery, or rejects if it did not load in time
+     * @memberof Utils
+     */
+    static async waitForJQuery(timeout = 10000) {
+        for (let waited = 0; typeof jQuery === 'undefined'; waited += 50) {
+            if (waited >= timeout) throw new Error(`jQuery did not load within ${timeout} ms`);
+            await Utils.sleep(50);
+        }
+        return jQuery;
+    }
+
+    /**
      * Make an iterator returning elements from the iterable
      * cycle('ABCD') --> A B C D A B C D A B C D ...
      *

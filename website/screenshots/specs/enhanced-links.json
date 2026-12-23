@@ -1,0 +1,85 @@
+{
+  "tab": {
+    "kicker": {
+      "en": "Options page",
+      "pt_BR": "Página de opções",
+      "tr": "Seçenekler sayfası"
+    },
+    "title": "{msg:navEnhancedLinks}",
+    "steps": [
+      {
+        "target": "link",
+        "text": {
+          "en": "Click a link name to turn it on. A highlighted name means that link is on.",
+          "pt_BR": "Clique no nome de um link para ligá-lo. Um nome destacado significa que aquele link está ligado.",
+          "tr": "Açmak için bir bağlantı adına tıklayın. Vurgulanmış bir ad, o bağlantının açık olduğu anlamına gelir."
+        },
+        "badgeSide": "bottom"
+      },
+      {
+        "target": "icon",
+        "text": {
+          "en": "If you like, type a different icon in the small box next to the link name.",
+          "pt_BR": "Se quiser, digite outro ícone na pequena caixa ao lado do nome do link.",
+          "tr": "İsterseniz bağlantı adının yanındaki küçük kutuya farklı bir simge yazın."
+        },
+        "badgeSide": "top"
+      },
+      {
+        "target": "reset",
+        "text": {
+          "en": "{msg:optElResetIcons} puts every icon box back to its built-in icon.",
+          "pt_BR": "{msg:optElResetIcons} volta cada caixa de ícone para o ícone original.",
+          "tr": "{msg:optElResetIcons}, her simge kutusunu yerleşik simgesine geri döndürür."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Click {msg:optSaveButton}, then reload the game page. The icons appear next to the matching links.",
+      "pt_BR": "Clique em {msg:optSaveButton} e recarregue a página do jogo. Os ícones aparecem ao lado dos links correspondentes.",
+      "tr": "{msg:optSaveButton}'e tıklayın ve oyun sayfasını yeniden yükleyin. Simgeler, eşleşen bağlantıların yanında görünür."
+    }
+  },
+  "icons": {
+    "kicker": {
+      "en": "Your Character page",
+      "pt_BR": "Sua página de Personagem",
+      "tr": "Karakter sayfanız"
+    },
+    "title": "{msg:navEnhancedLinks}",
+    "steps": [
+      {
+        "target": "city",
+        "badgeSide": "bottom",
+        "text": {
+          "en": "After a city: ✈️ {msg:linkBookFlight}.",
+          "pt_BR": "Depois de uma cidade: ✈️ {msg:linkBookFlight}.",
+          "tr": "Bir şehirden sonra: ✈️ {msg:linkBookFlight}."
+        }
+      },
+      {
+        "target": "locale",
+        "badgeSide": "bottom",
+        "text": {
+          "en": "After a locale: 🧑‍🤝‍🧑 {msg:linkCharactersPresent} and 🚶 {msg:linkMoveToLocale}.",
+          "pt_BR": "Depois de um local: 🧑‍🤝‍🧑 {msg:linkCharactersPresent} e 🚶 {msg:linkMoveToLocale}.",
+          "tr": "Bir mekandan sonra: 🧑‍🤝‍🧑 {msg:linkCharactersPresent} ve 🚶 {msg:linkMoveToLocale}."
+        }
+      },
+      {
+        "target": "character",
+        "badgeSide": "right",
+        "text": {
+          "en": "After a character: 📱 {msg:linkCall} and ✉️ {msg:linkSendMessage}.",
+          "pt_BR": "Depois de um personagem: 📱 {msg:linkCall} e ✉️ {msg:linkSendMessage}.",
+          "tr": "Bir karakterden sonra: 📱 {msg:linkCall} ve ✉️ {msg:linkSendMessage}."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Turn each icon on or off on the {msg:navEnhancedLinks} tab of the options page.",
+      "pt_BR": "Ligue ou desligue cada ícone na aba {msg:navEnhancedLinks} da página de opções.",
+      "tr": "Her simgeyi seçenekler sayfasının {msg:navEnhancedLinks} sekmesinde açın ya da kapatın."
+    }
+  }
+}

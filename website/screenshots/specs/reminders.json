@@ -1,0 +1,80 @@
+{
+  "add": {
+    "kicker": {
+      "en": "Options page",
+      "pt_BR": "Página de opções",
+      "tr": "Seçenekler sayfası"
+    },
+    "title": "{msg:optRemAddModalTitle}",
+    "steps": [
+      {
+        "target": "type",
+        "text": {
+          "en": "Choose when it shows: on a day of the Popmundo year, or every week on a weekday.",
+          "pt_BR": "Escolha quando ele aparece: em um dia do ano do Popmundo, ou toda semana em um dia da semana.",
+          "tr": "Ne zaman görüneceğini seçin: Popmundo yılının bir gününde ya da her hafta bir gün."
+        },
+        "badgeSide": "right"
+      },
+      {
+        "target": "game",
+        "text": {
+          "en": "Show it in Popmundo, in The Great Heist, or in both.",
+          "pt_BR": "Mostre-o no Popmundo, no The Great Heist ou em ambos.",
+          "tr": "Popmundo'da, The Great Heist'te ya da her ikisinde gösterin."
+        },
+        "badgeSide": "right"
+      },
+      {
+        "target": "text",
+        "text": {
+          "en": "The message to show. Tags such as [year] and [yearday] add game values.",
+          "pt_BR": "A mensagem a mostrar. Tags como [year] e [yearday] acrescentam valores do jogo.",
+          "tr": "Gösterilecek mesaj. [year] ve [yearday] gibi etiketler oyun değerleri ekler."
+        },
+        "badgeSide": "top"
+      },
+      {
+        "target": "add",
+        "text": {
+          "en": "Click {msg:optRemSaveButton} to close the window.",
+          "pt_BR": "Clique em {msg:optRemSaveButton} para fechar a janela.",
+          "tr": "Pencereyi kapatmak için {msg:optRemSaveButton}'ye tıklayın."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Then click {msg:optSaveButton} on the options page. Reminders are only stored when you save.",
+      "pt_BR": "Depois clique em {msg:optSaveButton} na página de opções. Os lembretes só são guardados quando você salva.",
+      "tr": "Ardından seçenekler sayfasında {msg:optSaveButton}'e tıklayın. Hatırlatıcılar yalnızca kaydettiğinizde saklanır."
+    }
+  },
+  "notification": {
+    "kicker": {
+      "en": "Your Character page",
+      "pt_BR": "Sua página de Personagem",
+      "tr": "Karakter sayfanız"
+    },
+    "title": "{msg:navReminders}",
+    "steps": [
+      {
+        "target": "reminder",
+        "badgeSide": "left",
+        "text": {
+          "en": "A reminder: today's date, your text, and {msg:remDismissLink} to hide it until next time.",
+          "pt_BR": "Um lembrete: a data de hoje, o seu texto e {msg:remDismissLink} para escondê-lo até a próxima vez.",
+          "tr": "Bir hatırlatıcı: bugünün tarihi, metniniz ve bir sonraki zamana kadar gizlemek için {msg:remDismissLink}."
+        }
+      },
+      {
+        "target": "ready",
+        "badgeSide": "left",
+        "text": {
+          "en": "An item you used is ready again. {msg:remUseLink} opens the item.",
+          "pt_BR": "Um item que você usou está pronto de novo. {msg:remUseLink} abre o item.",
+          "tr": "Kullandığınız bir eşya yeniden hazır. {msg:remUseLink} eşyayı açar."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "page": {
+    "kicker": {
+      "en": "Your band's TV Appearances page",
+      "pt_BR": "Página de Aparições na TV da sua banda",
+      "tr": "Grubunuzun TV Programları sayfası"
+    },
+    "title": "{msg:navTvAppearances}",
+    "steps": [
+      {
+        "target": "summary",
+        "badgeSide": "right",
+        "text": {
+          "en": "A summary of all the invitations.",
+          "pt_BR": "Um resumo de todos os convites.",
+          "tr": "Tüm davetlerin özeti."
+        }
+      },
+      {
+        "target": "clash",
+        "badgeSide": "left",
+        "text": {
+          "en": "{msg:tvBadgeClash}: it does not fit. The reason is shown below the bar.",
+          "pt_BR": "{msg:tvBadgeClash}: não cabe. O motivo aparece abaixo da barra.",
+          "tr": "{msg:tvBadgeClash}: uymuyor. Neden, çubuğun altında gösterilir."
+        },
+        "langs": [
+          "en",
+          "tr"
+        ]
+      },
+      {
+        "target": "fits",
+        "badgeSide": "left",
+        "text": {
+          "en": "{msg:tvBadgeFits}: the band is in the station's city and free for the whole slot.",
+          "pt_BR": "{msg:tvBadgeFits}: a banda está na cidade da emissora e livre durante todo o horário.",
+          "tr": "{msg:tvBadgeFits}: grup kanalın şehrinde ve tüm zaman dilimi boyunca boş."
+        },
+        "langs": [
+          "en",
+          "tr"
+        ]
+      },
+      {
+        "target": "unknown",
+        "badgeSide": "left",
+        "langs": [
+          "pt_BR"
+        ],
+        "text": {
+          "en": "{msg:tvBadgeUnknown}: with the game in Portuguese, invitations do not show the TV station, so they cannot be checked.",
+          "pt_BR": "{msg:tvBadgeUnknown}: com o jogo em português, os convites não mostram a emissora, então não podem ser verificados.",
+          "tr": "{msg:tvBadgeUnknown}: oyun Portekizce olduğunda davetlerde TV kanalı görünmez, bu yüzden kontrol edilemezler."
+        }
+      },
+      {
+        "target": "legend",
+        "badgeSide": "top",
+        "text": {
+          "en": "The colours of the timeline bar.",
+          "pt_BR": "As cores da barra da linha do tempo.",
+          "tr": "Zaman çizelgesi çubuğunun renkleri."
+        }
+      },
+      {
+        "target": "tight",
+        "badgeSide": "left",
+        "text": {
+          "en": "{msg:tvBadgeTight}: it fits, but there is little free time before or after the slot.",
+          "pt_BR": "{msg:tvBadgeTight}: cabe, mas há pouco tempo livre antes ou depois do horário.",
+          "tr": "{msg:tvBadgeTight}: uyuyor, ancak zaman diliminden önce ya da sonra az boş zaman var."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Scheduled appearances are checked too.",
+      "pt_BR": "As aparições agendadas também são verificadas.",
+      "tr": "Planlanmış programlar da kontrol edilir."
+    }
+  },
+  "layouts": {
+    "kicker": {
+      "en": "Options page: Layout",
+      "pt_BR": "Página de opções: Layout",
+      "tr": "Seçenekler sayfası: Düzen"
+    },
+    "title": {
+      "en": "The three layouts",
+      "pt_BR": "Os três layouts",
+      "tr": "Üç düzen"
+    },
+    "steps": [
+      {
+        "target": "timeline",
+        "badgeSide": "right",
+        "text": {
+          "en": "{msg:optTvLayoutTimeline}: a bar of the day, with where the band is, its commitments and the TV slot.",
+          "pt_BR": "{msg:optTvLayoutTimeline}: uma barra do dia, com onde a banda está, os compromissos dela e o horário da TV.",
+          "tr": "{msg:optTvLayoutTimeline}: grubun nerede olduğunu, etkinliklerini ve TV zaman dilimini gösteren bir gün çubuğu."
+        }
+      },
+      {
+        "target": "inline",
+        "badgeSide": "right",
+        "text": {
+          "en": "{msg:optTvLayoutInline}: the commitments right before and after the slot, with the free or overlapping hours.",
+          "pt_BR": "{msg:optTvLayoutInline}: os compromissos logo antes e logo depois do horário, com as horas livres ou sobrepostas.",
+          "tr": "{msg:optTvLayoutInline}: zaman diliminden hemen önceki ve sonraki etkinlikler, boş ya da çakışan saatlerle."
+        }
+      },
+      {
+        "target": "badge",
+        "badgeSide": "right",
+        "text": {
+          "en": "{msg:optTvLayoutBadge}: only a label under the date. Point at it to see the band's agenda.",
+          "pt_BR": "{msg:optTvLayoutBadge}: só um rótulo abaixo da data. Aponte para ele para ver a agenda da banda.",
+          "tr": "{msg:optTvLayoutBadge}: tarihin altında yalnızca bir etiket. Grubun ajandasını görmek için üzerine gelin."
+        }
+      }
+    ]
+  }
+}

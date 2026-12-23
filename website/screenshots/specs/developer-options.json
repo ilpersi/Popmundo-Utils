@@ -1,0 +1,44 @@
+{
+  "tab": {
+    "kicker": {
+      "en": "Options page",
+      "pt_BR": "Página de opções",
+      "tr": "Seçenekler sayfası"
+    },
+    "title": "{msg:navDeveloper}",
+    "steps": [
+      {
+        "target": "loglevel",
+        "text": {
+          "en": "{msg:optDevLogLevel}: {msg:optDevLogLevelError} writes errors only. {msg:optDevLogLevelDebug} writes everything and shows the debug panel.",
+          "pt_BR": "{msg:optDevLogLevel}: {msg:optDevLogLevelError} escreve só os erros. {msg:optDevLogLevelDebug} escreve tudo e mostra o painel de depuração.",
+          "tr": "{msg:optDevLogLevel}: {msg:optDevLogLevelError} yalnızca hataları yazar. {msg:optDevLogLevelDebug} her şeyi yazar ve hata ayıklama panelini gösterir."
+        },
+        "badgeSide": "right"
+      },
+      {
+        "target": "tools",
+        "text": {
+          "en": "The database builders, for the people who maintain the extension. All of them are off by default.",
+          "pt_BR": "Os construtores de banco de dados, para as pessoas que mantêm a extensão. Todos vêm desligados.",
+          "tr": "Veritabanı oluşturucular, uzantının bakımını yapan kişiler içindir. Hepsi varsayılan olarak kapalıdır."
+        },
+        "badgeSide": "right"
+      },
+      {
+        "target": "export",
+        "text": {
+          "en": "{msg:optDevExportInteractionNames} downloads a local file. Nothing is sent.",
+          "pt_BR": "{msg:optDevExportInteractionNames} baixa um arquivo local. Nada é enviado.",
+          "tr": "{msg:optDevExportInteractionNames} yerel bir dosya indirir. Hiçbir şey gönderilmez."
+        },
+        "badgeSide": "right"
+      }
+    ],
+    "tip": {
+      "en": "Like the other tabs, its options are stored only when you click {msg:optSaveButton}.",
+      "pt_BR": "Como nas outras abas, as opções dela só são guardadas quando você clica em {msg:optSaveButton}.",
+      "tr": "Diğer sekmelerde olduğu gibi, seçenekleri yalnızca {msg:optSaveButton}'e tıkladığınızda saklanır."
+    }
+  }
+}

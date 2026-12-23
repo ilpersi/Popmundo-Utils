@@ -1,0 +1,79 @@
+{
+  "box": {
+    "kicker": {
+      "en": "Your Items page",
+      "pt_BR": "Sua página de Itens",
+      "tr": "Eşyalar sayfanız"
+    },
+    "title": "{msg:ggfTitle}",
+    "steps": [
+      {
+        "target": "counter",
+        "text": {
+          "en": "The total number of autographs you have collected with this tool.",
+          "pt_BR": "O número total de autógrafos que você coletou com esta ferramenta.",
+          "tr": "Bu araçla topladığınız toplam imza sayısı."
+        },
+        "badgeSide": "left"
+      },
+      {
+        "target": "clear",
+        "text": {
+          "en": "{msg:ggfClearBlockedChars} lets the collector try again the characters it gave up on.",
+          "pt_BR": "{msg:ggfClearBlockedChars} deixa o coletor tentar de novo os personagens que ele deixou de lado.",
+          "tr": "{msg:ggfClearBlockedChars}, toplayıcının vazgeçtiği karakterleri yeniden denemesini sağlar."
+        }
+      },
+      {
+        "target": "start",
+        "text": {
+          "en": "Click {msg:ggfStart}, then leave the page open.",
+          "pt_BR": "Clique em {msg:ggfStart} e deixe a página aberta.",
+          "tr": "{msg:ggfStart}'a tıklayın ve sayfayı açık bırakın."
+        }
+      },
+      {
+        "target": "log",
+        "badgeSide": "left",
+        "text": {
+          "en": "The log. It starts with how many books were found.",
+          "pt_BR": "O registro. Ele começa dizendo quantos livros foram encontrados.",
+          "tr": "Günlük. Kaç defter bulunduğunu söyleyerek başlar."
+        }
+      }
+    ]
+  },
+  "run": {
+    "kicker": {
+      "en": "Your Items page",
+      "pt_BR": "Sua página de Itens",
+      "tr": "Eşyalar sayfanız"
+    },
+    "title": "{msg:ggfTitle}",
+    "steps": [
+      {
+        "target": "waiting",
+        "text": {
+          "en": "While all your books are resting, the waiting line counts down to the next one.",
+          "pt_BR": "Enquanto todos os seus livros estão descansando, a linha de espera conta o tempo até o próximo.",
+          "tr": "Tüm defterleriniz dinlenirken bekleme satırı bir sonrakine kalan süreyi sayar."
+        },
+        "optional": true
+      },
+      {
+        "target": "log",
+        "badgeSide": "left",
+        "text": {
+          "en": "The log shows each character the collector visits and each autograph it gets.",
+          "pt_BR": "O registro mostra cada personagem que o coletor visita e cada autógrafo que ele consegue.",
+          "tr": "Günlük, toplayıcının ziyaret ettiği her karakteri ve aldığı her imzayı gösterir."
+        }
+      }
+    ],
+    "tip": {
+      "en": "To stop, leave the page or reload it.",
+      "pt_BR": "Para parar, saia da página ou recarregue-a.",
+      "tr": "Durdurmak için sayfadan ayrılın ya da sayfayı yeniden yükleyin."
+    }
+  }
+}

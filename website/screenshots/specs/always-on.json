@@ -1,0 +1,138 @@
+{
+  "open-houses": {
+    "kicker": {
+      "en": "City page",
+      "pt_BR": "Página de Cidade",
+      "tr": "Şehir sayfası"
+    },
+    "title": "Open Houses",
+    "steps": [
+      {
+        "target": "menu",
+        "badgeSide": "right",
+        "text": {
+          "en": "The Open Houses menu lists the known open houses of this city. Click a name to open that locale.",
+          "pt_BR": "O menu Open Houses lista as open houses conhecidas desta cidade. Clique em um nome para abrir aquele local.",
+          "tr": "Open Houses menüsü bu şehrin bilinen açık evlerini listeler. O mekanı açmak için bir ada tıklayın."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Cities with no known open house show no menu.",
+      "pt_BR": "Cidades sem nenhuma open house conhecida não mostram o menu.",
+      "tr": "Bilinen açık evi olmayan şehirlerde menü görünmez."
+    }
+  },
+  "jam": {
+    "kicker": {
+      "en": "Your band's Repertoire page",
+      "pt_BR": "Página de Repertório da sua banda",
+      "tr": "Grubunuzun Repertuvar sayfası"
+    },
+    "title": {
+      "en": "Jam Helper",
+      "pt_BR": "Ajudante de jam",
+      "tr": "Jam Yardımcısı"
+    },
+    "steps": [
+      {
+        "target": "button",
+        "text": {
+          "en": "Click Check not 100% Jammed.",
+          "pt_BR": "Clique em Check not 100% Jammed.",
+          "tr": "Check not 100% Jammed düğmesine tıklayın."
+        }
+      },
+      {
+        "target": "ticks",
+        "badgeSide": "left",
+        "text": {
+          "en": "Every song that is not yet fully jammed is ticked, and the others are unticked.",
+          "pt_BR": "Todas as músicas que ainda não estão totalmente ensaiadas na jam ficam marcadas, e as outras desmarcadas.",
+          "tr": "Henüz tam olarak jam yapılmamış her şarkı işaretlenir, diğerlerinin işareti kaldırılır."
+        }
+      }
+    ],
+    "tip": {
+      "en": "The button only appears on the Repertoire page of a band you are a member of.",
+      "pt_BR": "O botão só aparece na página de Repertório de uma banda da qual você é membro.",
+      "tr": "Düğme yalnızca üyesi olduğunuz bir grubun Repertuvar sayfasında görünür."
+    }
+  },
+  "item-details": {
+    "kicker": {
+      "en": "Item details page",
+      "pt_BR": "Página de detalhes do item",
+      "tr": "Eşya ayrıntılar sayfası"
+    },
+    "title": {
+      "en": "Item timer tools",
+      "pt_BR": "Ferramentas de cronômetro dos itens",
+      "tr": "Eşya zamanlayıcı araçları"
+    },
+    "steps": [
+      {
+        "target": "use",
+        "text": {
+          "en": "The game's use button.",
+          "pt_BR": "O botão de usar do jogo.",
+          "tr": "Oyunun kullanma düğmesi."
+        }
+      },
+      {
+        "target": "timer",
+        "text": {
+          "en": "The button ending in {msg:itTimerButtonSuffix} uses the item and remembers when it can be used again.",
+          "pt_BR": "O botão que termina com {msg:itTimerButtonSuffix} usa o item e lembra quando ele pode ser usado de novo.",
+          "tr": "Sonu {msg:itTimerButtonSuffix} ile biten düğme eşyayı kullanır ve ne zaman yeniden kullanılabileceğini hatırlar."
+        }
+      }
+    ]
+  },
+  "item-icons": {
+    "kicker": {
+      "en": "Your Items page",
+      "pt_BR": "Sua página de Itens",
+      "tr": "Eşyalar sayfanız"
+    },
+    "title": {
+      "en": "Item timer tools",
+      "pt_BR": "Ferramentas de cronômetro dos itens",
+      "tr": "Eşya zamanlayıcı araçları"
+    },
+    "steps": [
+      {
+        "target": "bolt",
+        "badgeSide": "top",
+        "text": {
+          "en": "⚡ uses the item and remembers the waiting time, like the {msg:itTimerButtonSuffix} button.",
+          "pt_BR": "⚡ usa o item e lembra o tempo de espera, como o botão {msg:itTimerButtonSuffix}.",
+          "tr": "⚡ eşyayı kullanır ve bekleme süresini hatırlar, {msg:itTimerButtonSuffix} düğmesi gibi."
+        }
+      },
+      {
+        "target": "waiting",
+        "badgeSide": "right",
+        "text": {
+          "en": "⏳ you must still wait.",
+          "pt_BR": "⏳ você ainda precisa esperar.",
+          "tr": "⏳ hâlâ beklemeniz gerekiyor."
+        }
+      },
+      {
+        "target": "ready",
+        "badgeSide": "right",
+        "text": {
+          "en": "⏰ the item is ready.",
+          "pt_BR": "⏰ o item está pronto.",
+          "tr": "⏰ eşya hazır."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Point at ⏳ or ⏰ to see the date and time.",
+      "pt_BR": "Aponte para ⏳ ou ⏰ para ver a data e a hora.",
+      "tr": "Tarihi ve saati görmek için ⏳ ya da ⏰ simgesinin üzerine gelin."
+    }
+  }
+}

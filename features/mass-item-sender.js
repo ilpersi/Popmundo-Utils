@@ -5,7 +5,7 @@
     // Module setup
     // =============================================================================
 
-    const JQ = jQuery.noConflict();
+    let JQ; // set at start-up, once the shared jQuery has loaded (see the end of this file)
     const fetcher = new TimedFetch();
     const notifications = new Notifications();
 
@@ -684,11 +684,20 @@
         setTimeout(tryInitOfferItemMultiSend, PROBE_RETRY_MS);
     }
 
-    JQ(document).ready(async function () {
+    async function init() {
         const { mass_item_sender: isEnabled = true } = await new Promise(resolve =>
             chrome.storage.sync.get({ mass_item_sender: true }, resolve)
         );
         if (!isEnabled) return;
         scheduleOfferItemProbe();
-    });
+    }
+
+    // jQuery comes from another manifest entry, which Chrome can run after this script:
+    // start once it has loaded.
+    Utils.waitForJQuery()
+        .then(jq => {
+            JQ = jq.noConflict();
+            JQ(document).ready(init);
+        })
+        .catch(e => Logger.error('Mass Item Sender:', e.message));
 }());

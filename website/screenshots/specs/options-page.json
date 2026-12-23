@@ -1,0 +1,53 @@
+{
+  "overview": {
+    "kicker": {
+      "en": "Options page",
+      "pt_BR": "Página de opções",
+      "tr": "Seçenekler sayfası"
+    },
+    "title": {
+      "en": "Using the options page",
+      "pt_BR": "Usando a página de opções",
+      "tr": "Seçenekler sayfasını kullanma"
+    },
+    "steps": [
+      {
+        "target": "tabs",
+        "text": {
+          "en": "One tab per group of features. The counter shows how many switches are on.",
+          "pt_BR": "Uma aba por grupo de funcionalidades. O contador mostra quantos interruptores estão ligados.",
+          "tr": "Her özellik grubu için bir sekme. Sayaç, kaç anahtarın açık olduğunu gösterir."
+        }
+      },
+      {
+        "target": "search",
+        "text": {
+          "en": "Search every tab at once. Press Ctrl+K (⌘K on a Mac).",
+          "pt_BR": "Busque em todas as abas ao mesmo tempo. Pressione Ctrl+K (⌘K no Mac).",
+          "tr": "Tüm sekmelerde aynı anda arayın. Ctrl+K (Mac'te ⌘K) tuşlarına basın."
+        }
+      },
+      {
+        "target": "theme",
+        "text": {
+          "en": "Switch between the light and the dark look.",
+          "pt_BR": "Alterne entre a aparência clara e a escura.",
+          "tr": "Açık ve koyu görünüm arasında geçiş yapın."
+        }
+      },
+      {
+        "target": "savebar",
+        "text": {
+          "en": "After a change, click {msg:optSaveButton}.",
+          "pt_BR": "Depois de uma alteração, clique em {msg:optSaveButton}.",
+          "tr": "Bir değişiklikten sonra {msg:optSaveButton}'e tıklayın."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Save stores all options of all tabs at once.",
+      "pt_BR": "Salvar guarda todas as opções de todas as abas de uma vez.",
+      "tr": "Kaydet, tüm sekmelerin tüm seçeneklerini aynı anda saklar."
+    }
+  }
+}
