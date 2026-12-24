@@ -1324,7 +1324,7 @@
         }
     },
     "miStatusInteracting": {
-        "message": "Interagindo com o amigo $INDEX$ de $TOTAL$ ($NAME$). Interação nº $INTERACTION$...",
+        "message": "Interagindo com o personagem $INDEX$ de $TOTAL$ ($NAME$). Interação nº $INTERACTION$...",
         "description": "Status while performing each interaction",
         "placeholders": {
             "index": {

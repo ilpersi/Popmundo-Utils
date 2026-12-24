@@ -1324,7 +1324,7 @@
         }
     },
     "miStatusInteracting": {
-        "message": "Arkadaşla etkileşime giriliyor: $INDEX$/$TOTAL$ ($NAME$). Etkileşim no. $INTERACTION$...",
+        "message": "Karakterle etkileşime giriliyor: $INDEX$/$TOTAL$ ($NAME$). Etkileşim no. $INTERACTION$...",
         "description": "Status while performing each interaction",
         "placeholders": {
             "index": {

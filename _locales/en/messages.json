@@ -1324,7 +1324,7 @@
         }
     },
     "miStatusInteracting": {
-        "message": "Interacting with friend $INDEX$ out of $TOTAL$ ($NAME$). Interaction # $INTERACTION$...",
+        "message": "Interacting with character $INDEX$ out of $TOTAL$ ($NAME$). Interaction # $INTERACTION$...",
         "description": "Status while performing each interaction",
         "placeholders": {
             "index": {
