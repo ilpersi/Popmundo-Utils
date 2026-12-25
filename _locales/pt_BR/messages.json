@@ -125,18 +125,6 @@
         "message": "Rolar a visualização até a última linha do registro.",
         "description": "Label for the autograph book scroll to last line option"
     },
-    "optGGFAutographBookName": {
-        "message": "Nome do item do livro de autógrafos",
-        "description": "Label for the autograph book item name field"
-    },
-    "optGGFAutographBookNameTooltip": {
-        "message": "O nome do item do livro de autógrafos no jogo, no seu idioma.",
-        "description": "Tooltip for the autograph book item name field"
-    },
-    "optGGFAutographBookNamePlaceholder": {
-        "message": "ex.: Livro de Autógrafos",
-        "description": "Placeholder for the autograph book item name field"
-    },
     "optGGFAutographLogMaxRows": {
         "message": "Máximo de linhas do registro",
         "description": "Log Max Rows label"
@@ -1394,28 +1382,24 @@
         "description": "Description paragraph for the autograph collection panel"
     },
     "ggfDisableHint": {
-        "message": "Para ocultar este painel, desative <strong>Ativar coleta de autógrafos</strong> na <a href=\"#\" id=\"ggf-options-hint-link\"><strong>página de Opções</strong></a>, na seção <strong>Opções Diversas</strong>.",
-        "description": "Hint shown in the panel telling the user how to disable the feature via Misc Options"
+        "message": "Para ocultar este painel, desative <strong>Ativar coleta de autógrafos</strong> na <a href=\"#\" id=\"ggf-options-hint-link\"><strong>página de Opções</strong></a>, na seção <strong>Coletor de Autógrafos</strong>.",
+        "description": "Hint shown in the panel telling the user how to disable the feature via the Autograph Collector options"
     },
     "ggfHowToUse": {
         "message": "Como usar?",
         "description": "Instructions heading for the autograph collection panel"
     },
     "ggfStep1": {
-        "message": "Configure o <strong>Nome do item do livro de autógrafos</strong> (no seu idioma) na <a href=\"#\" id=\"autograph-open-options-link\"><strong>página de Opções</strong></a>, na seção <strong>Opções Diversas</strong>. Ele deve corresponder ao nome do item como aparece no seu inventário.",
-        "description": "Step 1 instruction for autograph collection. Contains HTML. The link id must not be changed."
+        "message": "Verifique se você tem livros de autógrafos no inventário. Seu personagem deve estar em uma cidade (não viajando) e não pode estar ocupado (por exemplo, gravando, ensaiando, em um encontro etc.).",
+        "description": "Step 1 instruction for autograph collection"
     },
     "ggfStep2": {
-        "message": "Verifique se você tem livros de autógrafos no inventário. Seu personagem deve estar em uma cidade (não viajando) e não pode estar ocupado (por exemplo, gravando, ensaiando, em um encontro etc.).",
-        "description": "Step 2 instruction for autograph collection"
+        "message": "Clique em <strong>Iniciar</strong> para começar. O script vai encontrar pessoas famosas na cidade, e a mágica acontece.",
+        "description": "Step 2 instruction for autograph collection. Contains HTML."
     },
     "ggfStep3": {
-        "message": "Clique em <strong>Iniciar</strong> para começar. O script vai encontrar pessoas famosas na cidade, e a mágica acontece.",
-        "description": "Step 3 instruction for autograph collection. Contains HTML."
-    },
-    "ggfStep4": {
         "message": "Os <strong>personagens bloqueados</strong> são aqueles que não aceitaram o uso de itens. Eles são guardados apenas durante a sessão atual para não serem tentados repetidamente. Use <strong>Limpar personagens bloqueados</strong> para removê-los da lista e permitir que o script tente novamente na mesma sessão.",
-        "description": "Step 4 instruction for autograph collection. Contains HTML."
+        "description": "Step 3 instruction for autograph collection. Contains HTML."
     },
     "ggfClearBlockedChars": {
         "message": "Limpar personagens bloqueados",
@@ -1452,7 +1436,7 @@
         }
     },
     "ggfNoBooksFound": {
-        "message": "Nenhum livro de autógrafos encontrado. Verifique se o nome do item do livro de autógrafos está configurado na página de Opções.",
+        "message": "Nenhum livro de autógrafos encontrado no seu inventário.",
         "description": "Warning log when no autograph books are found in inventory"
     },
     "ggfNoBooks": {
@@ -3921,6 +3905,10 @@
         "message": "Ativar o Construtor do Banco de Dados de Formatos de Data",
         "description": "Label for the checkbox that shows the Date Formats Database Builder box in the language settings page"
     },
+    "optDevAutographBookDbBuilder": {
+        "message": "Ativar o Construtor do Banco de Dados de Nomes do Livro de Autógrafos",
+        "description": "Label for the checkbox that shows the Autograph Book Names Database Builder box in the Items page"
+    },
     "dateFormatsDbBuilderTitle": {
         "message": "Construtor do Banco de Dados de Formatos de Data",
         "description": "Date formats database builder box of the Language Settings page (developer mode): title"
@@ -4138,6 +4126,96 @@
     "dateFormatsDbBuilderColumnNote": {
         "message": "AM / PM ou erro",
         "description": "Date formats database builder box: results table column with the 12-hour clock words or the error"
+    },
+    "autographBookDbBuilderTitle": {
+        "message": "Construtor do Banco de Dados de Nomes do Livro de Autógrafos (desenvolvedor)",
+        "description": "Autograph book names database builder box (developer only): title"
+    },
+    "autographBookDbBuilderInfo": {
+        "message": "Lê o nome do livro de autógrafos em cada idioma do jogo e gera o arquivo autograph-book-names-data.js, usado pelo Coletor de Autógrafos. O idioma da sua conta é alterado para cada idioma e restaurado ao final. Isso afeta todas as abas abertas do Popmundo até que a execução termine.",
+        "description": "Autograph book names database builder box: what it does"
+    },
+    "autographBookDbBuilderItem": {
+        "message": "Livro de autógrafos:",
+        "description": "Autograph book names database builder box: label of the select with the items of the inventory"
+    },
+    "autographBookDbBuilderChoose": {
+        "message": "Escolha um dos seus livros de autógrafos",
+        "description": "Autograph book names database builder box: first entry of the item select, also shown as a status when no item is chosen"
+    },
+    "autographBookDbBuilderButton": {
+        "message": "Construir banco de dados",
+        "description": "Autograph book names database builder box: button that starts the run"
+    },
+    "autographBookDbBuilderDownload": {
+        "message": "Baixar arquivo do banco de dados",
+        "description": "Autograph book names database builder box: button that downloads the data file"
+    },
+    "autographBookDbBuilderLoading": {
+        "message": "Carregando idiomas...",
+        "description": "Autograph book names database builder box: status while the game languages are read"
+    },
+    "autographBookDbBuilderNoLanguage": {
+        "message": "Não foi possível determinar o idioma do jogo.",
+        "description": "Autograph book names database builder box: error when the current game language cannot be read"
+    },
+    "autographBookDbBuilderProgress": {
+        "message": "Lendo $LANGUAGE$ ($CURRENT$/$TOTAL$)...",
+        "description": "Autograph book names database builder box: status while a language is read",
+        "placeholders": {
+            "language": {
+                "content": "$1",
+                "example": "US English"
+            },
+            "current": {
+                "content": "$2",
+                "example": "2"
+            },
+            "total": {
+                "content": "$3",
+                "example": "25"
+            }
+        }
+    },
+    "autographBookDbBuilderDone": {
+        "message": "Concluído: $COUNT$ de $TOTAL$ idiomas lidos.",
+        "description": "Autograph book names database builder box: status at the end of the run",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "25"
+            },
+            "total": {
+                "content": "$2",
+                "example": "25"
+            }
+        }
+    },
+    "autographBookDbBuilderFailed": {
+        "message": "Idiomas que não puderam ser lidos: $NAMES$.",
+        "description": "Autograph book names database builder box: languages that could not be read",
+        "placeholders": {
+            "names": {
+                "content": "$1",
+                "example": "Swedish, German"
+            }
+        }
+    },
+    "autographBookDbBuilderRestored": {
+        "message": "O idioma da sua conta foi restaurado.",
+        "description": "Autograph book names database builder box: status once the original game language is back"
+    },
+    "autographBookDbBuilderRestore": {
+        "message": "Restaurar idioma",
+        "description": "Autograph book names database builder box: button that restores the game language after an interrupted run"
+    },
+    "autographBookDbBuilderRestoreInfo": {
+        "message": "Uma execução anterior foi interrompida antes de o idioma do seu jogo ser restaurado.",
+        "description": "Autograph book names database builder box: shown next to the Restore language button"
+    },
+    "autographBookDbBuilderRestoreFailed": {
+        "message": "Não foi possível restaurar o idioma original do seu jogo: recarregue esta página e use o botão Restaurar idioma, ou defina-o nas configurações de idioma.",
+        "description": "Autograph book names database builder box: error when the original game language could not be restored"
     },
     "tvBadgeFits": {
         "message": "Cabe",
