@@ -4132,7 +4132,7 @@
         "description": "Autograph book names database builder box (developer only): title"
     },
     "autographBookDbBuilderInfo": {
-        "message": "İmza defterinin adını her oyun dilinde okur ve İmza Toplayıcı'nın kullandığı autograph-book-names-data.js dosyasını oluşturur. Hesabınızın dili her dil için değiştirilir ve sonunda geri yüklenir. Bu, işlem bitene kadar açık olan tüm Popmundo sekmelerini etkiler.",
+        "message": "İmza defterinin adını seçilen her oyun dilinde okur ve İmza Toplayıcı'nın kullandığı autograph-book-names-data.js dosyasını oluşturur. Hesabınızın dili her dil için değiştirilir ve sonunda geri yüklenir. Bu, işlem bitene kadar açık olan tüm Popmundo sekmelerini etkiler. * ile işaretlenen diller etkin değildir.",
         "description": "Autograph book names database builder box: what it does"
     },
     "autographBookDbBuilderItem": {
@@ -4158,6 +4158,10 @@
     "autographBookDbBuilderNoLanguage": {
         "message": "Oyun dili belirlenemedi.",
         "description": "Autograph book names database builder box: error when the current game language cannot be read"
+    },
+    "autographBookDbBuilderNoneSelected": {
+        "message": "En az bir dil seçin.",
+        "description": "Autograph book names database builder box: status when no language is selected"
     },
     "autographBookDbBuilderProgress": {
         "message": "$LANGUAGE$ okunuyor ($CURRENT$/$TOTAL$)...",

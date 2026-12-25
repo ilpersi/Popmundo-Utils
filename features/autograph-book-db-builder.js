@@ -3,11 +3,12 @@
  *
  * On the Items page, adds a box that reads the name of the autograph book in every game language and builds
  * AUTOGRAPH_BOOK_NAMES_DB (features/autograph-book-names-data.js), used by the Autograph Collector:
- *   - the developer chooses one of the autograph books of the inventory;
- *   - for every language of the game, the language of the account is switched and the Items page is read again: the
+ *   - the developer chooses one of the autograph books of the inventory and the languages to read (all by default);
+ *   - for every chosen language, the language of the account is switched and the Items page is read again: the
  *     link to the chosen item gives its name, exactly as the Autograph Collector compares it;
  *   - the original language is restored at the end, or by the Restore button after an interrupted run;
- *   - the data file can be downloaded. A language that cannot be read keeps the name it already has.
+ *   - the data file can be downloaded. A language that is not chosen or cannot be read keeps the
+ *     name it already has.
  *
  * Every request goes through TimedFetch (DbBuilderHelper.fetchDocument), to avoid being logged out.
  */
@@ -70,18 +71,49 @@
     }
 
     /**
-     * Reads the name of an item in every game language, switching the language of the account for each one and
+     * Fills the language checklist from the language settings page. Inactive languages are marked with an asterisk.
+     *
+     * @param {HTMLElement} list
+     * @param {HTMLElement} status
+     */
+    async function fillLanguageList(list, status) {
+        status.textContent = msg('autographBookDbBuilderLoading');
+        const { languages } = readLanguages(await fetchDocument(DbBuilderHelper.LANGUAGE_SETTINGS_PATH));
+
+        list.replaceChildren(...languages.map(language => {
+            const checkbox = el('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = `${BOX_ID}-lang-${language.id}`;
+            checkbox.checked = true;
+            checkbox.dataset.languageId = String(language.id);
+
+            const label = el('label', ` ${language.name}${language.active ? '' : ' *'}`);
+            label.htmlFor = checkbox.id;
+
+            const item = el('span');
+            item.style.display = 'inline-block';
+            item.style.marginRight = '1em';
+            item.append(checkbox, label);
+            return item;
+        }));
+        status.textContent = '';
+    }
+
+    /**
+     * Reads the name of an item in the selected game languages, switching the language of the account for each one and
      * restoring it at the end.
      *
      * @param {string} itemId
+     * @param {number[]} selectedIds Ids of the languages to read
      * @param {HTMLElement} status
      * @return {Promise<{content: string, count: number}>} The data file and the number of languages read
      */
-    async function buildDatabase(itemId, status) {
+    async function buildDatabase(itemId, selectedIds, status) {
         status.textContent = msg('autographBookDbBuilderLoading');
         const { languages, currentId } = readLanguages(await fetchDocument(DbBuilderHelper.LANGUAGE_SETTINGS_PATH));
         if (currentId === null) throw new Error(msg('autographBookDbBuilderNoLanguage'));
 
+        const selected = languages.filter(language => selectedIds.includes(language.id));
         const names = new Map();
         const failed = [];
         let restored = true;
@@ -89,10 +121,10 @@
         // Remembered so the language can be restored even if this run is interrupted
         await chrome.storage.local.set({ [ORIGINAL_LANGUAGE_KEY]: currentId });
         try {
-            for (let i = 0; i < languages.length; i++) {
-                const language = languages[i];
+            for (let i = 0; i < selected.length; i++) {
+                const language = selected[i];
                 status.textContent = msg('autographBookDbBuilderProgress',
-                    [language.name, String(i + 1), String(languages.length)]);
+                    [language.name, String(i + 1), String(selected.length)]);
                 try {
                     await switchLanguage(language.id);
                     const name = readItems(await fetchDocument(location.pathname)).get(itemId);
@@ -116,7 +148,7 @@
         const content = formatDatabaseFile(names, languages);
         Logger.debug(`${LOG_LABEL}:\n${content}`);
         status.textContent = [
-            msg('autographBookDbBuilderDone', [String(names.size), String(languages.length)]),
+            msg('autographBookDbBuilderDone', [String(names.size), String(selected.length)]),
             failed.length ? msg('autographBookDbBuilderFailed', [failed.join(', ')]) : '',
             msg(restored ? 'autographBookDbBuilderRestored' : 'autographBookDbBuilderRestoreFailed'),
         ].filter(Boolean).join(' ');
@@ -151,6 +183,9 @@
         itemParagraph.append(label, itemSelect);
         box.appendChild(itemParagraph);
 
+        const languageList = el('p');
+        box.appendChild(languageList);
+
         const buildButton = createButton(msg('autographBookDbBuilderButton'));
         const downloadButton = createButton(msg('autographBookDbBuilderDownload'));
         downloadButton.style.display = 'none';
@@ -177,6 +212,8 @@
                 await restoreLanguage(languageToRestore);
                 restoreParagraph.remove();
                 buildButton.style.display = '';
+                // The names of the languages were read in the wrong language
+                await fillLanguageList(languageList, status);
                 status.textContent = msg('autographBookDbBuilderRestored');
             }));
         }
@@ -186,12 +223,21 @@
                 status.textContent = msg('autographBookDbBuilderChoose');
                 return;
             }
-            const { content, count } = await buildDatabase(itemSelect.value, status);
+            const selectedIds = new CssSelectorHelper('input[type="checkbox"]', languageList).getAllArray()
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => parseInt(checkbox.dataset.languageId));
+            if (!selectedIds.length) {
+                status.textContent = msg('autographBookDbBuilderNoneSelected');
+                return;
+            }
+            const { content, count } = await buildDatabase(itemSelect.value, selectedIds, status);
             fileContent = content;
             downloadButton.style.display = count ? '' : 'none';
         }));
 
         downloadButton.addEventListener('click', () => downloadTextFile(DOWNLOAD_FILE_NAME, fileContent));
+
+        runExclusive(() => fillLanguageList(languageList, status));
 
         return box;
     }

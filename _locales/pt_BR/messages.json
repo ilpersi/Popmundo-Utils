@@ -4132,7 +4132,7 @@
         "description": "Autograph book names database builder box (developer only): title"
     },
     "autographBookDbBuilderInfo": {
-        "message": "Lê o nome do livro de autógrafos em cada idioma do jogo e gera o arquivo autograph-book-names-data.js, usado pelo Coletor de Autógrafos. O idioma da sua conta é alterado para cada idioma e restaurado ao final. Isso afeta todas as abas abertas do Popmundo até que a execução termine.",
+        "message": "Lê o nome do livro de autógrafos em cada idioma do jogo selecionado e gera o arquivo autograph-book-names-data.js, usado pelo Coletor de Autógrafos. O idioma da sua conta é alterado para cada idioma e restaurado ao final. Isso afeta todas as abas abertas do Popmundo até que a execução termine. Os idiomas marcados com * estão inativos.",
         "description": "Autograph book names database builder box: what it does"
     },
     "autographBookDbBuilderItem": {
@@ -4158,6 +4158,10 @@
     "autographBookDbBuilderNoLanguage": {
         "message": "Não foi possível determinar o idioma do jogo.",
         "description": "Autograph book names database builder box: error when the current game language cannot be read"
+    },
+    "autographBookDbBuilderNoneSelected": {
+        "message": "Selecione pelo menos um idioma.",
+        "description": "Autograph book names database builder box: status when no language is selected"
     },
     "autographBookDbBuilderProgress": {
         "message": "Lendo $LANGUAGE$ ($CURRENT$/$TOTAL$)...",
