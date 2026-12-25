@@ -966,7 +966,7 @@
         "description": "Developer section card title"
     },
     "optDevDescription": {
-        "message": "Configurações disponíveis apenas em versões de desenvolvimento.",
+        "message": "Configurações para desenvolver a extensão e investigar problemas. Os construtores de banco de dados só funcionam no modo desenvolvedor.",
         "description": "Developer section description"
     },
     "optDevGroupLogging": {
@@ -3960,7 +3960,7 @@
         "description": "Date formats database builder box: button that stops the crawl"
     },
     "dateFormatsDbBuilderDownload": {
-        "message": "Baixar date-formats-data.js",
+        "message": "Baixar arquivo do banco de dados",
         "description": "Date formats database builder box: button that downloads the generated data file"
     },
     "dateFormatsDbBuilderDiscard": {
