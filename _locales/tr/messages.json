@@ -966,7 +966,7 @@
         "description": "Developer section card title"
     },
     "optDevDescription": {
-        "message": "Yalnızca geliştirme sürümlerinde kullanılabilen ayarlar.",
+        "message": "Uzantıyı geliştirmek ve sorunlarını gidermek için ayarlar. Veritabanı oluşturucular yalnızca geliştirici modunda çalışır.",
         "description": "Developer section description"
     },
     "optDevGroupLogging": {
@@ -3960,7 +3960,7 @@
         "description": "Date formats database builder box: button that stops the crawl"
     },
     "dateFormatsDbBuilderDownload": {
-        "message": "date-formats-data.js dosyasını indir",
+        "message": "Veritabanı dosyasını indir",
         "description": "Date formats database builder box: button that downloads the generated data file"
     },
     "dateFormatsDbBuilderDiscard": {
