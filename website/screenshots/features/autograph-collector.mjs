@@ -17,10 +17,6 @@ import path from 'path';
 
 const BOX = '#autograph-box';
 
-// The book's name as your inventory shows it, in each game language (--book overrides it). The
-// extension's default, "Autograph book", does not match the English game's "Autograph Book".
-const BOOK = { en: 'Autograph Book', pt_BR: 'Livro de autógrafos', tr: '' };
-
 const FAKES = ['Ava Sterling', 'Marco Delgado', 'Yuki Tanaka', 'Lena Fischer', 'Tom Becker', 'Nora Quinn',
   'Felix Moreau', 'Iris Novak', 'Ruben Costa', 'Mia Laurent'];
 
@@ -53,20 +49,10 @@ async function scrubLog(page, lang) {
 
 const itemsUrl = ({ host, charId }) => gameUrl(host, `Character/Items/${charId}`);
 
-// Set the book name, then load the page again so the box finds the books. If it finds none, use
-// the name of the item on the page that looks like an autograph book in this game language.
-async function useBookName({ page, sw, lang, opt }) {
-  const set = async name => {
-    await sw.evaluate(n => chrome.storage.sync.set({ autograph_book_name: n }), name);
-    await page.reload();
-    await page.waitForSelector(`${BOX} #autograph-logs tbody tr`);
-    return !(await page.locator('#start-collection[disabled]').count());
-  };
-  if (await set(opt('book', BOOK[lang]) ?? '')) return;
-  const found = await page.evaluate(() => [...document.querySelectorAll('#checkedlist a[href*="ItemDetails"]')]
-    .map(a => a.textContent.trim()).find(t => /autograph|autógraf|imza|İmza/i.test(t)));
-  if (!found || !(await set(found))) throw new Error('The box found no autograph books: give their name with --book "<name>"');
-  console.log(`  ${lang}: autograph book name on this page: ${found}`);
+// The box says how many books it found once it has read the game language.
+async function waitForBooks(page) {
+  await page.waitForSelector(`${BOX} #autograph-logs tbody tr`);
+  if (await page.locator('#start-collection[disabled]').count()) throw new Error('The box found no autograph books in your inventory');
 }
 
 export default {
@@ -76,7 +62,7 @@ export default {
       ready: BOX,
       notReady: 'No Collect Autographs box on your Items page.',
       async prepare(ctx) {
-        await useBookName(ctx);
+        await waitForBooks(ctx.page);
       },
       async measure({ page }) {
         return {
@@ -97,7 +83,7 @@ export default {
       ready: BOX,
       async prepare(ctx) {
         const { page, lang, opt } = ctx;
-        await useBookName(ctx);
+        await waitForBooks(page);
         const entries = parseInt(opt('entries', '10'), 10);
         const minutes = parseFloat(opt('minutes', '8'));
         await page.click('#start-collection');

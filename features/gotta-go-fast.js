@@ -12,10 +12,9 @@
 
     const fetcher = new TimedFetch();
     const notifications = new Notifications();
-    let JQ; // set at start-up, once the shared jQuery has loaded (see the end of this file)
+    let bookNames = []; // names of the autograph book in the game language, set by init()
     const BOOK_COOLDOWN_MS = 6 * 60 * 1000; // 6 minutes per book
     const STORAGE_KEYS = {
-        BOOK_NAME: 'autograph_book_name',
         BLOCKED_CHARS: 'chars-block-itens',
         BOOK_LAST_USE: 'autograph_book_last_use',
         TOTAL_COLLECTED: 'ggf_total_autographs_collected',
@@ -40,24 +39,19 @@
      * @param {'info'|'warning'|'error'|'success'} [type='info'] - Log type (color/title).
      */
     function log(data, type = 'info', scrollTo = true) {
-        if (window.parent === window) {
-            const now = new Date();
-            const time = now.toLocaleTimeString();
-            const typeColor = LOG_TYPE_COLORS[type] || LOG_TYPE_COLORS.info;
-            const typeCell = `<span style="color: ${typeColor}; font-weight: 600;">${type}</span>`;
+        if (window.parent !== window) return;
 
-            if (JQ('#autograph-logs tbody').length) {
-                if (logMaxRowsOption > 0) {
-                    let rowCount = JQ('#autograph-logs tbody tr').length;
+        const tbody = new CssSelectorHelper('#autograph-logs tbody').getSingle();
+        if (!tbody) return;
 
-                    if (rowCount >= logMaxRowsOption) JQ("#autograph-logs tbody tr:first-child").remove();
-                }
+        const time = new Date().toLocaleTimeString();
+        const typeColor = LOG_TYPE_COLORS[type] || LOG_TYPE_COLORS.info;
 
-                let tr = JQ(`<tr><td>${time}</td><td>${typeCell}</td><td>${data}</td></tr>`);
-                JQ('#autograph-logs tbody').append(tr);
-                if (scrollTo && scrollIntoViewOption) tr[0].scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
-            }
-        }
+        if (logMaxRowsOption > 0 && tbody.rows.length >= logMaxRowsOption) tbody.rows[0].remove();
+
+        const tr = tbody.insertRow();
+        tr.innerHTML = `<td>${time}</td><td><span style="color: ${typeColor}; font-weight: 600;">${type}</span></td><td>${data}</td>`;
+        if (scrollTo && scrollIntoViewOption) tr.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
     }
 
     // =============================================================================
@@ -220,19 +214,27 @@
     }
 
     // =============================================================================
-    // Storage: book name (user language)
+    // Book name (game language)
     // =============================================================================
 
     /**
-     * Gets the autograph book name configured by the user.
-     * @returns {Promise<string>} Book name (e.g. "Autograph Book").
+     * Gets the names an autograph book can have in the inventory: the one of the game language or, when the
+     * language cannot be read or is not in the database, all the known ones.
+     * @returns {Promise<string[]>} Book names (e.g. ["Autograph Book"]).
      */
-    function getBookName() {
-        return new Promise((resolve) => {
-            chrome.storage.sync.get([STORAGE_KEYS.BOOK_NAME], (items) => {
-                resolve(items[STORAGE_KEYS.BOOK_NAME] || 'Livro de autógrafos');
-            });
-        });
+    async function getBookNames() {
+        const language = await Utils.getGameLanguage();
+        const name = language && AUTOGRAPH_BOOK_NAMES_DB[language.id];
+        return name ? [name] : Object.values(AUTOGRAPH_BOOK_NAMES_DB);
+    }
+
+    /**
+     * Tells whether the text of an element (an inventory link, a "use item" option) is the name of an autograph book.
+     * @param {Element} element
+     * @returns {boolean}
+     */
+    function isBook(element) {
+        return bookNames.includes(element.textContent.trim());
     }
 
     // =============================================================================
@@ -532,19 +534,9 @@
                 return { success: false, bookIds: [], skipPerson: true };
             }
 
-            const bookName = await getBookName();
-            const fallbackNames = ['Livro de autógrafos', 'Autograph Book'];
-            const searchNames = bookName ? [bookName, ...fallbackNames] : fallbackNames;
-
-            const options = new CssSelectorHelper('option', select).getAll();
-            options.forEach(option => {
-                const optionText = option.textContent.trim();
-                const optionValue = option.getAttribute('value');
-
-                if (searchNames.some(name => optionText === name)) {
-                    bookIds.push(optionValue);
-                }
-            });
+            bookIds = new CssSelectorHelper('option', select).getAllArray()
+                .filter(isBook)
+                .map(option => option.getAttribute('value'));
 
             if (bookIds.length === 0) {
                 return { success: false, bookIds: [] };
@@ -629,7 +621,7 @@
      * @returns {Promise<void>}
      */
     function startDelayTimer(minutes) {
-        let timerMessage = JQ('#timer-message');
+        const timerMessage = new CssSelectorHelper('#timer-message').getSingle();
         let totalSeconds = minutes * 60;
 
         return new Promise((resolve) => {
@@ -637,12 +629,12 @@
                 let minutesLeft = Math.floor(totalSeconds / 60);
                 let secondsLeft = totalSeconds % 60;
 
-                timerMessage.text(chrome.i18n.getMessage('ggfWaiting', [String(minutesLeft), String(secondsLeft)]));
+                timerMessage.textContent = chrome.i18n.getMessage('ggfWaiting', [String(minutesLeft), String(secondsLeft)]);
 
                 if (totalSeconds <= 0) {
                     clearInterval(interval);
-                    timerMessage.text(chrome.i18n.getMessage('ggfContinuing'));
-                    setTimeout(() => timerMessage.text(''), 2000);
+                    timerMessage.textContent = chrome.i18n.getMessage('ggfContinuing');
+                    setTimeout(() => { timerMessage.textContent = ''; }, 2000);
                     resolve();
                 }
 
@@ -684,7 +676,8 @@
     async function updateCounterUI() {
         const count = await getTotalCollected();
         const msg = getFunMessage(count);
-        JQ('#autograph-counter').html(msg);
+        const counter = new CssSelectorHelper('#autograph-counter').getSingle();
+        if (counter) counter.innerHTML = msg;
     }
 
     // =============================================================================
@@ -715,10 +708,31 @@
 
         if (!isEnabled) return;
 
-        JQ('#checkedlist').before(`<div class="box" id="autograph-box"><h2>${chrome.i18n.getMessage('ggfTitle')}</h2></div>`);
-        JQ('#autograph-box').append(`<p>${chrome.i18n.getMessage('ggfDescription')}</p>`);
-        JQ('#autograph-box').append(`<p><small>${chrome.i18n.getMessage('ggfDisableHint')}</small></p>`);
-        JQ('#autograph-box').append(`<p id="autograph-counter"></p>`);
+        const itemList = new CssSelectorHelper('#checkedlist').getSingle();
+        if (!itemList) return;
+
+        const box = document.createElement('div');
+        box.className = 'box';
+        box.id = 'autograph-box';
+        // Start is enabled once the books have been looked for (see below)
+        box.innerHTML =
+            `<h2>${chrome.i18n.getMessage('ggfTitle')}</h2>` +
+            `<p>${chrome.i18n.getMessage('ggfDescription')}</p>` +
+            `<p><small>${chrome.i18n.getMessage('ggfDisableHint')}</small></p>` +
+            `<p id="autograph-counter"></p>` +
+            `<p><a href="#" id="ggf-how-to-use-link">${chrome.i18n.getMessage('ggfHowToUse')}</a></p>` +
+            `<div class="actionbuttons" style="margin: 16px 0;">
+                <input type="submit" name="btn-clear-storage" value="${chrome.i18n.getMessage('ggfClearBlockedChars')}" id="clear-blocked-chars" class="cns" title="${chrome.i18n.getMessage('ggfClearBlockedCharsTitle')}">
+                <input type="submit" name="btn-start-collection" value="${chrome.i18n.getMessage('ggfStart')}" id="start-collection" class="cns" disabled>
+            </div>` +
+            '<div id="timer-message-wrap" style="margin-bottom: 14px; min-height: 1.5em;">' +
+            '<div id="timer-message" style="font-weight: bold; color: red; padding: 6px 0;"></div>' +
+            '</div>' +
+            '<table id="autograph-logs" class="data">' +
+            `<thead><tr><th>${chrome.i18n.getMessage('ggfLogColTime')}</th><th>${chrome.i18n.getMessage('ggfLogColType')}</th><th>${chrome.i18n.getMessage('ggfLogColMessage')}</th></tr></thead>` +
+            '<tbody></tbody></table>';
+        itemList.before(box);
+        updateCounterUI();
 
         const popupTheme = Utils.getPopupTheme();
 
@@ -729,11 +743,8 @@
             `<li>${chrome.i18n.getMessage('ggfStep1')}</li>` +
             `<li>${chrome.i18n.getMessage('ggfStep2')}</li>` +
             `<li>${chrome.i18n.getMessage('ggfStep3')}</li>` +
-            `<li>${chrome.i18n.getMessage('ggfStep4')}</li>` +
             `</ol>` +
             `</div>`;
-
-        JQ('#autograph-box').append(`<p><a href="#" id="ggf-how-to-use-link">${chrome.i18n.getMessage('ggfHowToUse')}</a></p>`);
 
         new PmPopup('#ggf-how-to-use-link', {
             content: howToUseContent,
@@ -743,67 +754,23 @@
             maxWidth: 520,
         });
 
-        JQ('#autograph-box').on('click', '#ggf-how-to-use-link', function (e) {
-            e.preventDefault();
-        });
-        JQ('#autograph-box').append(`
-            <div class="actionbuttons" style="margin: 16px 0;">
-                <input type="submit" name="btn-clear-storage" value="${chrome.i18n.getMessage('ggfClearBlockedChars')}" id="clear-blocked-chars" class="cns" title="${chrome.i18n.getMessage('ggfClearBlockedCharsTitle')}">
-                <input type="submit" name="btn-start-collection" value="${chrome.i18n.getMessage('ggfStart')}" id="start-collection" class="cns">
-            </div>
-        `);
-
-        JQ('#autograph-box').append(
-            '<div id="timer-message-wrap" style="margin-bottom: 14px; min-height: 1.5em;">' +
-            '<div id="timer-message" style="font-weight: bold; color: red; padding: 6px 0;"></div>' +
-            '</div>'
-        );
-        updateCounterUI();
-        JQ('#autograph-box').append(
-
-            '<table id="autograph-logs" class="data">' +
-            `<thead><tr><th>${chrome.i18n.getMessage('ggfLogColTime')}</th><th>${chrome.i18n.getMessage('ggfLogColType')}</th><th>${chrome.i18n.getMessage('ggfLogColMessage')}</th></tr></thead>` +
-            '<tbody></tbody></table>'
-        );
-
-        const bookName = await getBookName();
-        const escaped = bookName.replace(/"/g, '\\"');
-        const bookElement = JQ(`#checkedlist a:contains("${escaped}")`);
-
-        if (bookElement.length === 0) {
-            log(chrome.i18n.getMessage('ggfNoBooksFound'), 'warning', false);
-            JQ('#start-collection').prop('disabled', true).prop('value', chrome.i18n.getMessage('ggfNoBooks'));
-        } else {
-            const bookQuantity = bookElement.closest('td').find('em').text().trim();
-            if (bookQuantity.startsWith('x')) {
-                log(chrome.i18n.getMessage('ggfBooksFound', [String(parseInt(bookQuantity.substring(1)))]), 'info', false);
-            } else {
-                log(chrome.i18n.getMessage('ggfBooksFound', [String(bookElement.length)]), 'info', false);
-            }
-        }
+        const onClick = (selector, handler) =>
+            new CssSelectorHelper(selector, box).getSingle().addEventListener('click', e => {
+                e.preventDefault();
+                handler();
+            });
+        const startButton = new CssSelectorHelper('#start-collection', box).getSingle();
 
         let lastCycleIds = [];
         let queue = [];
 
-        JQ('#autograph-open-options-link').on('click', function (e) {
-            e.preventDefault();
-            chrome.runtime.sendMessage(chrome.runtime.id, { type: 'cmd', payload: 'open-options' });
-            return false;
-        });
-
-        JQ('#ggf-options-hint-link').on('click', function (e) {
-            e.preventDefault();
-            chrome.runtime.sendMessage(chrome.runtime.id, { type: 'cmd', payload: 'open-options' });
-            return false;
-        });
-
-        JQ('#start-collection').click(async function () {
+        async function startCollection() {
             if (collectionInProgress) return;
             collectionInProgress = true;
             keepCollecting = true;
             keepAliveLastReload = Date.now();
-            JQ('#start-collection').prop('disabled', true);
-            JQ('#start-collection').prop('value', chrome.i18n.getMessage('ggfCollecting'));
+            startButton.disabled = true;
+            startButton.value = chrome.i18n.getMessage('ggfCollecting');
             const waitSeconds = s => new Promise(r => setTimeout(r, s * 1000));
 
             while (keepCollecting) {
@@ -855,15 +822,15 @@
             }
 
             collectionInProgress = false;
-            JQ('#start-collection').prop('disabled', false);
-            JQ('#start-collection').prop('value', chrome.i18n.getMessage('ggfStart'));
+            startButton.disabled = false;
+            startButton.value = chrome.i18n.getMessage('ggfStart');
             log(chrome.i18n.getMessage('ggfStopped'));
-        });
-        //prevent default form submission
+        }
 
-        JQ('#clear-blocked-chars').click(function (e) {
-            e.preventDefault();
-            e.stopPropagation();
+        onClick('#ggf-how-to-use-link', () => { });
+        onClick('#ggf-options-hint-link', () => chrome.runtime.sendMessage(chrome.runtime.id, { type: 'cmd', payload: 'open-options' }));
+        onClick('#start-collection', startCollection);
+        onClick('#clear-blocked-chars', () => {
             chrome.runtime.sendMessage({
                 'type': 'storage.session',
                 'payload': 'remove',
@@ -873,25 +840,37 @@
                 .catch(err => log(String(err), 'error'));
         });
 
+        bookNames = await getBookNames();
+        const bookLinks = new CssSelectorHelper('a', itemList).getAllArray().filter(isBook);
+
+        if (bookLinks.length === 0) {
+            startButton.value = chrome.i18n.getMessage('ggfNoBooks');
+            log(chrome.i18n.getMessage('ggfNoBooksFound'), 'warning', false);
+        } else {
+            // Items of the same kind share a row, with their quantity in an <em>: "x3"
+            const bookCount = bookLinks.reduce((sum, link) => {
+                const quantity = /^x(\d+)/.exec(new CssSelectorHelper('em').getText(new CssSelectorHelper('td').getClosest(link) || link) || '');
+                return sum + (quantity ? parseInt(quantity[1]) : 1);
+            }, 0);
+            startButton.disabled = false;
+            log(chrome.i18n.getMessage('ggfBooksFound', [String(bookCount)]), 'info', false);
+        }
+
         // Auto-resume after keep-alive reload
         const keepAliveState = await getKeepAliveState();
         await clearKeepAliveState();
-        if (keepAliveEnabled && keepAliveState && Array.isArray(keepAliveState.queue)) {
+        if (keepAliveEnabled && keepAliveState && Array.isArray(keepAliveState.queue) && bookLinks.length > 0) {
             queue = keepAliveState.queue;
             lastCycleIds = keepAliveState.lastCycleIds || [];
             log(chrome.i18n.getMessage('ggfKeepAliveResuming'), 'info');
-            keepAliveLastReload = Date.now();
-            JQ('#start-collection').trigger('click');
+            startCollection();
         }
     }
 
-    // jQuery comes from another manifest entry, which Chrome can run after this script:
-    // start once it has loaded.
-    Utils.waitForJQuery()
-        .then(jq => {
-            JQ = jq.noConflict();
-            JQ(document).ready(init);
-        })
-        .catch(e => Logger.error('Autograph Collector:', e.message));
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 
 })();

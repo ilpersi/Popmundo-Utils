@@ -331,7 +331,10 @@
                 "https://*.popmundo.com/World/Popmundo.aspx/Character/Items/*"
             ],
             "js": [
-                "features/gotta-go-fast.js"
+                "features/autograph-book-names-data.js",
+                "common/db-builder-helper.js",
+                "features/gotta-go-fast.js",
+                "features/autograph-book-db-builder.js"
             ]
         },
         {

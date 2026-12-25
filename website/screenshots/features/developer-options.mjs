@@ -11,7 +11,7 @@ export default {
       targets: {
         card: '#tab-developer .card',
         loglevel: '#log_level',
-        tools: [parent('item_category_db_builder'), parent('date_formats_db_builder')],
+        tools: [parent('item_category_db_builder'), parent('autograph_book_db_builder')],
         export: '#export_interaction_names',
       },
       clip: ['card'],

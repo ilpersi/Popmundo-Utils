@@ -54,7 +54,8 @@ const JQ = jQuery.noConflict();
 function searchableTables() {
     JQ(document).ready(function () {
         try {
-            JQ('table.data').DataTable({
+            // The log of the Autograph Collector gets its rows later, one at a time
+            JQ('table.data:not(#autograph-logs)').DataTable({
                 "paging": false,
                 "dom": "lfrt",
                 "order": [],

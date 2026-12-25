@@ -17,7 +17,7 @@ export const LANGS = {
 };
 
 // Options that take a value (--name value). Every other --name is an on/off flag.
-const VALUE_OPTS = new Set(['lang', 'char', 'host', 'rows', 'shot', 'skill', 'part', 'entries', 'minutes', 'ticks', 'book']);
+const VALUE_OPTS = new Set(['lang', 'char', 'host', 'rows', 'shot', 'skill', 'part', 'entries', 'minutes', 'ticks']);
 
 // Command-line helpers: flag('live'), opt('lang', 'all'), positional = the feature names
 export function parseArgs(argv = process.argv.slice(2)) {

@@ -125,18 +125,6 @@
         "message": "Görünümü günlüğün son satırına kaydır.",
         "description": "Label for the autograph book scroll to last line option"
     },
-    "optGGFAutographBookName": {
-        "message": "İmza defteri eşya adı",
-        "description": "Label for the autograph book item name field"
-    },
-    "optGGFAutographBookNameTooltip": {
-        "message": "İmza defterinin oyundaki eşya adı (kendi dilinizde).",
-        "description": "Tooltip for the autograph book item name field"
-    },
-    "optGGFAutographBookNamePlaceholder": {
-        "message": "ör. İmza Defteri",
-        "description": "Placeholder for the autograph book item name field"
-    },
     "optGGFAutographLogMaxRows": {
         "message": "Günlük En Fazla Satır",
         "description": "Log Max Rows label"
@@ -1394,28 +1382,24 @@
         "description": "Description paragraph for the autograph collection panel"
     },
     "ggfDisableHint": {
-        "message": "Bu paneli gizlemek için <a href=\"#\" id=\"ggf-options-hint-link\"><strong>Seçenekler sayfasındaki</strong></a> <strong>Çeşitli Seçenekler</strong> bölümünde <strong>İmza toplamayı etkinleştir</strong> seçeneğini devre dışı bırakın.",
-        "description": "Hint shown in the panel telling the user how to disable the feature via Misc Options"
+        "message": "Bu paneli gizlemek için <a href=\"#\" id=\"ggf-options-hint-link\"><strong>Seçenekler sayfasındaki</strong></a> <strong>İmza Toplayıcı</strong> bölümünde <strong>İmza toplamayı etkinleştir</strong> seçeneğini devre dışı bırakın.",
+        "description": "Hint shown in the panel telling the user how to disable the feature via the Autograph Collector options"
     },
     "ggfHowToUse": {
         "message": "Nasıl kullanılır?",
         "description": "Instructions heading for the autograph collection panel"
     },
     "ggfStep1": {
-        "message": "<a href=\"#\" id=\"autograph-open-options-link\"><strong>Seçenekler sayfasındaki</strong></a> <strong>Çeşitli Seçenekler</strong> bölümünde <strong>İmza defteri eşya adını</strong> (kendi dilinizde) ayarlayın. Bu, envanterinizde görünen eşya adıyla aynı olmalıdır.",
-        "description": "Step 1 instruction for autograph collection. Contains HTML. The link id must not be changed."
+        "message": "Envanterinizde imza defterleri olduğundan emin olun. Karakteriniz bir şehirde olmalı (seyahatte olmamalı) ve meşgul durumda olmamalıdır (ör. kayıt, prova, randevu vb.).",
+        "description": "Step 1 instruction for autograph collection"
     },
     "ggfStep2": {
-        "message": "Envanterinizde imza defterleri olduğundan emin olun. Karakteriniz bir şehirde olmalı (seyahatte olmamalı) ve meşgul durumda olmamalıdır (ör. kayıt, prova, randevu vb.).",
-        "description": "Step 2 instruction for autograph collection"
+        "message": "Başlamak için <strong>Başlat</strong>'a tıklayın. Betik şehirdeki ünlüleri bulacak ve sihir başlayacak.",
+        "description": "Step 2 instruction for autograph collection. Contains HTML."
     },
     "ggfStep3": {
-        "message": "Başlamak için <strong>Başlat</strong>'a tıklayın. Betik şehirdeki ünlüleri bulacak ve sihir başlayacak.",
-        "description": "Step 3 instruction for autograph collection. Contains HTML."
-    },
-    "ggfStep4": {
         "message": "<strong>Engellenen karakterler</strong>, eşya kullanımını kabul etmeyen karakterlerdir. Tekrar tekrar denenmesinler diye yalnızca geçerli oturum için saklanırlar. Onları listeden kaldırıp betiğin aynı oturumda tekrar denemesine izin vermek için <strong>Engellenen karakterleri temizle</strong>'yi kullanın.",
-        "description": "Step 4 instruction for autograph collection. Contains HTML."
+        "description": "Step 3 instruction for autograph collection. Contains HTML."
     },
     "ggfClearBlockedChars": {
         "message": "Engellenen karakterleri temizle",
@@ -1452,7 +1436,7 @@
         }
     },
     "ggfNoBooksFound": {
-        "message": "İmza defteri bulunamadı. İmza defteri eşya adının Seçenekler sayfasında ayarlandığını kontrol edin.",
+        "message": "Envanterinizde imza defteri bulunamadı.",
         "description": "Warning log when no autograph books are found in inventory"
     },
     "ggfNoBooks": {
@@ -3921,6 +3905,10 @@
         "message": "Tarih Biçimleri Veritabanı Oluşturucu'yu etkinleştir",
         "description": "Label for the checkbox that shows the Date Formats Database Builder box in the language settings page"
     },
+    "optDevAutographBookDbBuilder": {
+        "message": "İmza Defteri Adları Veritabanı Oluşturucu'yu etkinleştir",
+        "description": "Label for the checkbox that shows the Autograph Book Names Database Builder box in the Items page"
+    },
     "dateFormatsDbBuilderTitle": {
         "message": "Tarih Biçimleri Veritabanı Oluşturucu",
         "description": "Date formats database builder box of the Language Settings page (developer mode): title"
@@ -4138,6 +4126,100 @@
     "dateFormatsDbBuilderColumnNote": {
         "message": "ÖÖ / ÖS ya da hata",
         "description": "Date formats database builder box: results table column with the 12-hour clock words or the error"
+    },
+    "autographBookDbBuilderTitle": {
+        "message": "İmza Defteri Adları Veritabanı Oluşturucu (geliştirici)",
+        "description": "Autograph book names database builder box (developer only): title"
+    },
+    "autographBookDbBuilderInfo": {
+        "message": "İmza defterinin adını seçilen her oyun dilinde okur ve İmza Toplayıcı'nın kullandığı autograph-book-names-data.js dosyasını oluşturur. Hesabınızın dili her dil için değiştirilir ve sonunda geri yüklenir. Bu, işlem bitene kadar açık olan tüm Popmundo sekmelerini etkiler. * ile işaretlenen diller etkin değildir.",
+        "description": "Autograph book names database builder box: what it does"
+    },
+    "autographBookDbBuilderItem": {
+        "message": "İmza defteri:",
+        "description": "Autograph book names database builder box: label of the select with the items of the inventory"
+    },
+    "autographBookDbBuilderChoose": {
+        "message": "İmza defterlerinizden birini seçin",
+        "description": "Autograph book names database builder box: first entry of the item select, also shown as a status when no item is chosen"
+    },
+    "autographBookDbBuilderButton": {
+        "message": "Veritabanını oluştur",
+        "description": "Autograph book names database builder box: button that starts the run"
+    },
+    "autographBookDbBuilderDownload": {
+        "message": "Veritabanı dosyasını indir",
+        "description": "Autograph book names database builder box: button that downloads the data file"
+    },
+    "autographBookDbBuilderLoading": {
+        "message": "Diller yükleniyor...",
+        "description": "Autograph book names database builder box: status while the game languages are read"
+    },
+    "autographBookDbBuilderNoLanguage": {
+        "message": "Oyun dili belirlenemedi.",
+        "description": "Autograph book names database builder box: error when the current game language cannot be read"
+    },
+    "autographBookDbBuilderNoneSelected": {
+        "message": "En az bir dil seçin.",
+        "description": "Autograph book names database builder box: status when no language is selected"
+    },
+    "autographBookDbBuilderProgress": {
+        "message": "$LANGUAGE$ okunuyor ($CURRENT$/$TOTAL$)...",
+        "description": "Autograph book names database builder box: status while a language is read",
+        "placeholders": {
+            "language": {
+                "content": "$1",
+                "example": "US English"
+            },
+            "current": {
+                "content": "$2",
+                "example": "2"
+            },
+            "total": {
+                "content": "$3",
+                "example": "25"
+            }
+        }
+    },
+    "autographBookDbBuilderDone": {
+        "message": "Tamamlandı: $TOTAL$ dilden $COUNT$ tanesi okundu.",
+        "description": "Autograph book names database builder box: status at the end of the run",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "25"
+            },
+            "total": {
+                "content": "$2",
+                "example": "25"
+            }
+        }
+    },
+    "autographBookDbBuilderFailed": {
+        "message": "Okunamayan diller: $NAMES$.",
+        "description": "Autograph book names database builder box: languages that could not be read",
+        "placeholders": {
+            "names": {
+                "content": "$1",
+                "example": "Swedish, German"
+            }
+        }
+    },
+    "autographBookDbBuilderRestored": {
+        "message": "Hesabınızın dili geri yüklendi.",
+        "description": "Autograph book names database builder box: status once the original game language is back"
+    },
+    "autographBookDbBuilderRestore": {
+        "message": "Dili geri yükle",
+        "description": "Autograph book names database builder box: button that restores the game language after an interrupted run"
+    },
+    "autographBookDbBuilderRestoreInfo": {
+        "message": "Önceki bir çalıştırma, oyun diliniz geri yüklenmeden yarıda kesildi.",
+        "description": "Autograph book names database builder box: shown next to the Restore language button"
+    },
+    "autographBookDbBuilderRestoreFailed": {
+        "message": "Özgün oyun diliniz geri yüklenemedi: bu sayfayı yeniden yükleyip Dili geri yükle düğmesini kullanın ya da dili dil ayarlarından seçin.",
+        "description": "Autograph book names database builder box: error when the original game language could not be restored"
     },
     "tvBadgeFits": {
         "message": "Uygun",
