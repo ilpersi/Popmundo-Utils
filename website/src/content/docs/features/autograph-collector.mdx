@@ -3,7 +3,7 @@ title: Autograph Collector
 description: Collect autographs from the famous people in your city with all your autograph books, automatically.
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
 The Autograph Collector uses the autograph books in your inventory to collect autographs from the famous characters who
 are in your city. You press **Start** once. The extension finds an available famous character, takes your character to
@@ -28,18 +28,17 @@ The box contains:
 
 - You need one or more autograph books in your inventory.
 - Your character must be in a city, not travelling, and not busy (for example recording, rehearsing or on a date).
-- The **Autograph book item name** option must match the name of the book exactly as your inventory shows it, in your
-  game language. If it does not match, the **Start** button shows **No books** and cannot be clicked.
+- The collector finds the books by their name in your game language. If you have none, the **Start** button shows **No
+  books** and cannot be clicked.
 
 ## How to use it
 
 <Steps>
 
-1. Check the **Autograph book item name** option (see below) for your game language, and save.
-2. Open your inventory page. The log says how many books were found.
-3. Click **Start**.
-4. Leave the page open. The log shows each character the collector visits and each autograph it gets.
-5. To stop, leave the page or reload it. There is no Stop button.
+1. Open your inventory page. The log says how many books were found.
+2. Click **Start**.
+3. Leave the page open. The log shows each character the collector visits and each autograph it gets.
+4. To stop, leave the page or reload it. There is no Stop button.
 
 </Steps>
 
@@ -51,11 +50,6 @@ The box contains:
 - Some characters do not accept items. The collector puts them on a **blocked** list for the current browser session so
   it does not try them again and again. Click **Clear blocked chars** to empty that list and let it try them again.
 
-<Aside type="note">
-The help text inside the game box says the book name is under **Misc Options**. It is actually on the **Autograph
-Collector** tab of the options page.
-</Aside>
-
 ## Options
 
 The options are on the **Autograph Collector** tab of the options page.
@@ -66,7 +60,6 @@ The options are on the **Autograph Collector** tab of the options page.
 |---|---|---|---|
 | **Enable autograph collection** | Shows the Collect Autographs box on your inventory page. Turn it off to hide the box. | On | – |
 | **Scroll view to the last log line.** | While the collector runs, the page scrolls so that the newest log line is always visible. | On | – |
-| **Autograph book item name** | The name of the autograph book item in your game language. The collector looks for items with this name in your inventory. Upper and lower case letters must match. | Autograph Book | Must match the name in your inventory. |
 | **Log Max Rows** | How many lines the log keeps. When the log is full, the oldest line is removed. 0 keeps every line. | 0 (no limit) | 0 or more |
 
 ### Keep-Alive

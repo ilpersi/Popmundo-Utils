@@ -3,7 +3,7 @@ title: Coletor de Autógrafos
 description: Colete autógrafos das pessoas famosas da sua cidade com todos os seus livros de autógrafos, automaticamente.
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
 O Coletor de Autógrafos usa os livros de autógrafos do seu inventário para coletar autógrafos dos personagens famosos que
 estão na sua cidade. Você clica em **Iniciar** uma vez. A extensão encontra um personagem famoso disponível, leva seu
@@ -30,18 +30,17 @@ A caixa contém:
 - Você precisa de um ou mais livros de autógrafos no seu inventário.
 - Seu personagem precisa estar em uma cidade, sem estar viajando e sem estar ocupado (por exemplo gravando, ensaiando ou
   em um encontro).
-- A opção **Nome do item do livro de autógrafos** precisa corresponder exatamente ao nome do livro como o seu inventário
-  o mostra, no idioma do seu jogo. Se não corresponder, o botão **Iniciar** mostra **Sem livros** e não pode ser clicado.
+- O coletor encontra os livros pelo nome deles no idioma do seu jogo. Se você não tiver nenhum, o botão **Iniciar** mostra
+  **Sem livros** e não pode ser clicado.
 
 ## Como usar
 
 <Steps>
 
-1. Confira a opção **Nome do item do livro de autógrafos** (veja abaixo) para o idioma do seu jogo e salve.
-2. Abra a página do seu inventário. O registro diz quantos livros foram encontrados.
-3. Clique em **Iniciar**.
-4. Deixe a página aberta. O registro mostra cada personagem que o coletor visita e cada autógrafo que ele consegue.
-5. Para parar, saia da página ou recarregue-a. Não existe botão de parar.
+1. Abra a página do seu inventário. O registro diz quantos livros foram encontrados.
+2. Clique em **Iniciar**.
+3. Deixe a página aberta. O registro mostra cada personagem que o coletor visita e cada autógrafo que ele consegue.
+4. Para parar, saia da página ou recarregue-a. Não existe botão de parar.
 
 </Steps>
 
@@ -54,11 +53,6 @@ A caixa contém:
   navegador, para não tentar com eles várias vezes. Clique em **Limpar personagens bloqueados** para esvaziar essa lista e
   deixar que ele tente com eles de novo.
 
-<Aside type="note">
-O texto de ajuda dentro da caixa do jogo diz que o nome do livro fica em **Opções Diversas**. Na verdade ele fica na aba
-**Coletor de Autógrafos** da página de opções.
-</Aside>
-
 ## Opções
 
 As opções ficam na aba **Coletor de Autógrafos** da página de opções.
@@ -69,7 +63,6 @@ As opções ficam na aba **Coletor de Autógrafos** da página de opções.
 |---|---|---|---|
 | **Ativar coleta de autógrafos** | Mostra a caixa Coletar Autógrafos na página do seu inventário. Desligue para esconder a caixa. | Ligado | – |
 | **Rolar a visualização até a última linha do registro.** | Enquanto o coletor está rodando, a página rola para que a linha mais recente do registro esteja sempre visível. | Ligado | – |
-| **Nome do item do livro de autógrafos** | O nome do item livro de autógrafos no idioma do seu jogo. O coletor procura itens com esse nome no seu inventário. Letras maiúsculas e minúsculas precisam corresponder. | Autograph Book | Precisa corresponder ao nome no seu inventário. |
 | **Máximo de linhas do registro** | Quantas linhas o registro guarda. Quando o registro está cheio, a linha mais antiga é removida. 0 guarda todas as linhas. | 0 (sem limite) | 0 ou mais |
 
 ### Manter Ativo

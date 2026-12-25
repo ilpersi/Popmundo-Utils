@@ -85,7 +85,7 @@ Add `--lang pt_BR` or `--lang tr` (or `--lang all`) for the other languages. `L`
 | Options page | `node capture.mjs options-page` | Extension page, no login. |
 | Pop-up options | `L node capture.mjs skill-popup --live` | |
 | Always on | `L node capture.mjs always-on --live` | Your character must be in a city with known open houses, in a band, with usable items. |
-| Autograph Collector | `L node capture.mjs autograph-collector --live` | `--book "<name>"` if your book has another name; `--run` for the log. |
+| Autograph Collector | `L node capture.mjs autograph-collector --live` | You need an autograph book in your inventory. `--run` for the log. |
 | Call All Friends | `L node capture.mjs call-all-friends --live` | `--run` for the status line. |
 | Enhanced Links | `L node capture.mjs enhanced-links --live` | |
 | Mass Interact | `L node capture.mjs mass-interact --live` | `--run` for the status line. |

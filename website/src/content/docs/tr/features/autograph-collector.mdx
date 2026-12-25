@@ -3,7 +3,7 @@ title: İmza Toplayıcı
 description: Tüm imza defterlerinizle, şehrinizdeki ünlülerden otomatik olarak imza toplayın.
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
 İmza Toplayıcı, envanterinizdeki imza defterlerini kullanarak şehrinizdeki ünlü karakterlerden imza toplar. **Başlat**'a
 bir kez basarsınız. Uzantı uygun bir ünlü karakter bulur, karakterinizi onun bulunduğu mekana götürür, onun üzerinde bir
@@ -27,18 +27,17 @@ Kutuda şunlar bulunur:
 
 - Envanterinizde bir ya da daha fazla imza defteri olmalıdır.
 - Karakteriniz bir şehirde olmalı, seyahat ediyor olmamalı ve meşgul olmamalıdır (örneğin kayıt, prova ya da randevu).
-- **İmza defteri eşya adı** seçeneği, defterin adıyla envanterinizde göründüğü şekliyle, oyun dilinizde tam olarak
-  eşleşmelidir. Eşleşmezse **Başlat** düğmesinde **Defter yok** yazar ve düğmeye tıklanamaz.
+- Toplayıcı, defterleri oyun dilinizdeki adlarıyla bulur. Hiç defteriniz yoksa **Başlat** düğmesinde **Defter yok** yazar
+  ve düğmeye tıklanamaz.
 
 ## Nasıl kullanılır
 
 <Steps>
 
-1. Oyun diliniz için **İmza defteri eşya adı** seçeneğini (aşağıya bakın) kontrol edin ve kaydedin.
-2. Envanter sayfanızı açın. Günlük, kaç defter bulunduğunu söyler.
-3. **Başlat**'a tıklayın.
-4. Sayfayı açık bırakın. Günlük, toplayıcının ziyaret ettiği her karakteri ve aldığı her imzayı gösterir.
-5. Durdurmak için sayfadan ayrılın ya da sayfayı yeniden yükleyin. Durdur düğmesi yoktur.
+1. Envanter sayfanızı açın. Günlük, kaç defter bulunduğunu söyler.
+2. **Başlat**'a tıklayın.
+3. Sayfayı açık bırakın. Günlük, toplayıcının ziyaret ettiği her karakteri ve aldığı her imzayı gösterir.
+4. Durdurmak için sayfadan ayrılın ya da sayfayı yeniden yükleyin. Durdur düğmesi yoktur.
 
 </Steps>
 
@@ -51,11 +50,6 @@ Kutuda şunlar bulunur:
   **engellenenler** listesine koyar. Bu listeyi boşaltıp onları yeniden denemesini sağlamak için **Engellenen
   karakterleri temizle**'ye tıklayın.
 
-<Aside type="note">
-Oyundaki kutunun içindeki yardım metni, defter adının **Çeşitli Seçenekler** altında olduğunu söyler. Aslında
-seçenekler sayfasının **İmza Toplayıcı** sekmesindedir.
-</Aside>
-
 ## Seçenekler
 
 Seçenekler, seçenekler sayfasının **İmza Toplayıcı** sekmesindedir.
@@ -66,7 +60,6 @@ Seçenekler, seçenekler sayfasının **İmza Toplayıcı** sekmesindedir.
 |---|---|---|---|
 | **İmza toplamayı etkinleştir** | Envanter sayfanızda İmza Topla kutusunu gösterir. Kutuyu gizlemek için kapatın. | Açık | – |
 | **Görünümü günlüğün son satırına kaydır.** | Toplayıcı çalışırken sayfa, en yeni günlük satırı her zaman görünür olacak şekilde kayar. | Açık | – |
-| **İmza defteri eşya adı** | İmza defteri eşyasının oyun dilinizdeki adı. Toplayıcı envanterinizde bu ada sahip eşyaları arar. Büyük ve küçük harfler eşleşmelidir. | Autograph Book | Envanterinizdeki adla eşleşmelidir. |
 | **Günlük En Fazla Satır** | Günlüğün kaç satır tuttuğu. Günlük dolduğunda en eski satır silinir. 0 her satırı tutar. | 0 (sınır yok) | 0 veya daha fazla |
 
 ### Oturumu Açık Tut
