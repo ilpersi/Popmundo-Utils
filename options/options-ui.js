@@ -585,6 +585,7 @@ function applyChipGroupAction(groupKey, action) {
 // and non-matching items are hidden via .pm-search-hidden. Clearing the
 // query restores the pre-search tab state (saved as data-pre-search-d-none
 // on each tab section the first time we enter search mode).
+// A tab whose sidebar entry is hidden (Developer, in a store install) is skipped.
 // ─────────────────────────────────────────────────────────────────────────────
 
 function setupGlobalSearchKbdHint() {
@@ -637,6 +638,9 @@ function applyGlobalSearch(query, opts) {
     let totalMatches = 0;
 
     document.querySelectorAll('.tab-content-section').forEach(section => {
+        const navItem = new CssSelectorHelper(`.sidebar-nav [data-tab="${section.id}"]`).getSingle();
+        if (navItem?.classList.contains('d-none')) return;
+
         let sectionMatches = 0;
 
         // Match chips by their searchable label text. Enhanced Links chips
