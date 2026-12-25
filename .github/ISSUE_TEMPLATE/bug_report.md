@@ -40,7 +40,7 @@ The extension can gather most of what we need into one block of text — no DevT
 paste here
 ```
 
-*Contains recent extension errors and warnings, sync/local storage usage, your current character's id and name, extension version, and the URL you were on. No passwords or personal data.*
+*Contains recent extension errors and warnings, sync/local storage usage, your current character's id and name, and extension version. It can also include the ids of your other characters, the names of your friends and the addresses of the pages where the errors happened. No passwords.*
 
 **Desktop (please complete the following information):**
  - OS: [e.g. macOS 14, Windows 11]

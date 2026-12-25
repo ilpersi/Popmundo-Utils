@@ -638,8 +638,8 @@
         "description": "Placeholder text for the filter input injected above enhanced select elements"
     },
     "optMiscMessageHelper": {
-        "message": "Mesaj yardımcısı",
-        "description": "Label for the message helper option"
+        "message": "Mekan sahipleri için bilet fiyatı mesajı",
+        "description": "Label for the option that adds, on the band's future show page, a ready-made message asking the venue owner to set the ticket price"
     },
     "optMiscGroupNavigation": {
         "message": "Gezinme",
@@ -674,7 +674,7 @@
         "description": "Title for the diagnostics card on the Misc tab"
     },
     "optDiagDescription": {
-        "message": "Bir hata bildirirken \"Tanılamayı kopyala\"ya tıklayın ve sonucu GitHub sorununuza yapıştırın. Sonuç, eklentinin en son hatalarını ve depolama ile karakter bilgilerini içerir — parola veya kişisel veri içermez.",
+        "message": "Bir hata bildirirken \"Tanılamayı kopyala\"ya tıklayın ve sonucu GitHub sorununuza yapıştırın. Sonuç, eklentinin en son hatalarını, depolama kullanımını ve geçerli karakterinizin kimliğini ve adını içerir. Diğer karakterlerinizin kimliklerini, arkadaşlarınızın adlarını ve hataların oluştuğu sayfaların adreslerini de içerebilir. Parola içermez.",
         "description": "Explainer text for the diagnostics card"
     },
     "optDiagCopyBtn": {

@@ -63,7 +63,7 @@ The extension has a button that gathers everything we need into one block of tex
 paste here
 ```
 
-> **What's in it?** Recent extension errors and warnings, sync/local storage usage, your current character's id and name, extension version, and the URL you were on. No passwords or personal data.
+> **What's in it?** Recent extension errors and warnings, sync/local storage usage, your current character's id and name, and extension version. It can also include the ids of your other characters, the names of your friends and the addresses of the pages where the errors happened. No passwords.
 
 ## 5. Screenshots *(if anything looked unusual on the Popmundo page)*
 
