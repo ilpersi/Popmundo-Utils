@@ -50,6 +50,7 @@
     "steps": [
       {
         "target": "during",
+        "badgeSide": "top",
         "text": {
           "en": "Keep the page open. The status line shows which character is being checked and how many interactions have been done.",
           "pt_BR": "Mantenha a página aberta. A linha de status mostra qual personagem está sendo verificado e quantas interações já foram feitas.",
@@ -58,6 +59,7 @@
       },
       {
         "target": "end",
+        "badgeSide": "top",
         "text": {
           "en": "At the end it says how many interactions were done with how many characters.",
           "pt_BR": "No final, ela diz quantas interações foram feitas com quantos personagens.",
