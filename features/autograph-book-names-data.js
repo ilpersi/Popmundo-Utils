@@ -11,6 +11,29 @@
 
 // eslint-disable-next-line no-unused-vars
 const AUTOGRAPH_BOOK_NAMES_DB = {
+    1: "Autografbok", // Swedish
     2: "Autograph Book", // US English
+    3: "Autogrammbuch", // German
+    4: "Libro Autografi", // Italian
+    5: "Carnet d'autographes", // French
+    6: "Libro de autógrafos", // Spanish
+    7: "Autografbok", // Norwegian
+    8: "Autografbog", // Danish
+    9: "Nimikirjoituskirja", // Suomi
+    10: "Handtekeningenboek", // Dutch
+    11: "Livro de Autógrafos", // Portuguese
+    13: "Album z autografami", // Polish
+    14: "Альбом для автографов", // Russian
+    19: "İmza Defteri", // Turkish
+    23: "Carte pentru Autografe", // Romanian
+    24: "Autograph Book", // UK English
+    33: "Autogramos könyv", // Hungarian
+    36: "Autogrammiraamat", // Estonian
+    39: "Knjiga autograma", // Croatian
+    43: "Книга за автографи", // Bulgarian
     50: "Livro de autógrafos", // Portuguese, Brazil
+    51: "Libro de autógrafos", // Spanish, Latin American
+    56: "Autografų knyga", // Lithuanian
+    60: "Libro de autógrafos", // Spanish, Argentina
+    106: "签名簿", // Chinese, Mainland
 };
