@@ -638,8 +638,8 @@
         "description": "Placeholder text for the filter input injected above enhanced select elements"
     },
     "optMiscMessageHelper": {
-        "message": "Message helper",
-        "description": "Label for the message helper option"
+        "message": "Ticket price message for venue owners",
+        "description": "Label for the option that adds, on the band's future show page, a ready-made message asking the venue owner to set the ticket price"
     },
     "optMiscGroupNavigation": {
         "message": "Navigation",
@@ -674,7 +674,7 @@
         "description": "Title for the diagnostics card on the Misc tab"
     },
     "optDiagDescription": {
-        "message": "When reporting a bug, click \"Copy diagnostics\" and paste the result into your GitHub issue. It contains the most recent extension errors plus storage and character info — no passwords or personal data.",
+        "message": "When reporting a bug, click \"Copy diagnostics\" and paste the result into your GitHub issue. It contains the most recent extension errors, storage usage, and the id and name of your current character. It can also include the ids of your other characters, the names of your friends and the addresses of the pages where the errors happened. It does not contain passwords.",
         "description": "Explainer text for the diagnostics card"
     },
     "optDiagCopyBtn": {

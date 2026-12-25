@@ -638,8 +638,8 @@
         "description": "Placeholder text for the filter input injected above enhanced select elements"
     },
     "optMiscMessageHelper": {
-        "message": "Assistente de mensagens",
-        "description": "Label for the message helper option"
+        "message": "Mensagem sobre o preço do ingresso para donos de casas de show",
+        "description": "Label for the option that adds, on the band's future show page, a ready-made message asking the venue owner to set the ticket price"
     },
     "optMiscGroupNavigation": {
         "message": "Navegação",
@@ -674,7 +674,7 @@
         "description": "Title for the diagnostics card on the Misc tab"
     },
     "optDiagDescription": {
-        "message": "Ao relatar um bug, clique em \"Copiar diagnóstico\" e cole o resultado na sua issue do GitHub. Ele contém os erros mais recentes da extensão, além de informações de armazenamento e do personagem — sem senhas nem dados pessoais.",
+        "message": "Ao relatar um bug, clique em \"Copiar diagnóstico\" e cole o resultado na sua issue do GitHub. Ele contém os erros mais recentes da extensão, o uso de armazenamento e o id e o nome do seu personagem atual. Também pode incluir os ids dos seus outros personagens, os nomes dos seus amigos e os endereços das páginas onde os erros aconteceram. Não contém senhas.",
         "description": "Explainer text for the diagnostics card"
     },
     "optDiagCopyBtn": {
