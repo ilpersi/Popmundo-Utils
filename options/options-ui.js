@@ -1324,6 +1324,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const hidden = document.getElementById(storageKey);
             const select = document.getElementById(storageKey + '_char_select');
             const charId = select ? select.value : null;
+            // With no character selected this clears every character's list, so ask first.
+            if (!charId && !window.confirm(chrome.i18n.getMessage('optExcludeListRemoveAllConfirm'))) return;
             let map = {};
             try { map = JSON.parse(hidden?.value || '{}'); } catch (_) {}
             if (charId) {

@@ -210,7 +210,7 @@
         "description": "Label for the excluded characters list in Call All Friends"
     },
     "optCafExcludedCharsTooltip": {
-        "message": "Os personagens adicionados aqui serão ignorados durante as ligações. Adicione-os usando o botão Excluir no jogo.",
+        "message": "Os personagens adicionados aqui serão ignorados durante as ligações. Para adicionar um, clique no ícone ✅ ao lado do nome dele no jogo, para que ele vire 🚫.",
         "description": "Tooltip for the excluded characters list in Call All Friends"
     },
     "optExcludeListEmpty": {
@@ -224,6 +224,10 @@
     "optExcludeListRemoveAll": {
         "message": "Remover Todos",
         "description": "Button text to clear an entire exclusion list"
+    },
+    "optExcludeListRemoveAllConfirm": {
+        "message": "Nenhum personagem está selecionado. Isso esvazia as listas de exclusões de todos os seus personagens para esta funcionalidade. Continuar?",
+        "description": "Question asked before Remove All clears the exclusion lists of every character, when no character is selected"
     },
     "optElTitle": {
         "message": "Links Aprimorados",
@@ -554,7 +558,7 @@
         "description": "Label for the excluded characters list in Mass Interact"
     },
     "optMiExcludedCharsTooltip": {
-        "message": "Os personagens adicionados aqui serão ignorados durante a interação em massa. Adicione-os usando o botão Excluir no jogo.",
+        "message": "Os personagens adicionados aqui serão ignorados durante a interação em massa. Para adicionar um, clique no ícone ✅ ao lado do nome dele no jogo, para que ele vire 🚫.",
         "description": "Tooltip for the excluded characters list in Mass Interact"
     },
     "miExclude": {
