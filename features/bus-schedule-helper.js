@@ -1614,12 +1614,6 @@ chrome.storage.onChanged.addListener(function (changes, namespace) {
                     case 'tb_hour_range':
                         bookRange = newValue;
                         break;
-                    case 'enhanced_links_font_size':
-                        enhancedLinksFontSize = newValue;
-                        break;
-                    case 'searchable_selects':
-                        searchable_selects = newValue;
-                        break;
                     default:
                         // The batch scheduler reads its options when the page is loaded
                         if (!Object.hasOwn(BatchScheduler.OPTION_DEFAULTS, key)) reload = false;
