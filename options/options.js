@@ -371,23 +371,71 @@ function loadCheckBox(optionName, optionValue) {
     }
 }
 
-function loadInteger(optionName, optionValue) {
-    let formElem = document.getElementById(optionName);
+/**
+ * Turns a value into a valid number for an option: an integer inside the min/max attributes of its form element,
+ * or the default when the value is not a number (an empty field, for example). The attributes are the only place
+ * where the ranges are written: browsers enforce them only when a <form> is submitted, and this page has none.
+ *
+ * @param {string} optionName
+ * @param {*} value
+ * @param {number} defaultValue
+ * @return {number}
+ */
+function normalizeInteger(optionName, value, defaultValue) {
+    // Not parseInt(): it reads "1e2", which a number field accepts, as 1
+    let result = Math.trunc(parseFloat(value));
+    if (!Number.isFinite(result)) return defaultValue;
 
-    if (formElem != null) {
-        formElem.value = parseInt(optionValue);
-    }
-}
-
-function saveInteger(optionName, defaultVaule) {
-    let result = parseInt(defaultVaule);
-
-    let intElem = document.getElementById(optionName);
-    if (intElem != null) {
-        result = parseInt(intElem.value);
-    }
+    // parseFloat() gives NaN for a missing attribute: no limit on that side
+    const formElem = new CssSelectorHelper(`#${optionName}`).getSingle();
+    const min = parseFloat(formElem?.getAttribute('min'));
+    const max = parseFloat(formElem?.getAttribute('max'));
+    if (result < min) result = min;
+    if (result > max) result = max;
 
     return result;
+}
+
+function loadInteger(optionName, optionValue) {
+    const formElem = new CssSelectorHelper(`#${optionName}`).getSingle();
+    const { default: defaultValue } = optionDetails.find(option => option.name === optionName);
+
+    if (formElem) formElem.value = normalizeInteger(optionName, optionValue, defaultValue);
+}
+
+function saveInteger(optionName, defaultValue) {
+    const formElem = new CssSelectorHelper(`#${optionName}`).getSingle();
+    if (!formElem) return defaultValue;
+
+    const result = normalizeInteger(optionName, formElem.value, defaultValue);
+    formElem.value = result;
+
+    return result;
+}
+
+/**
+ * Corrects the number fields as soon as the player leaves them, so that the number that will be saved is visible.
+ */
+function correctNumberFields() {
+    optionDetails.filter(option => option.save_cb === saveInteger).forEach(option => {
+        const numberElem = new CssSelectorHelper(`input[type="number"]#${option.name}`).getSingle();
+        numberElem?.addEventListener('change', () => saveInteger(option.name, option.default));
+    });
+}
+
+/**
+ * Stores the right number for the options saved with a wrong one by older versions, which did not check them.
+ *
+ * @param {Object} items The stored options
+ */
+function repairStoredIntegers(items) {
+    const repaired = {};
+    optionDetails.filter(option => option.save_cb === saveInteger).forEach(option => {
+        const value = normalizeInteger(option.name, items[option.name], option.default);
+        if (value !== items[option.name]) repaired[option.name] = value;
+    });
+
+    if (Object.keys(repaired).length > 0) chrome.storage.sync.set(repaired);
 }
 
 function saveSelect(optionName, optionValue) {
@@ -493,8 +541,10 @@ function restore_options() {
             if (optionsLoadCB.hasOwnProperty(option))
                 optionsLoadCB[option](option, items[option]);
         }
+        repairStoredIntegers(items);
         document.dispatchEvent(new CustomEvent('pm:options-restored'));
     });
 }
 document.addEventListener('DOMContentLoaded', restore_options);
+document.addEventListener('DOMContentLoaded', correctNumberFields);
 document.getElementById('save').addEventListener('click', save_options);

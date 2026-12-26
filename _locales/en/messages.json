@@ -242,7 +242,7 @@
         "description": "Category label for general enhanced links options"
     },
     "optElFontSize": {
-        "message": "Icons Font Size",
+        "message": "Icons Font Size (8–48)",
         "description": "Label for the enhanced links font size option"
     },
     "optElGroupBand": {
