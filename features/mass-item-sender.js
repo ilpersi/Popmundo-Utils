@@ -57,7 +57,9 @@
             overflowY: 'auto',
             marginBottom: '2px',
             border: '1px solid #999',
+            // Set both: the Dark skin's inherited text color is white
             background: '#fff',
+            color: '#000',
             boxShadow: '0 -2px 8px rgba(0,0,0,0.15)'
         },
         DD_PROGRESS: { visibility: 'hidden', whiteSpace: 'nowrap', fontSize: '0.95em', opacity: 0.92, marginLeft: '8px' },
@@ -71,7 +73,8 @@
             paddingLeft: '24px',
             paddingBottom: '2px',
             color: '#555'
-        }
+        },
+        CB_OFFERED_HINT_LINK: { color: 'inherit', textDecoration: 'underline' }
     };
 
     // =============================================================================
@@ -424,6 +427,7 @@
                 $hint.html(chrome.i18n.getMessage('misItemOfferedHintHtml',
                     [`<a href="${itemsOfferedUrl}" target="_blank" rel="noopener noreferrer">Items offered</a>`]
                 ));
+                $hint.find('a').css(STYLES.CB_OFFERED_HINT_LINK);
                 const $rowWrap = JQ('<div>', {
                     class: 'popmundo-utils-mis-offered-row-wrap'
                 });
