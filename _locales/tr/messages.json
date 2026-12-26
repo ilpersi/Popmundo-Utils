@@ -242,7 +242,7 @@
         "description": "Category label for general enhanced links options"
     },
     "optElFontSize": {
-        "message": "Simge Yazı Boyutu",
+        "message": "Simge Yazı Boyutu (8–48)",
         "description": "Label for the enhanced links font size option"
     },
     "optElGroupBand": {
