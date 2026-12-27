@@ -4511,8 +4511,8 @@
         }
     },
     "tvCantFormatAmbiguous": {
-        "message": "The date format can't be learnt today ($TEXT$: the day and the month are the same number). Visit the band's Schedule page, or try again tomorrow.",
-        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the day and the month of today's date are the same number, so their order cannot be learnt",
+        "message": "The date format can't be learnt today: the order of the day, the month and the year can't be told from $TEXT$. Try again tomorrow.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: two numbers of today's date are the same (the day and the month, or the day and a two-digit year), so their order cannot be learnt",
         "placeholders": {
             "text": {
                 "content": "$1",
@@ -4609,10 +4609,6 @@
     "tvMeridiemAfternoon": {
         "message": "Afternoon",
         "description": "TV appearance checker of the Artist TV Appearances page: answer button: the word means afternoon"
-    },
-    "tvMeridiemNoWord": {
-        "message": "Your dates use a 12-hour clock, but no time was read yet: visit the band's Schedule page, then come back.",
-        "description": "TV appearance checker of the Artist TV Appearances page: message when the dates use a 12-hour clock but no time with its word was read yet"
     },
     "tvCityDate": {
         "message": "$CITY$ · $DATE$",
