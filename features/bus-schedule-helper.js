@@ -1419,6 +1419,20 @@ function canBookTransports(contextNode = document) {
     return isBand && canBook;
 }
 
+/**
+ * Tells if a date or a time of the schedule is the one of a booking form option. The game writes both in the format of
+ * the account, so their texts are compared, not parsed. Spaces don't count: ScheduleItem removes them from its date and
+ * time, but the options have them in some formats ("4:00 PM", "2026. 12. 27.").
+ *
+ * @param {HTMLOptionElement} option An option of the departure date or time select
+ * @param {string} text The date or the time of a ScheduleItem
+ * @return {boolean}
+ */
+function isScheduleOption(option, text) {
+    const withoutSpaces = value => String(value || '').replace(/\s+/g, '');
+    return withoutSpaces(option.textContent) === withoutSpaces(text);
+}
+
 function manageTourBusHelper() {
     // If feature is disabled, we do nothing.
     if (!isEnabled) return;
@@ -1467,7 +1481,7 @@ function manageTourBusHelper() {
                             // Departure date value
                             let departureDateValue = '', departureDateTxt = '';
                             let depDateOptions = new CssSelectorHelper('option', departureDateNode).getAll();
-                            let departureOptionNodeValue = Array.from(depDateOptions).find(opt => opt.textContent.includes(previousShow.date));
+                            let departureOptionNodeValue = Array.from(depDateOptions).find(opt => isScheduleOption(opt, previousShow.date));
 
                             if (departureOptionNodeValue) {
                                 departureDateValue = departureOptionNodeValue.getAttribute('value');
@@ -1484,8 +1498,7 @@ function manageTourBusHelper() {
                             if (bookAfter === 'previous_show' || (bookAfter === 'previous_event' && eventsBetween.length === 0)) {
                                 for (let i = 0; i < timeOptionValueNodes.length; i++) {
                                     let timeOptionNode = timeOptionValueNodes[i];
-                                    let timeValue = timeOptionNode.textContent;
-                                    if (timeValue == previousShow.time) {
+                                    if (isScheduleOption(timeOptionNode, previousShow.time)) {
                                         let valueIndex = i + bookRange;
 
                                         // This may happen if previous show is at 22:00
@@ -1504,8 +1517,7 @@ function manageTourBusHelper() {
 
                                 for (let i = 0; i < timeOptionValueNodes.length; i++) {
                                     let timeOptionNode = timeOptionValueNodes[i];
-                                    let timeValue = timeOptionNode.textContent;
-                                    if (timeValue == lastEvent.time) {
+                                    if (isScheduleOption(timeOptionNode, lastEvent.time)) {
                                         let valueIndex = i + bookRange;
 
                                         // This may happen if previous show is at 22:00
