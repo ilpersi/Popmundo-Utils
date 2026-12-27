@@ -23,7 +23,8 @@ chrome.runtime.onStartup.addListener(() => {
 
 // ---------------------------------------------------------------------------
 // Default reminders – seeded once on first initialization of the feature.
-// BBCode tags are stored as-is and resolved at display time in the content script.
+// The texts are saved in the browser's language. BBCode tags are stored as-is and
+// resolved at display time in the content script.
 // ---------------------------------------------------------------------------
 const REMINDER_DEFAULTS = [
     {
@@ -33,8 +34,8 @@ const REMINDER_DEFAULTS = [
         forPopmundo: true,
         forGreatHeist: true,
         active: true,
-        text: 'Remember to visit [localeid=4141 name="Stockholm\'s Graveyard"] and use the [itemdetailsid=103487217 name="Frank Blomdahl Minneslund"] Monolith to get 3 experience points.',
-        description: "Stockholm's Graveyard monolith for 3 XP",
+        textKey: 'remDay27',
+        descriptionKey: 'remDay27Description',
     },
     {
         id: 'default-pm-tgh-day-28',
@@ -43,8 +44,8 @@ const REMINDER_DEFAULTS = [
         forPopmundo: true,
         forGreatHeist: true,
         active: true,
-        text: 'Is the Day of the Dead!',
-        description: 'Day of the Dead',
+        textKey: 'remDay28',
+        descriptionKey: 'remDay28Description',
     },
     {
         id: 'default-pm-tgh-day-40',
@@ -53,8 +54,8 @@ const REMINDER_DEFAULTS = [
         forPopmundo: true,
         forGreatHeist: true,
         active: true,
-        text: "Is St Kobe's Day! Investigate the Statues of Celestial Beauty in Johannesburg, Moscow, Singapore, and Troms\u00f8 to go on an adventurous quest for improved music genre skills.",
-        description: "St Kobe's Day",
+        textKey: 'remDay40',
+        descriptionKey: 'remDay40Description',
     },
     {
         id: 'default-pm-tgh-day-48',
@@ -63,8 +64,8 @@ const REMINDER_DEFAULTS = [
         forPopmundo: true,
         forGreatHeist: true,
         active: true,
-        text: 'Remember to use your Halloween Horror!',
-        description: 'Halloween Horror',
+        textKey: 'remDay48',
+        descriptionKey: 'remDay48Description',
     },
     {
         id: 'default-pm-tgh-day-52',
@@ -73,8 +74,8 @@ const REMINDER_DEFAULTS = [
         forPopmundo: true,
         forGreatHeist: true,
         active: true,
-        text: 'Is Christmas!',
-        description: 'Christmas Day',
+        textKey: 'remDay52',
+        descriptionKey: 'remDay52Description',
     },
     {
         id: 'default-pm-tgh-day-54',
@@ -83,8 +84,8 @@ const REMINDER_DEFAULTS = [
         forPopmundo: true,
         forGreatHeist: true,
         active: true,
-        text: 'Remember to wear your Marvin T-Shirt to increase your star quality and get one experience point.',
-        description: 'Marvin T-Shirt day',
+        textKey: 'remDay54',
+        descriptionKey: 'remDay54Description',
     },
     {
         id: 'default-tgh-thursday',
@@ -93,31 +94,113 @@ const REMINDER_DEFAULTS = [
         forPopmundo: false,
         forGreatHeist: true,
         active: true,
+        textKey: 'remThursdayCards',
+        descriptionKey: 'remThursdayCardsDescription',
+    },
+];
+
+// The texts of the default reminders as they were saved before they were translated. They are only used to
+// recognise the reminders the player never edited (see localizeUntouchedReminder): do not update them.
+const ORIGINAL_REMINDER_TEXTS = {
+    'default-pm-tgh-day-27': {
+        text: 'Remember to visit [localeid=4141 name="Stockholm\'s Graveyard"] and use the [itemdetailsid=103487217 name="Frank Blomdahl Minneslund"] Monolith to get 3 experience points.',
+        description: "Stockholm's Graveyard monolith for 3 XP",
+    },
+    'default-pm-tgh-day-28': {
+        text: 'Is the Day of the Dead!',
+        description: 'Day of the Dead',
+    },
+    'default-pm-tgh-day-40': {
+        text: "Is St Kobe's Day! Investigate the Statues of Celestial Beauty in Johannesburg, Moscow, Singapore, and Troms\u00f8 to go on an adventurous quest for improved music genre skills.",
+        description: "St Kobe's Day",
+    },
+    'default-pm-tgh-day-48': {
+        text: 'Remember to use your Halloween Horror!',
+        description: 'Halloween Horror',
+    },
+    'default-pm-tgh-day-52': {
+        text: 'Is Christmas!',
+        description: 'Christmas Day',
+    },
+    'default-pm-tgh-day-54': {
+        text: 'Remember to wear your Marvin T-Shirt to increase your star quality and get one experience point.',
+        description: 'Marvin T-Shirt day',
+    },
+    'default-tgh-thursday': {
         text: 'It is Thursday, remember to get your free cards!',
         description: 'Thursday free cards (The Great Heist)',
     },
-];
+};
+
+/**
+ * Builds the reminder object to save from an entry of REMINDER_DEFAULTS, with its texts in the browser's language.
+ *
+ * @param {Object} reminderDefault  An entry of REMINDER_DEFAULTS
+ * @return {Object} The reminder, as the options page and the content script expect it
+ */
+function buildDefaultReminder({ textKey, descriptionKey, ...reminder }) {
+    return {
+        ...reminder,
+        text: chrome.i18n.getMessage(textKey),
+        description: chrome.i18n.getMessage(descriptionKey),
+    };
+}
+
+/**
+ * Translates a saved default reminder. The text and the description are replaced only while they still are the
+ * original English ones, so anything the player wrote is kept, and so are the day, the games and the active flag.
+ *
+ * @param {Object} reminder  A saved reminder
+ * @return {Object} The translated reminder, or the same one when there is nothing to translate
+ */
+function localizeUntouchedReminder(reminder) {
+    const original = ORIGINAL_REMINDER_TEXTS[reminder.id];
+    const reminderDefault = REMINDER_DEFAULTS.find(r => r.id === reminder.id);
+    if (!original || !reminderDefault) return reminder;
+
+    const localized = buildDefaultReminder(reminderDefault);
+    return {
+        ...reminder,
+        text: reminder.text === original.text ? localized.text : reminder.text,
+        description: reminder.description === original.description ? localized.description : reminder.description,
+    };
+}
 
 /**
  * Seeds default reminders into sync storage on the first initialization of the
  * reminders feature. Safe for both new installs and upgrades: duplicate IDs are
- * skipped, and the reminders_initialized flag prevents repeated seeding.
+ * skipped, and the reminders_initialized flag prevents repeated seeding. An empty
+ * list always gets the defaults back, also when the player deleted every reminder.
+ *
+ * Reminders saved before the defaults were translated are in English: the first time,
+ * the ones the player never edited are translated too (reminders_localized flag).
  *
  * Uses callback-based storage API (not async/await) so Chrome can reliably
  * track the pending I/O and keep the service worker alive until completion.
  */
 function initDefaultReminders() {
-    chrome.storage.sync.get({ reminders_initialized: false, user_reminders: [] }, function (data) {
+    chrome.storage.sync.get({ reminders_initialized: false, reminders_localized: false, user_reminders: [] }, function (data) {
         if (chrome.runtime.lastError) return;
+        let reminders = data.user_reminders || [];
+
         // Guard: also check that reminders are actually present, in case a
         // previous run set the flag but the storage write for the reminders
         // was lost (e.g. service worker killed mid-flight).
-        if (data.reminders_initialized && (data.user_reminders || []).length > 0) return;
+        const seed = !data.reminders_initialized || reminders.length === 0;
+        if (!seed && data.reminders_localized) return;
 
-        const existingIds = new Set((data.user_reminders || []).map(r => r.id));
-        const toAdd = REMINDER_DEFAULTS.filter(r => !existingIds.has(r.id));
-        const merged = [...(data.user_reminders || []), ...toAdd];
-        chrome.storage.sync.set({ user_reminders: merged, reminders_initialized: true });
+        if (!data.reminders_localized) reminders = reminders.map(localizeUntouchedReminder);
+
+        if (seed) {
+            const existingIds = new Set(reminders.map(r => r.id));
+            const toAdd = REMINDER_DEFAULTS.filter(r => !existingIds.has(r.id)).map(buildDefaultReminder);
+            reminders = [...reminders, ...toAdd];
+        }
+
+        // One write for the reminders and the flags: if it fails, the next start tries again
+        chrome.storage.sync.set({ user_reminders: reminders, reminders_initialized: true, reminders_localized: true }, function () {
+            if (chrome.runtime.lastError) console.warn('Unable to save the default reminders', chrome.runtime.lastError.message);
+        });
     });
 }
 
