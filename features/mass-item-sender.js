@@ -5,7 +5,6 @@
     // Module setup
     // =============================================================================
 
-    let JQ; // set at start-up, once the shared jQuery has loaded (see the end of this file)
     const fetcher = new TimedFetch();
     const notifications = new Notifications();
 
@@ -22,9 +21,6 @@
         DD_PROGRESS: 'popmundo-utils-mis-send-progress',
         BTN_SUBMIT_MULTI: 'popmundo-utils-mis-submit-multi'
     };
-
-    const DD_NS = 'click.popmundoMisDd';
-    const KEY_NS = 'keydown.popmundoMisDd';
 
     /** Form `name` attributes (dollar notation) for Offer Item postback. */
     const FORM_NAMES = {
@@ -89,7 +85,7 @@
      * @returns {HTMLTableElement|null}
      */
     function findYourOffersTable(doc) {
-        const pnlOffers = doc.getElementById('ctl00_cphLeftColumn_ctl00_pnlOffers');
+        const pnlOffers = new CssSelectorHelper('#ctl00_cphLeftColumn_ctl00_pnlOffers', doc).getSingle();
         if (pnlOffers && pnlOffers.previousElementSibling) {
             const t = new CssSelectorHelper('table.data', pnlOffers.previousElementSibling).getSingle();
             if (t) {
@@ -98,7 +94,7 @@
         }
         const yourItemLink = new CssSelectorHelper('a[id*="repYourOffers"][id*="lnkItem"]', doc).getSingle();
         if (yourItemLink) {
-            const t = yourItemLink.closest('table');
+            const t = new CssSelectorHelper('table').getClosest(yourItemLink);
             if (t) {
                 return t;
             }
@@ -141,64 +137,60 @@
     }
 
     /**
-     * @param {JQuery} $select
+     * @param {HTMLSelectElement} select
      * @returns {{ value: string, label: string }[]}
      */
-    function readOptionsFromSelect($select) {
-        /** @type {{ value: string, label: string }[]} */
-        const out = [];
-        $select.find('option').each(function () {
-            const el = this;
-            const rawVal = JQ(el).val();
-            const v = rawVal == null ? '' : String(rawVal);
-            if (v === '') {
-                return;
-            }
-            out.push({
-                value: v,
-                label: (el.textContent || '').trim()
-            });
-        });
-        return out;
+    function readOptionsFromSelect(select) {
+        return new CssSelectorHelper('option', select).getAllArray()
+            .filter(option => option.value !== '')
+            .map(option => ({ value: option.value, label: option.textContent.trim() }));
     }
 
     /**
-     * @param {JQuery} $list Container of item checkboxes.
+     * @param {HTMLElement} list Container of item checkboxes.
+     * @returns {HTMLInputElement[]} Checked checkboxes in DOM list order.
+     */
+    function getCheckedBoxes(list) {
+        return new CssSelectorHelper('.popmundo-utils-mis-cb:checked', list).getAllArray();
+    }
+
+    /**
+     * @param {HTMLElement} list Container of item checkboxes.
      * @returns {number}
      */
-    function getCheckedItemCount($list) {
-        return $list.find('.popmundo-utils-mis-cb:checked').length;
+    function getCheckedItemCount(list) {
+        return getCheckedBoxes(list).length;
     }
 
     /**
      * Checked instance ids in DOM list order.
-     * @param {JQuery} $list
+     * @param {HTMLElement} list
      * @returns {string[]}
      */
-    function getCheckedInstanceIdsOrdered($list) {
-        /** @type {string[]} */
-        const ids = [];
-        $list.find('.popmundo-utils-mis-cb:checked').each(function () {
-            const v = JQ(this).attr('data-value');
-            if (v != null && v !== '') {
-                ids.push(String(v));
-            }
-        });
-        return ids;
+    function getCheckedInstanceIdsOrdered(list) {
+        return getCheckedBoxes(list).map(cb => cb.getAttribute('data-value')).filter(Boolean);
     }
 
     /**
-     * @param {JQuery} $header
-     * @param {JQuery} $list
+     * @param {HTMLElement} list
+     * @param {boolean} disabled
      */
-    function updateMultiSelectSummary($header, $list) {
-        const n = getCheckedItemCount($list);
+    function setCheckboxesDisabled(list, disabled) {
+        new CssSelectorHelper('.popmundo-utils-mis-cb', list).getAll().forEach(cb => { cb.disabled = disabled; });
+    }
+
+    /**
+     * @param {HTMLElement} header
+     * @param {HTMLElement} list
+     */
+    function updateMultiSelectSummary(header, list) {
+        const n = getCheckedItemCount(list);
         if (n === 0) {
-            $header.text(chrome.i18n.getMessage('misPickItemsPlaceholder'));
+            header.textContent = chrome.i18n.getMessage('misPickItemsPlaceholder');
         } else if (n === 1) {
-            $header.text(chrome.i18n.getMessage('misOneItemSelected'));
+            header.textContent = chrome.i18n.getMessage('misOneItemSelected');
         } else {
-            $header.text(chrome.i18n.getMessage('misNItemsSelected', [String(n)]));
+            header.textContent = chrome.i18n.getMessage('misNItemsSelected', [String(n)]);
         }
     }
 
@@ -207,11 +199,11 @@
     // =============================================================================
 
     /**
-     * @param {JQuery} $list Dropdown list root.
+     * @param {HTMLElement} list Dropdown list root.
      * @returns {{ itemInstanceIds: string[] }}
      */
-    function buildMultiOfferPayloadFromList($list) {
-        return { itemInstanceIds: getCheckedInstanceIdsOrdered($list) };
+    function buildMultiOfferPayloadFromList(list) {
+        return { itemInstanceIds: getCheckedInstanceIdsOrdered(list) };
     }
 
     // =============================================================================
@@ -225,11 +217,11 @@
      * @returns {{ ok: true, body: string } | { ok: false, messageKey: string }}
      */
     function buildOfferItemPostBodyFromDoc(htmlDoc, itemInstanceId) {
-        const form = htmlDoc.getElementById(DOM_IDS.ASPNET_FORM);
+        const form = new CssSelectorHelper(`#${DOM_IDS.ASPNET_FORM}`, htmlDoc).getSingle();
         if (!form) {
             return { ok: false, messageKey: 'misOfferFormMissing' };
         }
-        const btnGive = htmlDoc.getElementById(DOM_IDS.BTN_GIVE);
+        const btnGive = new CssSelectorHelper(`#${DOM_IDS.BTN_GIVE}`, htmlDoc).getSingle();
         if (!btnGive) {
             return { ok: false, messageKey: 'misOfferGiveButtonMissing' };
         }
@@ -318,10 +310,10 @@
 
     /**
      * @typedef {{
-     *   $list: JQuery,
-     *   $header: JQuery,
-     *   $btnMulti: JQuery,
-     *   $progress: JQuery,
+     *   list: HTMLElement,
+     *   header: HTMLButtonElement,
+     *   btnMulti: HTMLInputElement,
+     *   progress: HTMLElement,
      *   fetcherInst: TimedFetch,
      *   notificationsInst: Notifications,
      *   isQueueInProgress: { value: boolean },
@@ -330,29 +322,29 @@
      */
 
     /**
-     * @param {JQuery.Event} e
+     * @param {MouseEvent} e
      * @param {SubmitCtx} ctx
      */
     async function handleAlternateSubmitClick(e, ctx) {
-        const { $list, $header, $btnMulti, $progress, fetcherInst, notificationsInst, isQueueInProgress, onAfterQueue } = ctx;
+        const { list, header, btnMulti, progress, fetcherInst, notificationsInst, isQueueInProgress, onAfterQueue } = ctx;
         e.preventDefault();
         e.stopPropagation();
         if (isQueueInProgress.value) {
             return;
         }
-        const payload = buildMultiOfferPayloadFromList($list);
+        const payload = buildMultiOfferPayloadFromList(list);
         if (payload.itemInstanceIds.length === 0) {
             notificationsInst.notifyError('mis-validation', chrome.i18n.getMessage('misOfferNoneSelected'));
             return;
         }
         isQueueInProgress.value = true;
-        $btnMulti.prop('disabled', true);
-        $header.prop('disabled', true);
-        $list.find('.popmundo-utils-mis-cb').prop('disabled', true);
+        btnMulti.disabled = true;
+        header.disabled = true;
+        setCheckboxesDisabled(list, true);
         try {
             await runQueuedOfferItems(fetcherInst, notificationsInst, payload, function (current, total) {
-                $progress.text(chrome.i18n.getMessage('misOfferSendingProgress', [String(current), String(total)]));
-                $progress.css('visibility', 'visible');
+                progress.textContent = chrome.i18n.getMessage('misOfferSendingProgress', [String(current), String(total)]);
+                progress.style.visibility = 'visible';
             });
             if (typeof onAfterQueue === 'function') {
                 await onAfterQueue();
@@ -362,14 +354,14 @@
             notificationsInst.notifyError('mis-error', chrome.i18n.getMessage('misOfferFailed', [err.message || String(err)]));
         } finally {
             isQueueInProgress.value = false;
-            $btnMulti.prop('disabled', false);
-            $header.prop('disabled', false);
+            btnMulti.disabled = false;
+            header.disabled = false;
             if (typeof onAfterQueue !== 'function') {
-                $list.find('.popmundo-utils-mis-cb').prop('disabled', false);
+                setCheckboxesDisabled(list, false);
             }
-            $progress.empty();
-            $progress.css('visibility', 'hidden');
-            updateMultiSelectSummary($header, $list);
+            progress.textContent = '';
+            progress.style.visibility = 'hidden';
+            updateMultiSelectSummary(header, list);
         }
     }
 
@@ -378,198 +370,200 @@
     // =============================================================================
 
     /**
+     * Creates an element with the given properties, attributes and inline styles.
+     * @param {string} tagName
+     * @param {{ props?: Object, attrs?: Object<string, string>, style?: Object }} [options]
+     * @returns {HTMLElement}
+     */
+    function createElement(tagName, { props = {}, attrs = {}, style = {} } = {}) {
+        const el = document.createElement(tagName);
+        Object.assign(el, props);
+        for (const [name, value] of Object.entries(attrs)) {
+            el.setAttribute(name, value);
+        }
+        Object.assign(el.style, style);
+        return el;
+    }
+
+    /**
      * Rebuilds checkbox rows from the current `<select>` options; restores checked state for values in `preservedValues`.
      * Rows whose instance id is in `offeredInstanceIds` are disabled (already offered elsewhere).
-     * @param {JQuery} $select
-     * @param {JQuery} $list
+     * @param {HTMLSelectElement} select
+     * @param {HTMLElement} list
      * @param {Set<string>} [preservedValues]
      * @param {Set<string>} [offeredInstanceIds]
      */
-    function refreshMultiSelectFromSelect($select, $list, preservedValues, offeredInstanceIds) {
+    function refreshMultiSelectFromSelect(select, list, preservedValues, offeredInstanceIds) {
         const preserve = preservedValues instanceof Set ? preservedValues : new Set();
         const offered = offeredInstanceIds instanceof Set ? offeredInstanceIds : new Set();
-        $list.empty();
-        const options = readOptionsFromSelect($select);
+        list.replaceChildren();
+        const options = readOptionsFromSelect(select);
         for (let i = 0; i < options.length; i++) {
             const opt = options[i];
-            const id = 'popmundo-utils-mis-cb-' + i;
             const isOffered = offered.has(opt.value);
-            const $cb = JQ('<input>', {
-                type: 'checkbox',
-                class: 'popmundo-utils-mis-cb lmargin5',
-                id: id,
-                'data-value': opt.value
+            const cb = createElement('input', {
+                props: {
+                    type: 'checkbox',
+                    className: 'popmundo-utils-mis-cb lmargin5',
+                    id: 'popmundo-utils-mis-cb-' + i,
+                    checked: preserve.has(opt.value) && !isOffered,
+                    disabled: isOffered
+                },
+                attrs: { 'data-value': opt.value }
             });
-            if (preserve.has(opt.value) && !isOffered) {
-                $cb.prop('checked', true);
-            }
-            if (isOffered) {
-                $cb.prop('disabled', true).prop('checked', false);
-            }
-            const $span = JQ('<span>').text(opt.label);
-            const $lbl = JQ('<label>', {
-                class: 'popmundo-utils-mis-dd-row' + (isOffered ? ' popmundo-utils-mis-dd-row--offered' : ''),
-                css: isOffered ? STYLES.CB_ROW_OFFERED : STYLES.CB_ROW_NORMAL
+            const span = createElement('span', { props: { textContent: opt.label } });
+            const label = createElement('label', {
+                props: { className: 'popmundo-utils-mis-dd-row' + (isOffered ? ' popmundo-utils-mis-dd-row--offered' : '') },
+                style: isOffered ? STYLES.CB_ROW_OFFERED : STYLES.CB_ROW_NORMAL
             });
-            if (isOffered) {
-                $lbl.attr({
-                    title: chrome.i18n.getMessage('misItemAlreadyOffered'),
-                    'aria-disabled': 'true'
-                });
+            label.append(cb, span);
+            if (!isOffered) {
+                list.append(label);
+                continue;
             }
-            $lbl.append($cb, $span);
-            if (isOffered) {
-                const itemsOfferedUrl = Utils.getServerLink(ITEMS_OFFERED_PATH);
-                const $hint = JQ('<small>', {
-                    class: 'popmundo-utils-mis-offered-hint',
-                    css: STYLES.CB_OFFERED_HINT
-                });
-                $hint.html(chrome.i18n.getMessage('misItemOfferedHintHtml',
-                    [`<a href="${itemsOfferedUrl}" target="_blank" rel="noopener noreferrer">Items offered</a>`]
-                ));
-                $hint.find('a').css(STYLES.CB_OFFERED_HINT_LINK);
-                const $rowWrap = JQ('<div>', {
-                    class: 'popmundo-utils-mis-offered-row-wrap'
-                });
-                $rowWrap.append($lbl, $hint);
-                $list.append($rowWrap);
-            } else {
-                $list.append($lbl);
-            }
+            label.title = chrome.i18n.getMessage('misItemAlreadyOffered');
+            label.setAttribute('aria-disabled', 'true');
+            const itemsOfferedUrl = Utils.getServerLink(ITEMS_OFFERED_PATH);
+            const hint = createElement('small', {
+                props: {
+                    className: 'popmundo-utils-mis-offered-hint',
+                    innerHTML: chrome.i18n.getMessage('misItemOfferedHintHtml',
+                        [`<a href="${itemsOfferedUrl}" target="_blank" rel="noopener noreferrer">Items offered</a>`]
+                    )
+                },
+                style: STYLES.CB_OFFERED_HINT
+            });
+            new CssSelectorHelper('a', hint).getAll().forEach(a => Object.assign(a.style, STYLES.CB_OFFERED_HINT_LINK));
+            const rowWrap = createElement('div', { props: { className: 'popmundo-utils-mis-offered-row-wrap' } });
+            rowWrap.append(label, hint);
+            list.append(rowWrap);
         }
     }
 
     /**
-     * @returns {{ $panel: JQuery, $header: JQuery, $list: JQuery, $wrap: JQuery, $progress: JQuery }}
+     * @returns {{ panel: HTMLElement, header: HTMLButtonElement, list: HTMLElement, progress: HTMLElement }}
      */
     function buildMultiSelectDropdown() {
-        const $panel = JQ('<p>', { id: DOM_IDS.PANEL, class: 'popmundo-utils-mis-multi-panel' });
-        const $wrap = JQ('<div>', { class: 'popmundo-utils-mis-dd-wrap', css: STYLES.DD_WRAP });
-        const $headRow = JQ('<div>', { class: 'popmundo-utils-mis-dd-headrow', css: STYLES.DD_HEAD_ROW });
-        const $header = JQ('<button>', {
-            type: 'button',
-            id: DOM_IDS.DD_HEADER,
-            class: 'cns',
-            text: chrome.i18n.getMessage('misPickItemsPlaceholder'),
-            css: STYLES.DD_HEADER,
-            'aria-expanded': 'false',
-            'aria-haspopup': 'listbox',
-            'aria-controls': DOM_IDS.DD_LIST,
-            'aria-label': chrome.i18n.getMessage('misDdHeaderAria')
+        const panel = createElement('p', { props: { id: DOM_IDS.PANEL, className: 'popmundo-utils-mis-multi-panel' } });
+        const wrap = createElement('div', { props: { className: 'popmundo-utils-mis-dd-wrap' }, style: STYLES.DD_WRAP });
+        const headRow = createElement('div', { props: { className: 'popmundo-utils-mis-dd-headrow' }, style: STYLES.DD_HEAD_ROW });
+        const header = createElement('button', {
+            props: {
+                type: 'button',
+                id: DOM_IDS.DD_HEADER,
+                className: 'cns',
+                textContent: chrome.i18n.getMessage('misPickItemsPlaceholder')
+            },
+            attrs: {
+                'aria-expanded': 'false',
+                'aria-haspopup': 'listbox',
+                'aria-controls': DOM_IDS.DD_LIST,
+                'aria-label': chrome.i18n.getMessage('misDdHeaderAria')
+            },
+            style: STYLES.DD_HEADER
         });
-        $headRow.append($header);
-        const $list = JQ('<div>', { id: DOM_IDS.DD_LIST, class: 'popmundo-utils-mis-dd-list', css: STYLES.DD_LIST });
-        $list.attr({ role: 'listbox', 'aria-multiselectable': 'true' });
-        const $progress = JQ('<span>', {
-            id: DOM_IDS.DD_PROGRESS,
-            class: 'popmundo-utils-mis-send-progress',
-            attr: { 'aria-live': 'polite', role: 'status' },
-            css: STYLES.DD_PROGRESS
+        headRow.append(header);
+        const list = createElement('div', {
+            props: { id: DOM_IDS.DD_LIST, className: 'popmundo-utils-mis-dd-list' },
+            attrs: { role: 'listbox', 'aria-multiselectable': 'true' },
+            style: STYLES.DD_LIST
         });
-        $wrap.append($headRow, $list);
-        $panel.append($wrap);
-        return { $panel, $header, $list, $wrap, $progress };
+        const progress = createElement('span', {
+            props: { id: DOM_IDS.DD_PROGRESS, className: 'popmundo-utils-mis-send-progress' },
+            attrs: { 'aria-live': 'polite', role: 'status' },
+            style: STYLES.DD_PROGRESS
+        });
+        wrap.append(headRow, list);
+        panel.append(wrap);
+        return { panel, header, list, progress };
     }
 
+    /** Removes the document listeners of the open dropdown; null while it is closed. */
+    let dropdownListeners = null;
+
     /**
-     * @param {JQuery} $header
-     * @param {JQuery} $list
+     * @param {HTMLButtonElement} header
+     * @param {HTMLElement} list
      * @param {boolean} open
      */
-    function setDropdownOpen($header, $list, open) {
-        $list.css('display', open ? 'block' : 'none');
-        $header.attr('aria-expanded', open ? 'true' : 'false');
-        JQ(document).off(DD_NS);
-        JQ(document).off(KEY_NS);
+    function setDropdownOpen(header, list, open) {
+        list.style.display = open ? 'block' : 'none';
+        header.setAttribute('aria-expanded', open ? 'true' : 'false');
+        dropdownListeners?.abort();
+        dropdownListeners = null;
         if (!open) {
             return;
         }
-        JQ(document).on(DD_NS, function (ev) {
-            const target = ev.target;
-            if (!target) {
-                return;
+        dropdownListeners = new AbortController();
+        const { signal } = dropdownListeners;
+        document.addEventListener('click', ev => {
+            if (!header.contains(ev.target) && !list.contains(ev.target)) {
+                setDropdownOpen(header, list, false);
             }
-            const $t = JQ(target);
-            if (
-                $t.closest('#' + DOM_IDS.DD_HEADER).length ||
-                $t.closest('#' + DOM_IDS.DD_LIST).length
-            ) {
-                return;
-            }
-            setDropdownOpen($header, $list, false);
-        });
-        JQ(document).on(KEY_NS, function (ev) {
+        }, { signal });
+        document.addEventListener('keydown', ev => {
             if (ev.key === 'Escape') {
-                setDropdownOpen($header, $list, false);
+                setDropdownOpen(header, list, false);
             }
-        });
+        }, { signal });
     }
 
     /**
-     * @param {JQuery} $list
-     * @param {JQuery} $btnGive
-     * @param {JQuery} $btnMulti
+     * Shows the alternate submit in place of the native one while at least one item is checked.
+     * @param {HTMLElement} list
+     * @param {HTMLInputElement|null} btnGive
+     * @param {HTMLInputElement} btnMulti
      */
-    function syncNativeVsAlternateSubmitMulti($list, $btnGive, $btnMulti) {
-        const useMultiBtn = getCheckedItemCount($list) > 0;
-        if ($btnGive.length) {
-            if (useMultiBtn) {
-                $btnGive.hide();
-                $btnMulti.show();
-            } else {
-                $btnGive.show();
-                $btnMulti.hide();
-            }
-            return;
-        }
-        if (useMultiBtn) {
-            $btnMulti.show();
-        } else {
-            $btnMulti.hide();
+    function syncNativeVsAlternateSubmitMulti(list, btnGive, btnMulti) {
+        const useMultiBtn = getCheckedItemCount(list) > 0;
+        btnMulti.style.display = useMultiBtn ? '' : 'none';
+        if (btnGive) {
+            btnGive.style.display = useMultiBtn ? 'none' : '';
         }
     }
 
     /**
      * Alternate submit: same `cnf` class as the game button; sits next to `#btnGive` in the DOM.
-     * @returns {JQuery}
+     * @returns {HTMLInputElement}
      */
     function createAlternateSubmitButton() {
-        const $btn = JQ('<input>', {
-            type: 'submit',
-            id: DOM_IDS.BTN_SUBMIT_MULTI,
-            class: 'cnf',
-            value: chrome.i18n.getMessage('misOfferMultiSubmit')
+        return createElement('input', {
+            props: {
+                type: 'submit',
+                id: DOM_IDS.BTN_SUBMIT_MULTI,
+                className: 'cnf',
+                value: chrome.i18n.getMessage('misOfferMultiSubmit')
+            },
+            style: { display: 'none' }
         });
-        $btn.hide();
-        return $btn;
     }
 
     /**
      * Inserts the extension panel before the last `<p>` inside the nearest `.box`, or after the select.
-     * @param {JQuery} $select
-     * @param {JQuery} $panel
+     * @param {HTMLSelectElement} select
+     * @param {HTMLElement} panel
      */
-    function mountPanelInOfferBox($select, $panel) {
-        const $box = $select.closest('.box');
-        const $lastP = $box.find('p').last();
-        if ($lastP.length) {
-            $panel.insertBefore($lastP);
+    function mountPanelInOfferBox(select, panel) {
+        const box = new CssSelectorHelper('.box').getClosest(select);
+        const lastP = box ? new CssSelectorHelper('p', box).getAllArray().pop() : null;
+        if (lastP) {
+            lastP.before(panel);
         } else {
-            $select.after($panel);
+            select.after(panel);
         }
     }
 
     /**
      * Places the alternate submit immediately before the native "Offer item" button (same slot when toggling visibility).
-     * @param {JQuery} $btnGive Native submit (may be empty jQuery).
-     * @param {JQuery} $btnMulti Extension submit.
-     * @param {JQuery} $select Fallback anchor if `#btnGive` is missing.
+     * @param {HTMLInputElement|null} btnGive Native submit.
+     * @param {HTMLInputElement} btnMulti Extension submit.
+     * @param {HTMLSelectElement} select Fallback anchor if `#btnGive` is missing.
      */
-    function mountAlternateSubmitBesideGive($btnGive, $btnMulti, $select) {
-        if ($btnGive.length) {
-            $btnMulti.insertBefore($btnGive);
+    function mountAlternateSubmitBesideGive(btnGive, btnMulti, select) {
+        if (btnGive) {
+            btnGive.before(btnMulti);
         } else {
-            $btnMulti.insertAfter($select);
+            select.after(btnMulti);
         }
     }
 
@@ -581,21 +575,21 @@
      * @returns {boolean} True if the feature was already mounted in this document.
      */
     function isMultiSendAlreadyMounted() {
-        return JQ(`#${DOM_IDS.PANEL}`).length > 0;
+        return new CssSelectorHelper(`#${DOM_IDS.PANEL}`).exists();
     }
 
     /**
      * Mounts UI and registers listeners. Idempotent per page via `#PANEL` existence check.
-     * @param {JQuery} $select
+     * @param {HTMLSelectElement} select
      */
-    function attachMultiSendFeature($select) {
+    function attachMultiSendFeature(select) {
         if (isMultiSendAlreadyMounted()) {
             return;
         }
 
-        const { $panel, $header, $list, $progress } = buildMultiSelectDropdown();
-        const $btnMulti = createAlternateSubmitButton();
-        $header.text(chrome.i18n.getMessage('misLoadingPendingOffers'));
+        const { panel, header, list, progress } = buildMultiSelectDropdown();
+        const btnMulti = createAlternateSubmitButton();
+        header.textContent = chrome.i18n.getMessage('misLoadingPendingOffers');
 
         /** @type {Set<string>} Instance ids with an active offer (from ItemsOffered page). */
         let offeredInstanceIdsRef = new Set();
@@ -603,39 +597,37 @@
         /** Prevents double-submit while the POST queue runs. Boxed so handleAlternateSubmitClick can mutate it. */
         const isQueueInProgress = { value: false };
 
-        mountPanelInOfferBox($select, $panel);
-        $panel.append(`<p><small>${chrome.i18n.getMessage('misDisableHint')}</small></p>`);
+        mountPanelInOfferBox(select, panel);
+        const disableHint = createElement('p');
+        disableHint.append(createElement('small', { props: { textContent: chrome.i18n.getMessage('misDisableHint') } }));
+        panel.append(disableHint);
 
-        const $btnGive = JQ(`#${DOM_IDS.BTN_GIVE}`);
-        mountAlternateSubmitBesideGive($btnGive, $btnMulti, $select);
-        $btnMulti.after($progress);
+        const btnGive = new CssSelectorHelper(`#${DOM_IDS.BTN_GIVE}`).getSingle();
+        mountAlternateSubmitBesideGive(btnGive, btnMulti, select);
+        btnMulti.after(progress);
 
-        const syncGiveButtons = () => syncNativeVsAlternateSubmitMulti($list, $btnGive, $btnMulti);
+        const syncGiveButtons = () => syncNativeVsAlternateSubmitMulti(list, btnGive, btnMulti);
 
-        $header.on('click', function (e) {
+        header.addEventListener('click', e => {
             e.preventDefault();
             e.stopPropagation();
-            const isOpen = $list.css('display') !== 'none';
-            setDropdownOpen($header, $list, !isOpen);
+            const isOpen = list.style.display !== 'none';
+            setDropdownOpen(header, list, !isOpen);
         });
 
-        $list.on('change', '.popmundo-utils-mis-cb', function () {
-            updateMultiSelectSummary($header, $list);
+        // The checkboxes are the only form controls in the list
+        list.addEventListener('change', () => {
+            updateMultiSelectSummary(header, list);
             syncGiveButtons();
         });
 
-        $select.on('change', function () {
-            const preserved = new Set(getCheckedInstanceIdsOrdered($list));
-            refreshMultiSelectFromSelect($select, $list, preserved, offeredInstanceIdsRef);
-            updateMultiSelectSummary($header, $list);
-            syncGiveButtons();
-        });
-
-        const runAfterOffersLoaded = () => {
-            refreshMultiSelectFromSelect($select, $list, new Set(), offeredInstanceIdsRef);
-            updateMultiSelectSummary($header, $list);
+        const rebuildList = preservedValues => {
+            refreshMultiSelectFromSelect(select, list, preservedValues, offeredInstanceIdsRef);
+            updateMultiSelectSummary(header, list);
             syncGiveButtons();
         };
+
+        select.addEventListener('change', () => rebuildList(new Set(getCheckedInstanceIdsOrdered(list))));
 
         const reloadOfferedItemsDatasource = async () => {
             try {
@@ -645,20 +637,18 @@
                 // A user-facing notification would be confusing for an implicit background fetch.
                 console.warn('[mass-item-sender] ItemsOffered refresh failed', err);
             }
-            runAfterOffersLoaded();
+            rebuildList(new Set());
         };
 
-        $btnMulti.on('click', function (e) {
+        btnMulti.addEventListener('click', e => {
             void handleAlternateSubmitClick(e, {
-                $list, $header, $btnMulti, $progress,
+                list, header, btnMulti, progress,
                 fetcherInst: fetcher,
                 notificationsInst: notifications,
                 isQueueInProgress,
                 onAfterQueue: reloadOfferedItemsDatasource
             });
-            return false;
         });
-
 
         void reloadOfferedItemsDatasource();
 
@@ -673,11 +663,11 @@
      * @returns {boolean} True if the item select exists and the feature was attached.
      */
     function tryInitOfferItemMultiSend() {
-        const $select = JQ(`#${DOM_IDS.ITEM_SELECT}`);
-        if (!$select.length || !$select.is('select')) {
+        const select = new CssSelectorHelper(`select#${DOM_IDS.ITEM_SELECT}`).getSingle();
+        if (!select) {
             return false;
         }
-        attachMultiSendFeature($select);
+        attachMultiSendFeature(select);
         return true;
     }
 
@@ -696,12 +686,6 @@
         scheduleOfferItemProbe();
     }
 
-    // jQuery comes from another manifest entry, which Chrome can run after this script:
-    // start once it has loaded.
-    Utils.waitForJQuery()
-        .then(jq => {
-            JQ = jq.noConflict();
-            JQ(document).ready(init);
-        })
-        .catch(e => Logger.error('Mass Item Sender:', e.message));
+    // Content scripts run at document_idle: the DOM is already complete here.
+    init().catch(e => Logger.error('Mass Item Sender:', e.message));
 }());
