@@ -227,10 +227,11 @@ function checkReminders() {
                 const itemReadyText = chrome.i18n.getMessage('remItemReady', [itemDetails.name]);
                 const navHref = `<a href="#" data-pm-action="navigate" data-pm-rid="${reminderId}" data-pm-iid="${itemID}">${useLabel}</a>`;
                 const dismissHref = `<a href="#" data-pm-action="dismiss" data-pm-rid="${reminderId}">${dismissLabel}</a>`;
+                const actionsHtml = chrome.i18n.getMessage('remItemReadyActions', [navHref, dismissHref]);
                 showReminderNotification(
                     notifications,
                     `reminder-${reminderId}`,
-                    `${itemReadyText} ${navHref} or ${dismissHref}.`
+                    `${itemReadyText} ${actionsHtml}`
                 );
             });
         }

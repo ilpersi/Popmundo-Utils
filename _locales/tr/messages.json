@@ -1629,29 +1629,61 @@
             }
         }
     },
+    "remDay27": {
+        "message": "3 deneyim puanı kazanmak için [localeid=4141 name=\"Stockholm's Graveyard\"] mekanını ziyaret edip [itemdetailsid=103487217 name=\"Frank Blomdahl Minneslund\"] monolitini kullanmayı unutmayın.",
+        "description": "Reminder for in-game day 27. Keep the [localeid=...] and [itemdetailsid=...] tags as they are: they become links"
+    },
+    "remDay27Description": {
+        "message": "3 XP için Stockholm's Graveyard monoliti",
+        "description": "Short note of the day 27 reminder, shown in the reminders list of the options page"
+    },
     "remDay28": {
         "message": "Ölüler Günü!",
         "description": "Reminder for in-game day 28"
+    },
+    "remDay28Description": {
+        "message": "Ölüler Günü",
+        "description": "Short note of the day 28 reminder, shown in the reminders list of the options page"
     },
     "remDay40": {
         "message": "Aziz Kobe Günü! Müzik türü yeteneklerinizi geliştirmek üzere maceralı bir göreve çıkmak için Johannesburg, Moskova, Singapur ve Tromsø'daki Göksel Güzellik Heykellerini inceleyin.",
         "description": "Reminder for in-game day 40 (St Kobe's Day)"
     },
+    "remDay40Description": {
+        "message": "Aziz Kobe Günü",
+        "description": "Short note of the day 40 reminder, shown in the reminders list of the options page"
+    },
     "remDay48": {
         "message": "Cadılar Bayramı Dehşetini kullanmayı unutmayın!",
         "description": "Reminder for in-game day 48"
+    },
+    "remDay48Description": {
+        "message": "Cadılar Bayramı Dehşeti",
+        "description": "Short note of the day 48 reminder, shown in the reminders list of the options page"
     },
     "remDay52": {
         "message": "Noel!",
         "description": "Reminder for in-game day 52"
     },
+    "remDay52Description": {
+        "message": "Noel Günü",
+        "description": "Short note of the day 52 reminder, shown in the reminders list of the options page"
+    },
     "remDay54": {
         "message": "Yıldız kalitenizi artırmak ve bir deneyim puanı kazanmak için Marvin Tişörtünüzü giymeyi unutmayın.",
         "description": "Reminder for in-game day 54"
     },
+    "remDay54Description": {
+        "message": "Marvin Tişörtü günü",
+        "description": "Short note of the day 54 reminder, shown in the reminders list of the options page"
+    },
     "remThursdayCards": {
         "message": "Bugün Perşembe, ücretsiz kartlarınızı almayı unutmayın!",
         "description": "Reminder shown on Thursdays for The Great Heist free card collection"
+    },
+    "remThursdayCardsDescription": {
+        "message": "Perşembe ücretsiz kartları (The Great Heist)",
+        "description": "Short note of the Thursday reminder, shown in the reminders list of the options page"
     },
     "remItemReady": {
         "message": "$NAME$ eşyanız kullanıma hazır.",
@@ -1670,6 +1702,20 @@
     "remDismissLink": {
         "message": "Bildirimi Kapat",
         "description": "Link text to dismiss a ready item notification"
+    },
+    "remItemReadyActions": {
+        "message": "$USE$ veya $DISMISS$.",
+        "description": "The two links after the remItemReady message: remUseLink and remDismissLink",
+        "placeholders": {
+            "use": {
+                "content": "$1",
+                "example": "Use"
+            },
+            "dismiss": {
+                "content": "$2",
+                "example": "Dismiss Notification"
+            }
+        }
     },
     "itTimerButtonSuffix": {
         "message": " ve Zamanlayıcı",

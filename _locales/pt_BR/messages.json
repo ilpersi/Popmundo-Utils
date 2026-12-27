@@ -1629,29 +1629,61 @@
             }
         }
     },
+    "remDay27": {
+        "message": "Lembre-se de visitar o [localeid=4141 name=\"Stockholm's Graveyard\"] e usar o monólito [itemdetailsid=103487217 name=\"Frank Blomdahl Minneslund\"] para ganhar 3 pontos de experiência.",
+        "description": "Reminder for in-game day 27. Keep the [localeid=...] and [itemdetailsid=...] tags as they are: they become links"
+    },
+    "remDay27Description": {
+        "message": "Monólito do Stockholm's Graveyard para 3 XP",
+        "description": "Short note of the day 27 reminder, shown in the reminders list of the options page"
+    },
     "remDay28": {
         "message": "É o Dia dos Mortos!",
         "description": "Reminder for in-game day 28"
+    },
+    "remDay28Description": {
+        "message": "Dia dos Mortos",
+        "description": "Short note of the day 28 reminder, shown in the reminders list of the options page"
     },
     "remDay40": {
         "message": "É o Dia de São Kobe! Investigue as Estátuas da Beleza Celestial em Joanesburgo, Moscou, Singapura e Tromsø para embarcar em uma missão aventureira por melhores habilidades em gêneros musicais.",
         "description": "Reminder for in-game day 40 (St Kobe's Day)"
     },
+    "remDay40Description": {
+        "message": "Dia de São Kobe",
+        "description": "Short note of the day 40 reminder, shown in the reminders list of the options page"
+    },
     "remDay48": {
         "message": "Lembre-se de usar o seu Horror de Halloween!",
         "description": "Reminder for in-game day 48"
+    },
+    "remDay48Description": {
+        "message": "Horror de Halloween",
+        "description": "Short note of the day 48 reminder, shown in the reminders list of the options page"
     },
     "remDay52": {
         "message": "É Natal!",
         "description": "Reminder for in-game day 52"
     },
+    "remDay52Description": {
+        "message": "Dia de Natal",
+        "description": "Short note of the day 52 reminder, shown in the reminders list of the options page"
+    },
     "remDay54": {
         "message": "Lembre-se de vestir a sua Camiseta do Marvin para aumentar a sua qualidade de estrela e ganhar um ponto de experiência.",
         "description": "Reminder for in-game day 54"
     },
+    "remDay54Description": {
+        "message": "Dia da Camiseta do Marvin",
+        "description": "Short note of the day 54 reminder, shown in the reminders list of the options page"
+    },
     "remThursdayCards": {
         "message": "É quinta-feira, lembre-se de pegar as suas cartas grátis!",
         "description": "Reminder shown on Thursdays for The Great Heist free card collection"
+    },
+    "remThursdayCardsDescription": {
+        "message": "Cartas grátis de quinta-feira (The Great Heist)",
+        "description": "Short note of the Thursday reminder, shown in the reminders list of the options page"
     },
     "remItemReady": {
         "message": "O seu item $NAME$ está pronto para ser usado.",
@@ -1670,6 +1702,20 @@
     "remDismissLink": {
         "message": "Dispensar Notificação",
         "description": "Link text to dismiss a ready item notification"
+    },
+    "remItemReadyActions": {
+        "message": "$USE$ ou $DISMISS$.",
+        "description": "The two links after the remItemReady message: remUseLink and remDismissLink",
+        "placeholders": {
+            "use": {
+                "content": "$1",
+                "example": "Use"
+            },
+            "dismiss": {
+                "content": "$2",
+                "example": "Dismiss Notification"
+            }
+        }
     },
     "itTimerButtonSuffix": {
         "message": " e Cronômetro",
