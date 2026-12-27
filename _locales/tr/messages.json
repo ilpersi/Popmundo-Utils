@@ -4508,8 +4508,8 @@
         }
     },
     "tvCantFormatAmbiguous": {
-        "message": "Tarih biçimi bugün öğrenilemiyor ($TEXT$: gün ve ay aynı sayı). Grubun Program sayfasını ziyaret edin ya da yarın yeniden deneyin.",
-        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: the day and the month of today's date are the same number, so their order cannot be learnt",
+        "message": "Tarih biçimi bugün öğrenilemiyor: $TEXT$ tarihinden gün, ay ve yıl sırası anlaşılamıyor. Yarın yeniden deneyin.",
+        "description": "TV appearance checker of the Artist TV Appearances page: reason of Can't check: two numbers of today's date are the same (the day and the month, or the day and a two-digit year), so their order cannot be learnt",
         "placeholders": {
             "text": {
                 "content": "$1",
@@ -4606,10 +4606,6 @@
     "tvMeridiemAfternoon": {
         "message": "Öğleden sonra",
         "description": "TV appearance checker of the Artist TV Appearances page: answer button: the word means afternoon"
-    },
-    "tvMeridiemNoWord": {
-        "message": "Tarihleriniz 12 saatlik saat kullanıyor ama henüz hiçbir saat okunmadı: grubun Program sayfasını ziyaret edip geri gelin.",
-        "description": "TV appearance checker of the Artist TV Appearances page: message when the dates use a 12-hour clock but no time with its word was read yet"
     },
     "tvCityDate": {
         "message": "$CITY$ · $DATE$",

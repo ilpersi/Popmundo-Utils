@@ -1090,12 +1090,11 @@
                 const other = words[1 - index];
                 box.append(button(word, () => answer(other, word)), ' ');
             });
-        } else if (words.length === 1) {
+        } else {
+            // A 12-hour clock is only told by its word: there is always one
             box.append(el('strong', '', msg('tvMeridiemQuestionOne', [words[0]])), ' ',
                 button(msg('tvMeridiemMorning'), () => answer(words[0], null)), ' ',
                 button(msg('tvMeridiemAfternoon'), () => answer(null, words[0])));
-        } else {
-            box.appendChild(el('strong', '', msg('tvMeridiemNoWord')));
         }
         anchor.parentNode.insertBefore(box, anchor);
     }
