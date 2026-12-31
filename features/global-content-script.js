@@ -94,7 +94,7 @@ function checkCharLinks(aElem, elemID) {
 
     // Filter link to self in character pages
     if (result && window.location.href.includes('/Character')) {
-        let pageCharID = Utils.getMyID();
+        let pageCharID = Utils.getShownCharID();
         if (pageCharID != 0 && pageCharID == elemID) {
             let aElemHref = aElem.getAttribute('href');
             if (aElemHref.includes(elemID)) result = false;
@@ -343,23 +343,19 @@ async function updateCurrentCharacter(charactersDB) {
     // We don't use the div based approach on Character selection page as there are multiple ones
     // and we still have to select the current one.
     if (!window.location.href.includes('ChooseCharacter')) {
-        let myCharDetails = { 'id': 0, 'name': '' };
-        let myCharID = Utils.getMyID();
-        if (myCharID != 0) {
-            myCharDetails.id = myCharID;
-            myCharDetails.name = Utils.getMyName();
+        // Taken from the page when it shows your own character box, otherwise from the
+        // characters DB by the character selected in the top bar.
+        const myCharDetails = await Utils.getMyCharDetails(charactersDB);
+        if (myCharDetails.id != 0 && myCharDetails.name !== '') {
+            // Let's update current character details in session storage
+            await chrome.runtime.sendMessage({
+                'type': 'storage.session',
+                'payload': 'set',
+                'param': { 'current_char_details': myCharDetails },
+            });
 
-            if (myCharDetails.name !== '') {
-                // Let's update current character details in session storage
-                await chrome.runtime.sendMessage({
-                    'type': 'storage.session',
-                    'payload': 'set',
-                    'param': { 'current_char_details': myCharDetails },
-                });
-
-                charactersDB["id-name"][myCharDetails.id] = myCharDetails.name;
-                charactersDB["name-id"][myCharDetails.name] = myCharDetails.id;
-            }
+            charactersDB["id-name"][myCharDetails.id] = myCharDetails.name;
+            charactersDB["name-id"][myCharDetails.name] = myCharDetails.id;
         }
 
         Logger.debug('myCharDetails: ' + JSON.stringify(myCharDetails));
