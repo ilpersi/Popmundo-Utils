@@ -1,7 +1,8 @@
 /**
  * TV Appearance Checker
  *
- * On the Artist TV Appearances page, tells for every invitation (and, as an option, every scheduled appearance) whether
+ * On the Artist TV Appearances page of the current character's band (the one whose side menu links to its Schedule;
+ * the pages of other bands are left alone), tells for every invitation (and, as an option, every scheduled appearance) whether
  * it fits the band's schedule:
  *   - Clash: the slot overlaps a counted schedule item (its type switched on in the options; items of unknown type
  *     always count), the band is not in the station's city for the whole slot (travelling, elsewhere, the bus or a
@@ -34,6 +35,8 @@
     const INVITATION_CHECKBOX_CSS = 'input[type="checkbox"][name$="$chkAction"]';
     const CANCEL_BUTTON_CSS = 'input[type="submit"][name$="$btnCancel"]';
     const DECLINE_BUTTON_CSS = 'input[type="submit"][name$="$btnDecline"]';
+    // Only the band of the current character has a link to its Schedule in the side menu
+    const SCHEDULE_LINK_CSS = '#ppm-sidemenu a[href*="/Artist/Schedule/"]';
     // A TV slot lasts 2 hours (decided); a scheduled appearance lasts as long as its schedule row
     const TV_HOURS = 2;
     const PREFIX = 'pm-tv';
@@ -1143,6 +1146,8 @@
         const match = ARTIST_ID_RE.exec(window.location.pathname);
         if (!match) return;
         const artistId = Number(match[1]);
+        // The page of another band: its schedule is not ours to check
+        if (!new CssSelectorHelper(SCHEDULE_LINK_CSS).exists()) return;
         const page = readPage();
         const layout = ['badge', 'inline', 'timeline'].includes(options.tv_layout) ? options.tv_layout : OPTION_DEFAULTS.tv_layout;
         const skin = currentSkin();
