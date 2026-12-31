@@ -148,49 +148,39 @@ class Utils {
     }
 
     /**
-     * Resolve the current character's {id, name} with a resilient fallback chain:
-     *   1. session storage via background SW (canonical, populated by global-content-script),
-     *      used only when its name matches the character selected in the top bar
-     *   2. DOM scrape via Utils.getMyID() + Utils.getMyName()
-     *   3. all_characters_details["name-id"] (local storage) looked up by the selected name
+     * Resolve the current character's {id, name} on any game page:
+     *   1. the page, when it shows your own character box (Utils.getMyID() + Utils.getMyName())
+     *   2. all_characters_details["name-id"] in local storage, looked up by the character
+     *      selected in the top bar (Utils.getCurrentCharName())
      *
-     * Returns {id: 0, name: ''} only if all layers fail. Used by features that need
-     * the current character ID even after the MV3 service worker has been reaped and
-     * cleared session storage (issue #15).
+     * Local storage is used rather than session storage because it survives the MV3 service
+     * worker being reaped (issue #15) and browser restarts. It is filled by
+     * global-content-script on every page that shows your own character box, and by
+     * manage-player-db on the character selection page.
      *
      * @static
-     * @return {Promise<{id: number, name: string}>}
+     * @param {Object} [charactersDB] The all_characters_details object, when the caller has
+     *   already loaded it; read from local storage otherwise.
+     * @return {Promise<{id: number, name: string}>} {id: 0, name: ''} when neither source knows it.
      * @memberof Utils
      */
-    static async getMyCharDetails() {
-        const currentName = Utils.getCurrentCharName();
-
-        try {
-            const items = await chrome.runtime.sendMessage({
-                'type': 'storage.session',
-                'payload': 'get',
-                'param': ['current_char_details'],
-            });
-            const details = items && items['current_char_details'];
-            // After a character switch the stored details belong to the previous character
-            // until a page with the new character's box is visited, so they must match.
-            if (details && details.id && (currentName === '' || details.name === currentName)) return details;
-        } catch (_) {
-            // sendMessage rejected (SW reaped, port closed, etc.) — fall through to DOM scrape.
-        }
-
+    static async getMyCharDetails(charactersDB = null) {
         const id = Utils.getMyID();
         if (id) return { id, name: Utils.getMyName() };
 
-        if (currentName !== '') {
-            try {
-                const { all_characters_details: charactersDB } = await chrome.storage.local.get({ all_characters_details: { 'name-id': {} } });
-                const nameIdMap = (charactersDB && charactersDB['name-id']) || {};
-                const dbID = parseInt(nameIdMap[currentName], 10);
-                if (dbID > 0) return { id: dbID, name: currentName };
-            } catch (_) {
-                // Extension context invalidated — nothing else to try.
+        const currentName = Utils.getCurrentCharName();
+        if (currentName === '') return { id: 0, name: '' };
+
+        try {
+            if (!charactersDB) {
+                const items = await chrome.storage.local.get({ all_characters_details: { 'name-id': {} } });
+                charactersDB = items.all_characters_details;
             }
+            const nameIdMap = (charactersDB && charactersDB['name-id']) || {};
+            const dbID = parseInt(nameIdMap[currentName], 10);
+            if (dbID > 0) return { id: dbID, name: currentName };
+        } catch (_) {
+            // Extension context invalidated — nothing else to try.
         }
 
         return { id: 0, name: '' };
