@@ -44,30 +44,88 @@ class Utils {
     }
 
     /**
-     * Get the id of your own character.
+     * Get the name of the character you are playing, from the character selector in the top bar.
+     * The selector is on every in-game page, including pages that do not show your character
+     * (for example band pages).
+     *
+     * @static
+     * @return {string} The name of your character if found, otherwise ''
+     * @memberof Utils
+     */
+    static getCurrentCharName() {
+        const SELECTED_OPTION = 'select[id$="ucCharacterBar_ddlCurrentCharacter"] > option:checked';
+        const option = new CssSelectorHelper(SELECTED_OPTION).getSingle();
+
+        // The "0" option is the link to the character selection page, not a character.
+        if (!option || option.value === '0') return '';
+        return option.textContent.trim();
+    }
+
+    /**
+     * Get the id of the character shown in the character box of the page, whoever it belongs to.
+     * Only character pages have this box; the id holder of other pages (bands, venues...)
+     * is ignored.
+     *
+     * @static
+     * @return {int} The id of the character shown in the page if found, otherwise 0
+     * @memberof Utils
+     */
+    static getShownCharID() {
+        const ID_HOLDER = '#ppm-content > div.box.ofauto.charPresBox > div.avatar.idTrigger > div.idHolder';
+        const idHolderElem = new CssSelectorHelper(ID_HOLDER).getSingle();
+        const id = idHolderElem ? parseInt(idHolderElem.textContent, 10) : 0;
+
+        return Number.isNaN(id) ? 0 : id;
+    }
+
+    /**
+     * Get the name of the character shown in the character box of the page, whoever it belongs to.
+     *
+     * @static
+     * @return {string} The name of the character shown in the page if found, otherwise ''
+     * @memberof Utils
+     */
+    static getShownCharName() {
+        const nameNode = new CssSelectorHelper('#ppm-content > div.box.ofauto.charPresBox > h2').getSingle();
+        return nameNode ? nameNode.textContent.trim() : '';
+    }
+
+    /**
+     * Tells if the character box of the page shows your own character, by comparing its name
+     * with the character selected in the top bar.
+     *
+     * @static
+     * @return {boolean}
+     * @memberof Utils
+     */
+    static isShownCharMine() {
+        const currentName = Utils.getCurrentCharName();
+        return currentName !== '' && Utils.getShownCharName() === currentName;
+    }
+
+    /**
+     * Get the id of your own character from the page.
+     * Only found on pages that show your own character box (your profile, relations, items...);
+     * on other pages, including other characters' profiles and band pages, it returns 0.
      *
      * @static
      * @return {int} The id of your character if found, otherwise 0
      * @memberof Utils
      */
     static getMyID() {
-        let idHolderElem = new CssSelectorHelper('div.idHolder').getSingle();
-
-        return idHolderElem ? parseInt(idHolderElem.textContent) : 0;
+        return Utils.isShownCharMine() ? Utils.getShownCharID() : 0;
     }
 
     /**
-     * Get the name of your own character by scraping the character header.
-     * Only present on certain pages (e.g. character profile / characters present);
-     * returns an empty string elsewhere.
+     * Get the name of your own character from the page character box.
+     * Found on the same pages as Utils.getMyID(); returns an empty string elsewhere.
      *
      * @static
      * @return {string} The name of your character if found, otherwise ''
      * @memberof Utils
      */
     static getMyName() {
-        const nameNode = new CssSelectorHelper("#ppm-content > div.box.ofauto.charPresBox > h2").getSingle();
-        return nameNode ? nameNode.textContent : '';
+        return Utils.isShownCharMine() ? Utils.getShownCharName() : '';
     }
 
     /**
@@ -91,10 +149,12 @@ class Utils {
 
     /**
      * Resolve the current character's {id, name} with a resilient fallback chain:
-     *   1. session storage via background SW (canonical, populated by global-content-script)
+     *   1. session storage via background SW (canonical, populated by global-content-script),
+     *      used only when its name matches the character selected in the top bar
      *   2. DOM scrape via Utils.getMyID() + Utils.getMyName()
+     *   3. all_characters_details["name-id"] (local storage) looked up by the selected name
      *
-     * Returns {id: 0, name: ''} only if both layers fail. Used by features that need
+     * Returns {id: 0, name: ''} only if all layers fail. Used by features that need
      * the current character ID even after the MV3 service worker has been reaped and
      * cleared session storage (issue #15).
      *
@@ -103,6 +163,8 @@ class Utils {
      * @memberof Utils
      */
     static async getMyCharDetails() {
+        const currentName = Utils.getCurrentCharName();
+
         try {
             const items = await chrome.runtime.sendMessage({
                 'type': 'storage.session',
@@ -110,13 +172,27 @@ class Utils {
                 'param': ['current_char_details'],
             });
             const details = items && items['current_char_details'];
-            if (details && details.id) return details;
+            // After a character switch the stored details belong to the previous character
+            // until a page with the new character's box is visited, so they must match.
+            if (details && details.id && (currentName === '' || details.name === currentName)) return details;
         } catch (_) {
             // sendMessage rejected (SW reaped, port closed, etc.) — fall through to DOM scrape.
         }
 
         const id = Utils.getMyID();
         if (id) return { id, name: Utils.getMyName() };
+
+        if (currentName !== '') {
+            try {
+                const { all_characters_details: charactersDB } = await chrome.storage.local.get({ all_characters_details: { 'name-id': {} } });
+                const nameIdMap = (charactersDB && charactersDB['name-id']) || {};
+                const dbID = parseInt(nameIdMap[currentName], 10);
+                if (dbID > 0) return { id: dbID, name: currentName };
+            } catch (_) {
+                // Extension context invalidated — nothing else to try.
+            }
+        }
+
         return { id: 0, name: '' };
     }
 

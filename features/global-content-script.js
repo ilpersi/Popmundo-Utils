@@ -94,7 +94,7 @@ function checkCharLinks(aElem, elemID) {
 
     // Filter link to self in character pages
     if (result && window.location.href.includes('/Character')) {
-        let pageCharID = Utils.getMyID();
+        let pageCharID = Utils.getShownCharID();
         if (pageCharID != 0 && pageCharID == elemID) {
             let aElemHref = aElem.getAttribute('href');
             if (aElemHref.includes(elemID)) result = false;
