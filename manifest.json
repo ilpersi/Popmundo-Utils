@@ -298,7 +298,7 @@
         },
         {
             "matches": [
-                "https://*.popmundo.com/World/Popmundo.aspx/Artist/TVAppearances/*"
+                "https://*.popmundo.com/World/Popmundo.aspx/Artist/TVAppearances*"
             ],
             "js": [
                 "common/date-formats-data.js",

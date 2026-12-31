@@ -28,7 +28,10 @@
     'use strict';
 
     const LOG_LABEL = 'TV Appearance Checker';
-    const ARTIST_ID_RE = /\/Artist\/TVAppearances\/(\d+)/;
+    // The page can be served at /Artist/TVAppearances with no ID: the ID is read from the side menu's General
+    // information link (/Artist/<id>) instead of the URL
+    const ARTIST_PAGE_RE = /\/Artist\/(\d+)$/;
+    const SIDEMENU_ARTIST_LINK_CSS = '#ppm-sidemenu a[href*="/Artist/"]';
     const LOCALE_ID_RE = /\/Locale\/(\d+)(?:[/?#]|$)/;
     const CITY_ID_RE = /\/City\/(\d+)$/;
     const LOCALE_PATH = '/World/Popmundo.aspx/Locale';
@@ -1138,14 +1141,26 @@
     // ── Main ───────────────────────────────────────────────────────────────
 
     /**
+     * Reads the band's ID from the General information link of the side menu.
+     *
+     * @return {number|null}
+     */
+    function readArtistId() {
+        for (const link of new CssSelectorHelper(SIDEMENU_ARTIST_LINK_CSS).getAll()) {
+            const match = ARTIST_PAGE_RE.exec(link.pathname);
+            if (match) return Number(match[1]);
+        }
+        return null;
+    }
+
+    /**
      * Checks the page.
      *
      * @param {Object} options
      */
     async function run(options) {
-        const match = ARTIST_ID_RE.exec(window.location.pathname);
-        if (!match) return;
-        const artistId = Number(match[1]);
+        const artistId = readArtistId();
+        if (!artistId) return;
         // The page of another band: its schedule is not ours to check
         if (!new CssSelectorHelper(SCHEDULE_LINK_CSS).exists()) return;
         const page = readPage();
