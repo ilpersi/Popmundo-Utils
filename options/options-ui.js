@@ -398,7 +398,7 @@ async function renderTranslationsStatus() {
 // options page cannot read the game itself, so everything below falls back to the extension's own wording.
 let gameLanguageId = null;
 
-// The groups currently rendered: [{ key, title, chips }], see buildMassInteractLayout().
+// The groups currently rendered: [{ key, title, titleLang, chips }], see buildMassInteractLayout().
 let massInteractLayout = [];
 
 // The game's name of an interaction in the user's game language, if the community collection has it.
@@ -411,6 +411,14 @@ function getGameGroupTitle(groupKey) {
     const names = INTERACTION_GROUP_NAMES[groupKey] || {};
     // 2 is US English, the language every group is known in
     return names[gameLanguageId] || names[2] || groupKey;
+}
+
+// The lang of a title of getGameGroupTitle(), which can differ from the language of the page: the titles are shown in
+// capitals, and the capital of "i" is different in Turkish. Empty means "unknown": the capitals of all other languages.
+function getGameGroupTitleLang(groupKey) {
+    const names = INTERACTION_GROUP_NAMES[groupKey] || {};
+    if (!names[gameLanguageId]) return 'en';
+    return Number(gameLanguageId) === 19 ? 'tr' : ''; // 19 is Turkish
 }
 
 // The chips are grouped like the game does only when the game's grouping covers every chip: mixing it with the
@@ -431,6 +439,7 @@ function buildMassInteractLayout() {
         .map(key => ({
             key,
             title: getGameGroupTitle(key),
+            titleLang: getGameGroupTitleLang(key),
             chips: chips.filter(chip => INTERACTION_GROUP_BY_ID[chip.value] === key)
         }))
         .filter(group => group.chips.length > 0);
@@ -498,6 +507,8 @@ function renderMassInteractChips() {
         const title = document.createElement('span');
         title.className = 'pm-chip-section__title';
         title.textContent = groupTitle;
+        // Only the game's titles have their own language; the extension's own ones are in the language of the page
+        if (group.titleLang !== undefined) title.lang = group.titleLang;
         labelDiv.appendChild(title);
 
         const count = document.createElement('span');
@@ -1169,10 +1180,25 @@ function deleteReminder(reminderId) {
  * Must be called before Bootstrap tooltip initialization.
  */
 function localizeUI() {
+    // The language the messages are really in. chrome.i18n.getUILanguage() is the browser's, which can be one we have
+    // no messages for. The browser needs it for the capitals of the labels (Turkish "i" becomes "İ").
+    document.documentElement.lang = chrome.i18n.getMessage('optPageLanguage') || 'en';
+
     // data-i18n: set textContent
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const msg = chrome.i18n.getMessage(el.dataset.i18n);
         if (msg) el.textContent = msg;
+    });
+
+    // data-i18n-english: a name inside the text that stays English in every language, marked as such
+    document.querySelectorAll('[data-i18n-english]').forEach(el => {
+        const name = el.dataset.i18nEnglish;
+        const [before, ...after] = el.textContent.split(name);
+        if (after.length === 0) return;
+        const span = document.createElement('span');
+        span.lang = 'en';
+        span.textContent = name;
+        el.replaceChildren(before, span, after.join(name));
     });
 
     // data-i18n-title: set the title attribute (used by Bootstrap Tooltip)
