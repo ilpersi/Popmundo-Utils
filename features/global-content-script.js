@@ -87,9 +87,9 @@ function checkCharLinks(aElem, elemID) {
     if (result && window.location.href.includes('/Interact/')) {
         const idHolderXPath = "//div[@id='topcolumn']/div[1]/div/div[@class='idHolder']";
         let idHelper = new XPathHelper(idHolderXPath);
-        let myID = idHelper.getString(document, true);
-        let aElemHref = aElem.getAttribute('href');
-        if (aElemHref.includes(myID)) result = false;
+        let myID = idHelper.getString(document, true).trim();
+        // Without an ID on the page we can't recognise links to self, so no icon is shown
+        if (myID === '' || myID === elemID) result = false;
     }
 
     // Filter link to self in character pages
@@ -128,6 +128,18 @@ function checkCrewLinks(aElem, elemID) {
     let isGH = Utils.isGreatHeist();
 
     return isGH;
+}
+
+/**
+ * Checks if the page we are looking at is the one a link path and an ID lead to.
+ *
+ * @param {String} pagePath - The path of the page, up to the ID and ending with a slash
+ * @param {String} elemID - The id of the element (can be the char id, a city id, a locale id and so on...)
+ * @return {Boolean} - True if we are on that page, false otherwise
+ */
+function isCurrentPage(pagePath, elemID) {
+    // The slash after the ID makes this compare the whole ID: 123 is not 1234
+    return `${window.location.pathname}/`.includes(`${pagePath}${elemID}/`);
 }
 
 /**
@@ -181,7 +193,10 @@ function handleIconLink(options) {
             if (!linkMatch) continue;
 
             // We are looking at a link page and we do not want to add icon in there, as the move link is available
-            if (window.location.href.includes(linkInfo.urlCheck + linkMatch[1])) continue;
+            if (isCurrentPage(linkInfo.urlCheck, linkMatch[1])) continue;
+
+            // The icon would lead to the page we are already on
+            if (isCurrentPage(linkInfo.href, linkMatch[1])) continue;
 
             // Advanced checks are present
             if (linkInfo.hasOwnProperty('advanceCheckCB')) {
