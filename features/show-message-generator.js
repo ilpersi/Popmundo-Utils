@@ -16,7 +16,8 @@ function manageShowArea() {
 
         const VENUE_A_XPATH = "//a[@id='ctl00_cphLeftColumn_ctl01_lnkVenue']";
         const CITY_A_XPATH = "//a[@id='ctl00_cphLeftColumn_ctl01_lnkVenueCity']";
-        const TIME_TD_XPATH = "/html/body/form/div[3]/div[4]/div[2]/div[2]/table/tbody/tr[3]/td[2]";
+        // The time row has no id: it is the one right after the city row
+        const TIME_TD_XPATH = `${CITY_A_XPATH}/ancestor::tr[1]/following-sibling::tr[1]/td[2]`;
         const SCORE_A_XPATH = "//a[contains(@href, '/World/Popmundo.aspx/Help/Scoring/')]";
         const BAND_ID_DIV_PATH = "//div[@class='idHolder']";
         const TXT_AREA_DIV_XPATH = "//div[@id='ppm-content']/div[2]";
@@ -45,9 +46,11 @@ function manageShowArea() {
 
         const timeTDNode = timeTDFirstNode.singleNodeValue;
         if (!timeTDNode) return;
-        let dateArray = timeTDNode.textContent.match(/(\d{1,2}\/\d{1,2}\/\d{4}),\s+([0-9:]+)/);
-        let dateString = (dateArray != null) ? dateArray[1] : chrome.i18n.getMessage('showMessageUnknownDate');
-        let timeString = (dateArray != null) ? dateArray[2] : chrome.i18n.getMessage('showMessageUnknownTime');
+        // The first line of the cell is always "<date>, <time>", in the format of the account, and the hours left are on
+        // the second one. The message only repeats the text of the game, so the date is copied as it is, not parsed.
+        let dateArray = timeTDNode.textContent.trim().split(/[\r\n]/)[0].match(/^([^,]*\d[^,]*),\s*(.*\d.*)$/);
+        let dateString = (dateArray != null) ? dateArray[1].trim() : chrome.i18n.getMessage('showMessageUnknownDate');
+        let timeString = (dateArray != null) ? dateArray[2].trim() : chrome.i18n.getMessage('showMessageUnknownTime');
 
         // We get the score details
         msgXpathHelper.xpath = SCORE_A_XPATH;
