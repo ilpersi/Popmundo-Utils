@@ -169,6 +169,31 @@ async function initCharSelect(selectId, storageKey, map) {
     });
 }
 
+/**
+ * Redraws the exclusion list of the character chosen in the selector, after the lists changed in storage. The choice
+ * is kept; a character that has a list but is not in the selector yet is added to it.
+ * Called from refreshExcludeList (options.js).
+ *
+ * @param {string} storageKey  The chrome.storage.sync key (also the hidden input id).
+ * @param {Object} map         The full per-character exclusion map { "charId": [{id, name}] }.
+ * @param {Object} idNameMap   The names of the player's characters { "charId": name }.
+ */
+function updateExcludeList(storageKey, map, idNameMap) {
+    const select = new CssSelectorHelper(`#${storageKey}_char_select`).getSingle();
+    if (!select) return;
+
+    const listedIds = new Set(Array.from(select.options, option => option.value));
+    Object.keys(map).filter(id => !listedIds.has(id)).forEach(id => {
+        select.appendChild(new Option(idNameMap[id] || `#${id}`, id));
+    });
+
+    if (select.value) {
+        renderExcludeList(storageKey, map[select.value]);
+    } else {
+        renderExcludeListNoChar(storageKey);
+    }
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Save UX — dirty-state tracking, sticky savebar visibility, success toast
 // ─────────────────────────────────────────────────────────────────────────────

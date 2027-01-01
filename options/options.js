@@ -191,70 +191,62 @@ const optionDetails = [
     { 'name': 'autograph_book_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
 ]
 
-/**
- * Persists the per-character exclusion shards for the named feature directly to
- * sync storage. Returns undefined so save_options skips writing optionName as a
- * single key (the legacy shape) — storage is sharded per-char now.
- */
-async function saveExcludeList(optionName, defaultValue) {
-    const hidden = document.getElementById(optionName);
-    if (!hidden) return undefined;
-    let parsed;
-    try {
-        parsed = JSON.parse(hidden.value || '{}');
-    } catch (_) {
-        return undefined;
-    }
+// The exclusion lists as last read from storage: { optionName: { charKey: [{id, name}, ...] } }. The hidden inputs hold
+// the lists as shown, so what is here but not there is what the player removed on this page and has not saved yet.
+const storedExcludeLists = {};
 
-    const map = Utils.normalizeExcludeMap(parsed);
+// Loads and refreshes of the exclusion lists run one after the other: each one reads storage, then redraws the page
+let excludeListQueue = Promise.resolve();
+
+/**
+ * @param {function(): Promise<void>} task A load or a refresh of an exclusion list
+ * @return {Promise<void>}
+ */
+function queueExcludeListTask(task) {
+    excludeListQueue = excludeListQueue.then(task).catch(error => Logger.error('Failed to read the exclusion lists:', error));
+    return excludeListQueue;
+}
+
+/**
+ * Gets the characters that the player removed on this page and has not saved yet. This page can only remove: characters
+ * are added from the game pages.
+ *
+ * @param {string} optionName
+ * @return {Object<string, Set<number>>} The removed ids, by player character
+ */
+function getUnsavedExcludeRemovals(optionName) {
+    const hidden = new CssSelectorHelper(`#${optionName}`).getSingle();
+    const shown = Utils.normalizeExcludeMap(JSON.parse(hidden?.value || '{}'));
+    const removals = {};
+    for (const [charKey, list] of Object.entries(storedExcludeLists[optionName] || {})) {
+        const shownIds = new Set((shown[charKey] || []).map(entry => entry.id));
+        const removedIds = list.map(entry => entry.id).filter(id => !shownIds.has(id));
+        if (removedIds.length > 0) removals[charKey] = new Set(removedIds);
+    }
+    return removals;
+}
+
+/**
+ * Takes the characters removed on this page out of the per-character exclusion shards of the named feature. The shards
+ * are read again first, because the game pages can have changed them since this page was opened. Returns undefined so
+ * save_options skips writing optionName as a single key (the legacy shape) — storage is sharded per-char now.
+ */
+async function saveExcludeList(optionName) {
+    const removals = Object.entries(getUnsavedExcludeRemovals(optionName));
+    if (removals.length === 0) return undefined;
+
+    const stored = await chrome.storage.sync.get(removals.map(([charKey]) => `${optionName}_${charKey}`));
     const writeBack = {};
     const removeKeys = [];
-    const namesPerBucket = new Array(Utils.EXCLUDE_NAME_BUCKETS).fill(null).map(() => ({}));
-
-    // Snapshot existing shards so we can drop any that aren't represented in the
-    // saved map — that's how Remove All (which empties the hidden input) reaches us.
-    const all = await chrome.storage.sync.get(null);
-    const prefix = `${optionName}_`;
-    const existingShardKeys = Object.keys(all).filter(k => k.startsWith(prefix));
-    const seenShardKeys = new Set();
-
-    for (const [charKey, list] of Object.entries(map)) {
+    for (const [charKey, removedIds] of removals) {
         const shardKey = `${optionName}_${charKey}`;
-        seenShardKeys.add(shardKey);
-        if (!Array.isArray(list) || list.length === 0) {
-            removeKeys.push(shardKey);
-            continue;
-        }
-        const ids = [];
-        for (const entry of list) {
-            const id = Utils.excludeEntryId(entry);
-            if (id === null) continue;
-            ids.push(id);
-            if (typeof entry === 'object' && entry !== null && entry.name) {
-                const bucket = id % Utils.EXCLUDE_NAME_BUCKETS;
-                namesPerBucket[bucket][String(id)] = String(entry.name);
-            }
-        }
+        if (!Array.isArray(stored[shardKey])) continue;
+
+        const ids = stored[shardKey]
+            .map(entry => Utils.excludeEntryId(entry))
+            .filter(id => id !== null && !removedIds.has(id));
         if (ids.length === 0) removeKeys.push(shardKey);
-        else writeBack[shardKey] = ids;
-    }
-
-    // Drop any existing shard the saved map didn't account for (Remove All path).
-    for (const shardKey of existingShardKeys) {
-        if (!seenShardKeys.has(shardKey)) removeKeys.push(shardKey);
-    }
-
-    // Merge new names with whatever's already in each bucket. `all` already has
-    // every sync key from the snapshot above, so reuse it instead of a second get.
-    for (let i = 0; i < Utils.EXCLUDE_NAME_BUCKETS; i++) {
-        const bucketKey = `synced_char_names_${i}`;
-        const existing = (typeof all[bucketKey] === 'object' && all[bucketKey] !== null && !Array.isArray(all[bucketKey]))
-            ? all[bucketKey]
-            : {};
-        const merged = { ...existing, ...namesPerBucket[i] };
-        if (Object.keys(merged).length > Object.keys(existing).length) {
-            writeBack[bucketKey] = merged;
-        }
+        else if (ids.length < stored[shardKey].length) writeBack[shardKey] = ids;
     }
 
     if (Object.keys(writeBack).length > 0) await chrome.storage.sync.set(writeBack);
@@ -264,43 +256,82 @@ async function saveExcludeList(optionName, defaultValue) {
 }
 
 /**
- * Reads the per-character exclusion shards for the named feature, resolves names
- * via the bucketed sync cache + local DB, and populates the renderer's expected
- * `{charKey: [{id, name}, ...]}` shape into the hidden input.
+ * Reads the per-character exclusion shards for the named feature and resolves the names via the bucketed sync cache +
+ * local DB.
+ *
+ * @param {string} optionName
+ * @return {Promise<{lists: Object<string, Array<{id: number, name: string}>>, idNameMap: Object<string, string>}>}
+ *   The lists by player character, and the names of the player characters
  */
-async function loadExcludeList(optionName, optionValue) {
-    await Utils.ensureExcludeListsMigrated();
-
+async function readExcludeLists(optionName) {
     // Find every per-char shard for this feature in a single sync.get(null).
     // The options page is not a hot path, so the full read is acceptable.
     const all = await chrome.storage.sync.get(null);
     const prefix = `${optionName}_`;
-    const rawMap = {};
-    for (const [key, value] of Object.entries(all)) {
-        if (!key.startsWith(prefix)) continue;
-        if (Array.isArray(value)) rawMap[key.slice(prefix.length)] = value;
-    }
 
     // Resolve names once for all entries.
     const syncedNames = await Utils.loadSyncedCharNames();
     const local = await chrome.storage.local.get({ all_characters_details: { 'id-name': {} } });
     const idNameMap = (local.all_characters_details && local.all_characters_details['id-name']) || {};
 
-    const expanded = {};
-    for (const [charKey, list] of Object.entries(rawMap)) {
-        expanded[charKey] = list
-            .map((entry) => {
-                const id = Utils.excludeEntryId(entry);
-                if (id === null) return null;
-                return { id, name: Utils.resolveCharName(id, syncedNames, idNameMap, null) };
-            })
-            .filter((e) => e !== null);
+    const lists = {};
+    for (const [key, value] of Object.entries(all)) {
+        if (!key.startsWith(prefix) || !Array.isArray(value)) continue;
+        lists[key.slice(prefix.length)] = value
+            .map(entry => Utils.excludeEntryId(entry))
+            .filter(id => id !== null)
+            .map(id => ({ id, name: Utils.resolveCharName(id, syncedNames, idNameMap, null) }));
     }
-
-    const hidden = document.getElementById(optionName);
-    if (hidden) hidden.value = JSON.stringify(expanded);
-    initCharSelect(optionName + '_char_select', optionName, expanded);
+    return { lists, idNameMap };
 }
+
+/**
+ * Populates the renderer's expected `{charKey: [{id, name}, ...]}` shape into the hidden input when the page opens.
+ */
+function loadExcludeList(optionName) {
+    return queueExcludeListTask(async () => {
+        await Utils.ensureExcludeListsMigrated();
+
+        const { lists } = await readExcludeLists(optionName);
+        storedExcludeLists[optionName] = lists;
+        const hidden = new CssSelectorHelper(`#${optionName}`).getSingle();
+        if (hidden) hidden.value = JSON.stringify(lists);
+        await initCharSelect(optionName + '_char_select', optionName, lists);
+    });
+}
+
+/**
+ * Shows the exclusion list as it is stored now, still without the characters removed on this page and not saved yet.
+ */
+function refreshExcludeList(optionName) {
+    return queueExcludeListTask(async () => {
+        if (!storedExcludeLists[optionName]) return; // not loaded yet: the load reads the same lists
+
+        const { lists, idNameMap } = await readExcludeLists(optionName);
+
+        // No await from here on: a click on Remove in between would be lost
+        const removals = getUnsavedExcludeRemovals(optionName);
+        const shown = {};
+        for (const [charKey, list] of Object.entries(lists)) {
+            shown[charKey] = list.filter(entry => !removals[charKey]?.has(entry.id));
+        }
+        storedExcludeLists[optionName] = lists;
+        const hidden = new CssSelectorHelper(`#${optionName}`).getSingle();
+        if (hidden) hidden.value = JSON.stringify(shown);
+        updateExcludeList(optionName, shown, idNameMap);
+    });
+}
+
+// The game pages change the exclusion lists while this page is open. They store the name of a character after its id,
+// so a change of the names counts too.
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'sync') return;
+    const keys = Object.keys(changes);
+    const namesChanged = keys.some(key => key.startsWith('synced_char_names_'));
+    optionDetails.filter(option => option.save_cb === saveExcludeList).forEach(({ name }) => {
+        if (namesChanged || keys.some(key => key.startsWith(`${name}_`))) refreshExcludeList(name);
+    });
+});
 
 function saveCSVString(optionName, defaultVaule) {
     let result = defaultVaule;
