@@ -320,6 +320,10 @@ class BatchScheduler {
     #reloadButton;
     // True once the current action has started to apply a plan
     #applyStarted = false;
+    // True while a plan is being applied: a reload would leave it half done
+    static #applying = false;
+    // True when reloadPage() was called while a plan was being applied
+    static #reloadWanted = false;
     #autoMove;
     #status;
     #progress;
@@ -478,7 +482,8 @@ class BatchScheduler {
         const buttons = [this.#planButton, this.#applyButton].filter(Boolean);
         this.#applyStarted = false;
         await DbBuilderHelper.runExclusive(buttons, this.#status, action, BatchScheduler.LOG_LABEL);
-        if (this.#applyStarted && this.#options.autoReload) {
+        BatchScheduler.#applying = false;
+        if (this.#applyStarted && (this.#options.autoReload || BatchScheduler.#reloadWanted)) {
             // The summary, or the error that stopped Apply, is shown again after the reload
             buttons.forEach(button => { button.disabled = true; });
             BatchScheduler.#saveLastApply(this.#artistId, this.#status.textContent);
@@ -486,6 +491,17 @@ class BatchScheduler {
             return;
         }
         if (this.#applyButton) this.#applyButton.disabled = !(this.#plan && BatchScheduler.#hasChanges(this.#plan));
+    }
+
+    /**
+     * Reloads the page, or, while a plan is being applied, asks #run() to do it at the end.
+     *
+     * @static
+     * @memberof BatchScheduler
+     */
+    static reloadPage() {
+        if (BatchScheduler.#applying) BatchScheduler.#reloadWanted = true;
+        else location.reload();
     }
 
     /**
@@ -753,6 +769,7 @@ class BatchScheduler {
         let cancelled = 0;
         let failed = 0;
         this.#applyStarted = true;
+        BatchScheduler.#applying = true;
 
         try {
             let doc = await this.#fetchSchedule();
@@ -1607,34 +1624,10 @@ chrome.storage.sync.get({ ...tourBusHelperOptionsValues, ...BatchScheduler.OPTIO
     if (items.tb_batch_enable) BatchScheduler.inject(items);
 });
 
-// When settings are changed, we update the global varialbes
+// The Tour Bus options are read when the page is loaded: a change reloads it
 chrome.storage.onChanged.addListener(function (changes, namespace) {
-    let reload = false;
+    if (namespace != 'sync') return;
 
-    if (namespace == 'sync') {
-        for (let [key, { oldValue, newValue }] of Object.entries(changes)) {
-            if (key.startsWith('tb_')) {
-                reload = true;
-
-                switch (key) {
-                    case 'tb_enable':
-                        isEnabled = newValue
-                        break;
-                    case 'tb_book_after':
-                        bookAfter = newValue
-                        break;
-                    case 'tb_hour_range':
-                        bookRange = newValue;
-                        break;
-                    default:
-                        // The batch scheduler reads its options when the page is loaded
-                        if (!Object.hasOwn(BatchScheduler.OPTION_DEFAULTS, key)) reload = false;
-                        break;
-                }
-            }
-        }
-    }
-
-    if (reload) location.reload();
-
+    const changed = Utils.getChangedOptions(changes, { ...tourBusHelperOptionsValues, ...BatchScheduler.OPTION_DEFAULTS });
+    if (changed.some(name => name.startsWith('tb_'))) BatchScheduler.reloadPage();
 });

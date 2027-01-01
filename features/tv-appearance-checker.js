@@ -1239,6 +1239,6 @@
 
     // The page shows the options of when it was loaded: a change reloads it
     chrome.storage.onChanged.addListener((changes, areaName) => {
-        if (areaName === 'sync' && Object.keys(changes).some(key => key.startsWith('tv_'))) window.location.reload();
+        if (areaName === 'sync' && Utils.getChangedOptions(changes, OPTION_DEFAULTS).length) window.location.reload();
     });
 })();

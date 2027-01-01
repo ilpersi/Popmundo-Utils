@@ -177,20 +177,9 @@ function manageShowArea() {
     }
 }
 
-// When settings are changed, we update the global showPopUp varialbe
+// The message is added when the page is loaded: a change of its option reloads the page
 chrome.storage.onChanged.addListener(function (changes, namespace) {
-    if (namespace == 'sync') {
-        let reload = false;
-
-        for (let [key, { oldValue, newValue }] of Object.entries(changes)) {
-            if (key == 'show_msg_helper') {
-                showMessageArea = newValue;
-                reload = true;
-            }
-        }
-
-        if (reload) location.reload();
-    }
+    if (namespace == 'sync' && Utils.getChangedOptions(changes, showMessageOptionsValues).length) location.reload();
 });
 
 // When page is loaded we get value from settings and start the tippy logic.

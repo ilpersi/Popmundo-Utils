@@ -973,6 +973,42 @@ class Utils {
     }
 
     /**
+     * Get the options whose value really changed, from the changes given to a chrome.storage.onChanged listener. Firefox
+     * lists every key that was saved, also the ones saved with the value they already had, and the options page always
+     * saves all the options. An option that is not stored counts as its default.
+     *
+     * @static
+     * @param {Object<string, {oldValue: *, newValue: *}>} changes
+     * @param {Object} defaults The options to look for, with their default values
+     * @return {string[]} The names of the changed options
+     * @memberof Utils
+     */
+    static getChangedOptions(changes, defaults) {
+        return Object.keys(defaults).filter(name => {
+            if (!Object.hasOwn(changes, name)) return false;
+            const { oldValue = defaults[name], newValue = defaults[name] } = changes[name];
+            return !Utils.#isSameValue(oldValue, newValue);
+        });
+    }
+
+    /**
+     * Compares two stored (JSON) values by content. The order of the keys of an object does not count.
+     *
+     * @static
+     * @param {*} a
+     * @param {*} b
+     * @return {boolean}
+     */
+    static #isSameValue(a, b) {
+        if (a === b) return true;
+        if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+        if (Array.isArray(a) !== Array.isArray(b)) return false;
+        const keys = Object.keys(a);
+        return keys.length === Object.keys(b).length
+            && keys.every(key => Object.hasOwn(b, key) && Utils.#isSameValue(a[key], b[key]));
+    }
+
+    /**
      * Get the game played by the character of a character page, whoever is logged in. Pure parser: works
      * on the live document as well as on a DOMParser-built one.
      *
