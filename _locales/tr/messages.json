@@ -4970,5 +4970,81 @@
                 "example": "4"
             }
         }
+    },
+    "openHousesMenuTitle": {
+        "message": "Açık Evler",
+        "description": "City page: title of the side menu that lists the known open houses of the city"
+    },
+    "jamHelperCheckButton": {
+        "message": "%100 prova edilmemişleri işaretle",
+        "description": "Band's Repertoire page: button that ticks every song that is not yet fully jammed"
+    },
+    "loginRedirectMessage": {
+        "message": "Standart giriş sayfasına yönlendiriliyor...",
+        "description": "Login page of a numbered game server: notification shown just before going to the standard login page"
+    },
+    "popupLoading": {
+        "message": "Yükleniyor...",
+        "description": "Character, song, skill, club and show details pop-ups: shown while the details are read from the game"
+    },
+    "popupNoInformation": {
+        "message": "Bilgi yok.",
+        "description": "Character, song, skill, club and show details pop-ups: shown when the page of the link has no details"
+    },
+    "popupRequestFailed": {
+        "message": "İstek başarısız oldu. $ERROR$",
+        "description": "Character, song, skill, club and show details pop-ups: shown when the details cannot be read from the game. ERROR is the technical error",
+        "placeholders": {
+            "error": {
+                "content": "$1",
+                "example": "TypeError: Failed to fetch"
+            }
+        }
+    },
+    "showMessageUnknownDate": {
+        "message": "Bilinmeyen tarih",
+        "description": "Show details page, ready-made message for the venue owner: used instead of the date when it cannot be read"
+    },
+    "showMessageUnknownTime": {
+        "message": "Bilinmeyen saat",
+        "description": "Show details page, ready-made message for the venue owner: used instead of the time when it cannot be read"
+    },
+    "showMessageText": {
+        "message": "Merhaba,\n[artistid=$BAND_ID$ name=grubum] için $DATE$ tarihinde saat $TIME$ için [cityid=$CITY_ID$ name=$CITY$] şehrindeki [localeid=$VENUE_ID$ name=$VENUE$] mekanında bir konser planlandı.\n\nBilet fiyatını $PRICE$ olarak ayarlayabilir misiniz?\n\nTeşekkürler!",
+        "description": "Show details page: ready-made message that the player sends to the venue owner to ask for a ticket price. The parts in square brackets are game tags: translate only \"my band\"",
+        "placeholders": {
+            "band_id": {
+                "content": "$1",
+                "example": "1234567"
+            },
+            "date": {
+                "content": "$2",
+                "example": "31/12/2026"
+            },
+            "time": {
+                "content": "$3",
+                "example": "22:00"
+            },
+            "city_id": {
+                "content": "$4",
+                "example": "5"
+            },
+            "city": {
+                "content": "$5",
+                "example": "London"
+            },
+            "venue_id": {
+                "content": "$6",
+                "example": "7654321"
+            },
+            "venue": {
+                "content": "$7",
+                "example": "The Blue Club"
+            },
+            "price": {
+                "content": "$8",
+                "example": "45 M$"
+            }
+        }
     }
 }

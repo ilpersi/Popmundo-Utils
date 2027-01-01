@@ -7,7 +7,7 @@ function redirectToLoginPage() {
 
     var notifications = new Notifications();
     notifications.hideAll();
-    notifications.notifySuccess("login-redirect", "Redirecting to to standard login page...");
+    notifications.notifySuccess("login-redirect", chrome.i18n.getMessage('loginRedirectMessage'));
 
     window.setTimeout(() => { window.location.href = "http://www.popmundo.com"; }, 1000);
 }

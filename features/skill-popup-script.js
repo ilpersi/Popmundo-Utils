@@ -13,7 +13,7 @@ function manageSkillTooltips() {
 
     // Initialization of the popup element
     new PmPopup('a[href^="/World/Popmundo.aspx/Help/SkillType"]', {
-        'content': showSkillPopUp ? `<span style="color: ${popupTheme.COLOR};">Loading...</span>` : '',
+        'content': showSkillPopUp ? `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupLoading')}</span>` : '',
         'followCursor': true,
         'maxWidth': 500,
         //'placement': 'bottom', // Uncomment if you need to debug the popup
@@ -70,7 +70,7 @@ function manageSkillTooltips() {
 
                     } else {
                         // No skill info is present
-                        infoHTML = `<span style="color: ${popupTheme.COLOR};">No information available.</span>`;
+                        infoHTML = `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupNoInformation')}</span>`;
                         theme = popupTheme.NO_DATA_THEME;
                     }
 
@@ -80,7 +80,7 @@ function manageSkillTooltips() {
 
                 }).catch((error) => {
                     instance._error = error;
-                    instance.setContent(`<span style="color: ${popupTheme.COLOR};">Request failed. ${error}</span>`);
+                    instance.setContent(`<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupRequestFailed', [String(error)])}</span>`);
                 })
                 .finally(() => {
                     instance._isFetching = false;
@@ -89,7 +89,7 @@ function manageSkillTooltips() {
 
         'onHidden': function (instance) {
             instance.setProps({ 'theme': popupTheme.LOADING_THEME });
-            instance.setContent(showSkillPopUp ? `<span style="color: ${popupTheme.COLOR};">Loading...</span>` : '',);
+            instance.setContent(showSkillPopUp ? `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupLoading')}</span>` : '',);
             // Unset these properties so new network requests can be initiated
             instance._src = null;
             instance._error = null;

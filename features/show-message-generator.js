@@ -46,8 +46,8 @@ function manageShowArea() {
         const timeTDNode = timeTDFirstNode.singleNodeValue;
         if (!timeTDNode) return;
         let dateArray = timeTDNode.textContent.match(/(\d{1,2}\/\d{1,2}\/\d{4}),\s+([0-9:]+)/);
-        let dateString = (dateArray != null) ? dateArray[1] : 'Unknown date';
-        let timeString = (dateArray != null) ? dateArray[2] : 'Unknown time';
+        let dateString = (dateArray != null) ? dateArray[1] : chrome.i18n.getMessage('showMessageUnknownDate');
+        let timeString = (dateArray != null) ? dateArray[2] : chrome.i18n.getMessage('showMessageUnknownTime');
 
         // We get the score details
         msgXpathHelper.xpath = SCORE_A_XPATH;
@@ -153,7 +153,8 @@ function manageShowArea() {
         textArea1.setAttribute('cols', 55);
         textArea1.setAttribute('rows', 9);
         textArea1.setAttribute('id', 'show_message');
-        textArea1.value = `Hi,\n[artistid=${bandId} name=my band] has a show planned on ${dateString} at ${timeString} in [cityid=${cityId} name=${cityName}] in the [localeid=${venueId} name=${venueName}] venue.\n\nCan you please set the price to ${priceStr}?\n\nThank you!`;
+        textArea1.value = chrome.i18n.getMessage('showMessageText',
+            [bandId, dateString, timeString, String(cityId), cityName, String(venueId), venueName, priceStr]);
 
         txtAreaDivNode.appendChild(document.createElement('br'));
         txtAreaDivNode.appendChild(document.createElement('br'));
