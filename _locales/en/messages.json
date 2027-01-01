@@ -1338,7 +1338,7 @@
         }
     },
     "miStatusFinalInteracted": {
-        "message": "Interacted a total of $INTERACTIONS$ with $CHARS$ characters!",
+        "message": "Interacted a total of $INTERACTIONS$ times with $CHARS$ characters!",
         "description": "Final summary shown after all mass interactions complete",
         "placeholders": {
             "interactions": {
