@@ -5010,7 +5010,7 @@
         "description": "Show details page, ready-made message for the venue owner: used instead of the time when it cannot be read"
     },
     "showMessageText": {
-        "message": "Merhaba,\n[artistid=$BAND_ID$ name=grubum] için $DATE$ tarihinde saat $TIME$ için [cityid=$CITY_ID$ name=$CITY$] şehrindeki [localeid=$VENUE_ID$ name=$VENUE$] mekanında bir konser planlandı.\n\nBilet fiyatını $PRICE$ olarak ayarlayabilir misiniz?\n\nTeşekkürler!",
+        "message": "Merhaba,\n[artistid=$BAND_ID$ name=grubum], $DATE$ tarihi, saat $TIME$ için [cityid=$CITY_ID$ name=$CITY$] şehrindeki [localeid=$VENUE_ID$ name=$VENUE$] mekanında bir konser planladı.\n\nBilet fiyatını $PRICE$ olarak ayarlayabilir misiniz?\n\nTeşekkürler!",
         "description": "Show details page: ready-made message that the player sends to the venue owner to ask for a ticket price. The parts in square brackets are game tags: translate only \"my band\"",
         "placeholders": {
             "band_id": {
