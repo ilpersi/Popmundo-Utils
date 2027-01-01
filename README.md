@@ -89,8 +89,7 @@ Any data table in the game gains a live search box. Type to filter rows instantl
 
 *Off by default; turn it on in Options.* On the Shopping Assistant page, type an item name to find which shop category it belongs to.
 
-- Click a result to select its category and item type in the game's shop search automatically.
-- The page then scrolls back to the shop search box, ready to search.
+- Click a result to open the shop search with its category and item type already selected.
 
 *Credits: based on the "Popmundo Item Category Searcher" user script by Appriapos.*
 

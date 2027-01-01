@@ -3,9 +3,9 @@
  *
  * Adds an "Item Category Searcher" box on the Shopping Assistant page
  * (https://<server>.popmundo.com/World/Popmundo.aspx/Character/ShoppingAssistant)
- * to find the shop category of an item by name. Clicking a result selects its
- * category and item type in the game's own search selects (two ASP.NET postbacks),
- * then scrolls back to the shop search box.
+ * to find the shop category of an item by name. Each result links to
+ * /Character/ShoppingAssistant/<itemTypeId>, where the game itself selects the
+ * category and the item type in its shop search box.
  *
  * Credits: this feature is a port of the "Popmundo Item Category Searcher" user
  * script (v1.0.2, MIT) by Appriapos (https://greasyfork.org/users/733822). The
@@ -23,10 +23,8 @@
     'use strict';
 
     const CATEGORY_SELECT_SELECTOR = 'select[id$="_ddlShopItemCategories"]';
-    const ITEM_SELECT_SELECTOR = 'select[id$="_ddlShopItemTypes"]';
+    const SHOPPING_ASSISTANT_PATH = '/World/Popmundo.aspx/Character/ShoppingAssistant';
     const BOX_ID = 'pm-item-category-searcher';
-    // sessionStorage is tab scoped and survives the postbacks triggered by the game selects
-    const PENDING_KEY = 'pu-ics-pending';
     const MIN_CHARS = 2;
     const DEFAULT_MAX_RESULTS = 25;
     const MAX_RESULTS_LIMIT = 100;
@@ -56,33 +54,6 @@
     function getContainingBox(node) {
         const boxes = Array.from(new CssSelectorHelper('div.box').getAll()).filter(box => box.contains(node));
         return boxes.length ? boxes[boxes.length - 1] : null;
-    }
-
-    /**
-     * Sets a select value and fires its change event. This runs the game's inline
-     * postback handler and keeps the Searchable Selects filter input in sync.
-     *
-     * @param {HTMLSelectElement} select
-     * @param {string} value
-     */
-    function changeSelect(select, value) {
-        select.value = value;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-
-    function readPending() {
-        try {
-            return JSON.parse(sessionStorage.getItem(PENDING_KEY));
-        } catch (_) {
-            return null;
-        }
-    }
-
-    function writePending(data) {
-        try {
-            if (data) sessionStorage.setItem(PENDING_KEY, JSON.stringify(data));
-            else sessionStorage.removeItem(PENDING_KEY);
-        } catch (_) { /* storage unavailable: the item will need a manual selection */ }
     }
 
     /**
@@ -124,7 +95,7 @@
      *
      * @param {object} categories
      * @param {HTMLSelectElement} categorySelect
-     * @return {Array<{itemId: string, itemName: string, categoryId: string, categoryName: string}>}
+     * @return {Array<{itemId: string, itemName: string, categoryName: string}>}
      */
     function buildItemList(categories, categorySelect) {
         const liveNames = {};
@@ -134,55 +105,10 @@
         Object.entries(categories).forEach(([categoryId, category]) => {
             const categoryName = liveNames[categoryId] || category.n;
             Object.entries(category.i).forEach(([itemId, itemName]) => {
-                items.push({ itemId, itemName, categoryId, categoryName });
+                items.push({ itemId, itemName, categoryName });
             });
         });
         return items;
-    }
-
-    /**
-     * Starts the selection of an item in the game search selects.
-     *
-     * @param {HTMLSelectElement} categorySelect
-     * @param {{itemId: string, categoryId: string}} item
-     */
-    function selectItem(categorySelect, item) {
-        const itemSelect = new CssSelectorHelper(ITEM_SELECT_SELECTOR).getSingle();
-        if (categorySelect.value === item.categoryId && itemSelect) {
-            writePending({ step: 'scroll' });
-            changeSelect(itemSelect, item.itemId);
-            return;
-        }
-
-        writePending({ step: 'select-item', categoryId: item.categoryId, itemId: item.itemId });
-        changeSelect(categorySelect, item.categoryId);
-    }
-
-    /**
-     * Resumes a selection started before a postback.
-     *
-     * @param {HTMLSelectElement} categorySelect
-     */
-    function resumePending(categorySelect) {
-        const pending = readPending();
-        if (!pending) return;
-        writePending(null);
-
-        if (pending.step === 'select-item') {
-            const itemSelect = new CssSelectorHelper(ITEM_SELECT_SELECTOR).getSingle();
-            const hasOption = itemSelect
-                && Array.from(itemSelect.options).some(o => o.value === String(pending.itemId));
-            if (categorySelect.value !== String(pending.categoryId) || !hasOption) {
-                Logger.debug(`Item Category Searcher: unable to select item ${pending.itemId} in category ${pending.categoryId}`);
-                return;
-            }
-            writePending({ step: 'scroll' });
-            changeSelect(itemSelect, String(pending.itemId));
-        } else if (pending.step === 'scroll') {
-            // Scroll to the box: with Searchable Selects on the native select is hidden
-            const searchBox = getContainingBox(categorySelect);
-            if (searchBox) searchBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
     }
 
     /**
@@ -325,12 +251,8 @@
                 row.className = rowIndex % 2 === 0 ? 'odd' : 'even';
 
                 const link = el('a');
-                link.href = '#';
+                link.href = Utils.getServerLink(`${SHOPPING_ASSISTANT_PATH}/${item.itemId}`);
                 appendHighlighted(link, item.itemName, index, length);
-                link.addEventListener('click', event => {
-                    event.preventDefault();
-                    selectItem(categorySelect, item);
-                });
 
                 const nameCell = el('td');
                 nameCell.appendChild(link);
@@ -379,7 +301,6 @@
         if (new CssSelectorHelper(`#${BOX_ID}`).getSingle()) return;
 
         searchBox.parentNode.insertBefore(buildBox(categorySelect, language), searchBox);
-        resumePending(categorySelect);
     }
 
     chrome.storage.sync.get({ item_category_searcher_enable: false }, function (items) {
