@@ -25,7 +25,7 @@ import fs from 'fs';
 import { HERE, OUT, LANGS, parseArgs, langsFromArgs } from './lib/config.mjs';
 import { launch, hideDebugPanel, anonymizeCharacters } from './lib/browser.mjs';
 import { relativeTo } from './lib/measure.mjs';
-import { withGameLanguage } from './lib/game-language.mjs';
+import { withGameLanguage, GAME_LANG } from './lib/game-language.mjs';
 
 const { flag, opt, positional } = parseArgs();
 const features = (positional[0] ?? '').split(',').filter(Boolean);
@@ -77,6 +77,9 @@ async function captureLang(lang, gameLang) {
       }
       // Options the shot needs, set in this throwaway profile only (never in your own browser).
       if (shot.storage) await sw.evaluate(s => chrome.storage.sync.set(s), shot.storage);
+      // The options page shows the Mass Interact groups in the game's language, as last seen on a game
+      // page. Without the game, tell it the language of the picture.
+      if (ext && !live) await sw.evaluate(id => chrome.storage.local.set({ game_language_last: { id, name: '' } }), Number(GAME_LANG[lang]));
       await page.goto(url);
       // `ready` is a selector, or a function of the language for a text the extension translates.
       const ready = typeof shot.ready === 'function' ? shot.ready({ lang }) : shot.ready;
