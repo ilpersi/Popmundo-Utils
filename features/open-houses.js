@@ -831,7 +831,7 @@ function injectOpenHouseHTML() {
 
                 let newMenuH3 = document.createElement('h3');
                 newMenuH3.setAttribute('class', 'menu');
-                newMenuH3.textContent = 'Open Houses';
+                newMenuH3.textContent = chrome.i18n.getMessage('openHousesMenuTitle');
                 newMenuDiv.appendChild(newMenuH3);
 
                 let newMenuUL = document.createElement('ul');

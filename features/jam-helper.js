@@ -49,7 +49,7 @@ if (isBand) {
 
         var toggleButton = document.createElement('input');
         toggleButton.setAttribute('type', 'button');
-        toggleButton.setAttribute('value', 'Check not 100% Jammed');
+        toggleButton.setAttribute('value', chrome.i18n.getMessage('jamHelperCheckButton'));
         toggleButton.addEventListener('click', toggleNotFullyJamed, false);
         buttonNode.insertBefore(toggleButton, buttonNode.firstChild);
     }

@@ -1,8 +1,14 @@
 // Always on: Open Houses (City page), Jam Helper (Repertoire page) and the item timer tools
 // (Items and item details pages). Nothing here acts in the game: the only click is the
-// "Check not 100% Jammed" button, which ticks checkboxes on the page and sends nothing.
+// Jam Helper button, which ticks checkboxes on the page and sends nothing.
 import { box, around } from '../lib/measure.mjs';
 import { ownIds, gameUrl, replaceText, replaceWords, bandName, FAKE_BAND, FAKE_SONGS } from '../lib/game-page.mjs';
+import { msg } from '../lib/i18n.mjs';
+
+// The extension's own texts on these pages follow the docs language.
+const housesH3 = lang => `h3.menu:has-text("${msg(lang, 'openHousesMenuTitle')}")`;
+const housesTitle = lang => `#ppm-sidemenu ${housesH3(lang)}`;
+const jamButton = lang => `input[type="button"][value="${msg(lang, 'jamHelperCheckButton')}"]`;
 
 // The usable items on your Items page: rows with the game's Use or Tune button. (The extension's
 // ⚡ icon is only added when the game is in English: features/item-timers.js matches the
@@ -29,19 +35,19 @@ export default {
   shots: {
     'open-houses': {
       url: async ({ host }, page) => gameUrl(host, `City/${(await ownIds(page, host)).city}`),
-      ready: '#ppm-sidemenu h3.menu:has-text("Open Houses")',
+      ready: ({ lang }) => housesTitle(lang),
       notReady: 'No Open Houses menu. Is your character in a city that has known open houses?',
-      async measure({ page }) {
-        const menu = await page.locator('#ppm-sidemenu h3.menu:has-text("Open Houses")').evaluate(h => {
+      async measure({ page, lang }) {
+        const menu = await page.locator(housesTitle(lang)).evaluate(h => {
           const r = h.parentElement.getBoundingClientRect();
           return { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height };
         });
-        const sideBox = await page.locator('#ppm-sidemenu div.box:has(h3.menu:has-text("Open Houses"))').evaluate(b => {
+        const sideBox = await page.locator(`#ppm-sidemenu div.box:has(${housesH3(lang)})`).evaluate(b => {
           const r = b.getBoundingClientRect();
           return { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height };
         });
         // The city box down to the end of the menu that follows Open Houses ("Travel to ...").
-        const next = await page.locator('#ppm-sidemenu h3.menu:has-text("Open Houses")').evaluate(h => {
+        const next = await page.locator(housesTitle(lang)).evaluate(h => {
           const r = (h.parentElement.nextElementSibling ?? h.parentElement).getBoundingClientRect();
           return { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height };
         });
@@ -52,10 +58,10 @@ export default {
 
     jam: {
       url: async ({ host }, page) => gameUrl(host, `Artist/Repertoire/${(await ownIds(page, host)).artist}`),
-      ready: 'input[type="button"][value="Check not 100% Jammed"]',
-      notReady: 'No Check not 100% Jammed button. Is the character in a band?',
-      async prepare({ page, opt }) {
-        await page.click('input[type="button"][value="Check not 100% Jammed"]');
+      ready: ({ lang }) => jamButton(lang),
+      notReady: 'No Jam Helper button. Is the character in a band?',
+      async prepare({ page, opt, lang }) {
+        await page.click(jamButton(lang));
         const band = await bandName(page);
         if (band) await replaceWords(page, [[band, FAKE_BAND]], '#ppm-content');
         await replaceText(page, 'tr[id*="repArtistRepertoire"] td:nth-child(2) a', FAKE_SONGS);
@@ -63,12 +69,12 @@ export default {
         await page.evaluate(n => [...document.querySelectorAll('tr[id*="repArtistRepertoire"]')].slice(n)
           .forEach(r => { r.style.display = 'none'; }), keep);
       },
-      async measure({ page }) {
+      async measure({ page, lang }) {
         const table = await page.locator('tr[id*="repArtistRepertoire"]').first().evaluate(e => {
           const r = e.closest('table').getBoundingClientRect();
           return { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height };
         });
-        const button = await box(page, 'input[type="button"][value="Check not 100% Jammed"]');
+        const button = await box(page, jamButton(lang));
         const ticks = await page.evaluate(() => {
           const cbs = [...document.querySelectorAll('tr[id*="repArtistRepertoire"]')]
             .filter(r => r.style.display !== 'none').map(r => r.querySelector('td:first-child input').getBoundingClientRect());
@@ -81,7 +87,7 @@ export default {
           const x = Math.min(...cells.map(r => r.left)), y = Math.min(...cells.map(r => r.top));
           return { x: x + scrollX, y: y + scrollY, w: Math.max(...cells.map(r => r.right)) - x, h: Math.max(...cells.map(r => r.bottom)) - y };
         });
-        const buttons = await page.locator('input[type="button"][value="Check not 100% Jammed"]').evaluate(b => {
+        const buttons = await page.locator(jamButton(lang)).evaluate(b => {
           const r = b.parentElement.getBoundingClientRect();
           return { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height };
         });

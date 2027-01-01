@@ -13,7 +13,7 @@ function manageDetailsTooltips() {
 
     // Initialization of the popup element
     new PmPopup('a[href^="/World/Popmundo.aspx/Artist/PerformanceDetails/"]', {
-        'content': showDetailPopUp ? `<span style="color: ${popupTheme.COLOR};">Loading...</span>` : '',
+        'content': showDetailPopUp ? `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupLoading')}</span>` : '',
         'followCursor': true,
         'maxWidth': 500,
         //'placement': 'bottom', // Uncomment if you need to debug the popup
@@ -78,7 +78,7 @@ function manageDetailsTooltips() {
                         }
                     } else {
                         // No show details info is present
-                        infoHTML = `<span style="color: ${popupTheme.COLOR};">No information available.</span>`;
+                        infoHTML = `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupNoInformation')}</span>`;
                         theme = popupTheme.NO_DATA_THEME;
                     }
 
@@ -88,7 +88,7 @@ function manageDetailsTooltips() {
 
                 }).catch((error) => {
                     instance._error = error;
-                    instance.setContent(`<span style="color: ${popupTheme.COLOR};">Request failed. ${error}</span>`);
+                    instance.setContent(`<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupRequestFailed', [String(error)])}</span>`);
                 })
                 .finally(() => {
                     instance._isFetching = false;
@@ -97,7 +97,7 @@ function manageDetailsTooltips() {
 
         'onHidden': function (instance) {
             instance.setProps({ 'theme': popupTheme.LOADING_THEME });
-            instance.setContent(showDetailPopUp ? `<span style="color: ${popupTheme.COLOR};">Loading...</span>` : '',);
+            instance.setContent(showDetailPopUp ? `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupLoading')}</span>` : '',);
             // Unset these properties so new network requests can be initiated
             instance._src = null;
             instance._error = null;

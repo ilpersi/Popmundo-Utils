@@ -78,7 +78,9 @@ async function captureLang(lang, gameLang) {
       // Options the shot needs, set in this throwaway profile only (never in your own browser).
       if (shot.storage) await sw.evaluate(s => chrome.storage.sync.set(s), shot.storage);
       await page.goto(url);
-      try { await page.waitForSelector(shot.ready, { timeout: 60000 }); }
+      // `ready` is a selector, or a function of the language for a text the extension translates.
+      const ready = typeof shot.ready === 'function' ? shot.ready({ lang }) : shot.ready;
+      try { await page.waitForSelector(ready, { timeout: 60000 }); }
       catch { throw new Error(`${lang}/${name}: ${shot.notReady ?? 'the extension did not show up'}`); }
       // The log level is set to Error at launch, so there should be no debug panel at all.
       if (await page.locator('#pm-debug-host').count()) console.log(`  ${lang}/${name}: WARNING: debug panel present (hidden)`);

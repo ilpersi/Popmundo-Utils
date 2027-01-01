@@ -5,21 +5,21 @@
       "pt_BR": "Página de Cidade",
       "tr": "Şehir sayfası"
     },
-    "title": "Open Houses",
+    "title": "{msg:openHousesMenuTitle}",
     "steps": [
       {
         "target": "menu",
         "badgeSide": "right",
         "text": {
-          "en": "The Open Houses menu lists the known open houses of this city. Click a name to open that locale.",
-          "pt_BR": "O menu Open Houses lista as open houses conhecidas desta cidade. Clique em um nome para abrir aquele local.",
-          "tr": "Open Houses menüsü bu şehrin bilinen açık evlerini listeler. O mekanı açmak için bir ada tıklayın."
+          "en": "The {msg:openHousesMenuTitle} menu lists the known open houses of this city. Click a name to open that locale.",
+          "pt_BR": "O menu {msg:openHousesMenuTitle} lista as casas abertas conhecidas desta cidade. Clique em um nome para abrir aquele local.",
+          "tr": "{msg:openHousesMenuTitle} menüsü bu şehrin bilinen açık evlerini listeler. O mekanı açmak için bir ada tıklayın."
         }
       }
     ],
     "tip": {
       "en": "Cities with no known open house show no menu.",
-      "pt_BR": "Cidades sem nenhuma open house conhecida não mostram o menu.",
+      "pt_BR": "Cidades sem nenhuma casa aberta conhecida não mostram o menu.",
       "tr": "Bilinen açık evi olmayan şehirlerde menü görünmez."
     }
   },
@@ -38,9 +38,9 @@
       {
         "target": "button",
         "text": {
-          "en": "Click Check not 100% Jammed.",
-          "pt_BR": "Clique em Check not 100% Jammed.",
-          "tr": "Check not 100% Jammed düğmesine tıklayın."
+          "en": "Click {msg:jamHelperCheckButton}.",
+          "pt_BR": "Clique em {msg:jamHelperCheckButton}.",
+          "tr": "{msg:jamHelperCheckButton} düğmesine tıklayın."
         }
       },
       {

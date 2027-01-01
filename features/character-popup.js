@@ -13,7 +13,7 @@ function manageCharacterTooltips() {
 
     // Initialization of the popup element
     new PmPopup('a[href^="/World/Popmundo.aspx/Character/"]', {
-        'content': showCharacterPopUp ? `<span style="color: ${popupTheme.COLOR};">Loading...</span>` : '',
+        'content': showCharacterPopUp ? `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupLoading')}</span>` : '',
         'followCursor': true,
         'maxWidth': 600,
         // 'placement': 'bottom', // Uncomment if you need to debug the popup
@@ -96,7 +96,7 @@ function manageCharacterTooltips() {
 
                     } else {
                         // No character info is present
-                        infoHTML = `<span style="color: ${popupTheme.COLOR};">No information available.</span>`;
+                        infoHTML = `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupNoInformation')}</span>`;
                         theme = popupTheme.NO_DATA_THEME;
                     }
 
@@ -107,7 +107,7 @@ function manageCharacterTooltips() {
                 }).catch((error) => {
                     console.log(error.stack);
                     instance._error = error;
-                    instance.setContent(`<span style="color: ${popupTheme.COLOR};">Request failed. ${error}</span>`);
+                    instance.setContent(`<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupRequestFailed', [String(error)])}</span>`);
                 })
                 .finally(() => {
                     instance._isFetching = false;
@@ -116,7 +116,7 @@ function manageCharacterTooltips() {
 
         'onHidden': function (instance) {
             instance.setProps({ 'theme': popupTheme.LOADING_THEME });
-            instance.setContent(showCharacterPopUp ? `<span style="color: ${popupTheme.COLOR};">Loading...</span>` : '',);
+            instance.setContent(showCharacterPopUp ? `<span style="color: ${popupTheme.COLOR};">${chrome.i18n.getMessage('popupLoading')}</span>` : '',);
             // Unset these properties so new network requests can be initiated
             instance._src = null;
             instance._error = null;
