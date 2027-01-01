@@ -7,6 +7,10 @@
         "message": "Utilitários diversos para o Popmundo",
         "description": "Extension description shown in the browser extension list"
     },
+    "optPageLanguage": {
+        "message": "pt-BR",
+        "description": "Language code of this file (BCP 47), used as the lang of the options page. Not a text to translate"
+    },
     "optPageTitle": {
         "message": "Opções do Popmundo Utils",
         "description": "Title of the options page tab"
