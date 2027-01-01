@@ -63,10 +63,10 @@ function manageShowArea() {
         let fame = fameMatch[1];
         let priceStr = "0 M$";
 
-        // https://docs.google.com/spreadsheets/d/1w50Blx8EbcNBWH7UkIgt9zx6xmcU01CLUCBlZ1r1P5M/pub?hl=de&hl=de&gid=18#
+        // https://docs.google.com/spreadsheets/d/1w50Blx8EbcNBWH7UkIgt9zx6xmcU01CLUCBlZ1r1P5M/pub?gid=9 ("Ticket prices", numbered from 0 instead of 1)
         switch (fame) {
             case "1": //Truly Abysmal
-                priceStr = "6M$";
+                priceStr = "6 M$";
                 break;
             case "2": //Abysmal
                 priceStr = "6.5 M$";
@@ -108,7 +108,7 @@ function manageShowArea() {
                 priceStr = "50 M$";
                 break;
             case "15": //Sweet
-                priceStr = "65 M$";
+                priceStr = "55 M$";
                 break;
             case "16": //Splendid
                 priceStr = "60 M$";
@@ -128,12 +128,23 @@ function manageShowArea() {
             case "21": // Incredible
                 priceStr = "95 M$";
                 break;
-            case "22": //Hard to get here...
-            case "23":
-            case "24":
-            case "25":
-            case "26":
+            case "22": // Perfect
                 priceStr = "100 M$";
+                break;
+            case "23": // Revolutionary
+                priceStr = "105 M$";
+                break;
+            case "24": // Mind Melting
+                priceStr = "110 M$";
+                break;
+            case "25": // Earth Shaking
+                priceStr = "115 M$";
+                break;
+            case "26": // God Smacking
+                priceStr = "120 M$";
+                break;
+            case "27": // God Smackingly Glorious
+                priceStr = "125 M$";
                 break;
             default:
                 console.warn(`Unexpected fame level: ${fame}`);
