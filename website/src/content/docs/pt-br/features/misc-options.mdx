@@ -1,6 +1,6 @@
 ---
 title: Opções Diversas
-description: Ajudas de exibição, navegação, compras, conquistas e exportação, além de diagnóstico e traduções da comunidade.
+description: Ajudas de exibição, navegação, compras, universidade, conquistas e exportação, além de diagnóstico e traduções da comunidade.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -101,6 +101,29 @@ Os nomes dos itens seguem o idioma do seu jogo. Se não estiverem disponíveis n
 e a caixa avisa isso.
 
 ![A caixa Buscador de Categorias de Itens com resultados](../../../../assets/guides/pt-br/misc-options-searcher.png)
+
+## Universidade
+
+| Opção | O que muda | Padrão |
+|---|---|---|
+| **Mostrar o buscador de categorias de habilidades na Busca por Universidades** | Adiciona uma caixa **Buscador de Categorias de Habilidades** à página Busca por Universidades, para descobrir onde uma habilidade é ensinada sem saber a categoria dela. | Desligado |
+
+<Steps>
+
+1. Abra a página **Busca por Universidades**.
+2. Na caixa **Buscador de Categorias de Habilidades**, digite pelo menos duas letras do nome da habilidade. Os resultados
+   aparecem enquanto você digita.
+3. Marque **Expressão regular** se quiser usar um padrão de busca em vez de texto simples.
+4. Use **Máx. de resultados:** para mudar quantos resultados são listados (de 1 a 100, 25 por padrão).
+5. Clique em uma habilidade. A extensão seleciona a categoria e depois a habilidade no formulário do jogo para você, e
+   rola a página até as universidades que a ensinam. A página é recarregada uma ou duas vezes enquanto isso.
+
+</Steps>
+
+Os nomes das habilidades seguem o idioma do seu jogo. Se não estiverem disponíveis no seu idioma, são usados os nomes em
+inglês e a caixa avisa isso.
+
+![A caixa Buscador de Categorias de Habilidades com resultados](../../../../assets/guides/pt-br/misc-options-skill-searcher.png)
 
 ## Diagnóstico
 

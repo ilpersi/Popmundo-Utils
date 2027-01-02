@@ -150,6 +150,8 @@
                 "https://*.popmundo.com/World/Popmundo.aspx/Character/ShoppingAssistant*"
             ],
             "js": [
+                "common/db-builder-helper.js",
+                "common/category-searcher.js",
                 "features/item-category-searcher-data.js",
                 "features/item-category-searcher.js"
             ]
@@ -160,7 +162,29 @@
             ],
             "js": [
                 "common/db-builder-helper.js",
+                "common/category-db-builder.js",
                 "features/item-category-db-builder.js"
+            ]
+        },
+        {
+            "matches": [
+                "https://*.popmundo.com/World/Popmundo.aspx/Help/UniversityFinder*"
+            ],
+            "js": [
+                "common/db-builder-helper.js",
+                "common/category-searcher.js",
+                "features/skill-category-searcher-data.js",
+                "features/skill-category-searcher.js"
+            ]
+        },
+        {
+            "matches": [
+                "https://*.popmundo.com/World/Popmundo.aspx/Help/UniversityFinder*"
+            ],
+            "js": [
+                "common/db-builder-helper.js",
+                "common/category-db-builder.js",
+                "features/skill-category-db-builder.js"
             ]
         },
         {

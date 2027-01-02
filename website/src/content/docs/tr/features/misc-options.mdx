@@ -1,6 +1,6 @@
 ---
 title: Çeşitli Seçenekler
-description: Görünüm, gezinme, alışveriş, başarım ve dışa aktarma yardımcıları, ayrıca tanılama ve topluluk çevirileri.
+description: Görünüm, gezinme, alışveriş, üniversite, başarım ve dışa aktarma yardımcıları, ayrıca tanılama ve topluluk çevirileri.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -100,6 +100,27 @@ içe aktarabileceğiniz bir dosyaya kaydeden düğmeler ekler.
 Eşya adları oyun dilinizi izler. Sizin dilinizde mevcut değillerse İngilizce adlar kullanılır ve kutu bunu belirtir.
 
 ![Sonuçlarıyla Eşya Kategorisi Arayıcı kutusu](../../../../assets/guides/tr/misc-options-searcher.png)
+
+## Üniversite
+
+| Seçenek | Neyi değiştirir | Varsayılan |
+|---|---|---|
+| **Üniversite Arayıcısı'nda yetenek kategorisi arayıcısını göster** | Bir yeteneğin nerede öğretildiğini, kategorisini bilmeden bulmak için Üniversite Arayıcısı sayfasına bir **Yetenek Kategorisi Arayıcı** kutusu ekler. | Kapalı |
+
+<Steps>
+
+1. **Üniversite Arayıcısı** sayfasını açın.
+2. **Yetenek Kategorisi Arayıcı** kutusuna yetenek adının en az iki harfini yazın. Sonuçlar siz yazarken görünür.
+3. Düz metin yerine bir arama kalıbı kullanmak istiyorsanız **Düzenli ifade**'yi işaretleyin.
+4. Kaç sonucun listeleneceğini değiştirmek için **En fazla sonuç:** alanını kullanın (1 ile 100 arası, varsayılan 25).
+5. Bir yeteneğe tıklayın. Uzantı, oyunun formunda önce kategorisini, sonra yeteneği sizin için seçer ve sayfayı onu
+   öğreten üniversitelere kaydırır. Bu sırada sayfa bir ya da iki kez yeniden yüklenir.
+
+</Steps>
+
+Yetenek adları oyun dilinizi izler. Sizin dilinizde mevcut değillerse İngilizce adlar kullanılır ve kutu bunu belirtir.
+
+![Sonuçlarıyla Yetenek Kategorisi Arayıcı kutusu](../../../../assets/guides/tr/misc-options-skill-searcher.png)
 
 ## Tanılama
 

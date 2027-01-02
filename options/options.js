@@ -53,6 +53,7 @@ const optionDetails = [
     { 'name': 'attribute_export_enable', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'achievement_tracker_enable', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'item_category_searcher_enable', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'skill_category_searcher_enable', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
 
     // pop up options
     { 'name': 'character_popup', 'default': true, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
@@ -185,6 +186,7 @@ const optionDetails = [
     // developer options (only shown in development builds)
     { 'name': 'log_level', 'default': 3, 'save_cb': saveInteger, 'load_cb': loadInteger },
     { 'name': 'item_category_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
+    { 'name': 'skill_category_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'achievement_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'tour_bus_routes_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },
     { 'name': 'date_formats_db_builder', 'default': false, 'save_cb': saveCheckBox, 'load_cb': loadCheckBox },

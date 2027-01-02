@@ -95,6 +95,14 @@ Any data table in the game gains a live search box. Type to filter rows instantl
 
 ---
 
+### Skill Category Searcher
+
+*Off by default; turn it on in Options.* On the University Finder page, type a skill name to find which category it belongs to and where it is taught.
+
+- Click a result to select its category and skill in the game's form and scroll to the universities that teach it.
+
+---
+
 ### Popmundo Bible Export
 
 *Off by default; turn it on in Options.* Adds export buttons that download your character's data as a JSON file you can import into [popmundo-bible.net](https://popmundo-bible.net).

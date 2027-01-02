@@ -989,6 +989,10 @@
         "message": "Eşya Kategorisi Veritabanı Oluşturucu'yu etkinleştir",
         "description": "Label for the checkbox that shows the Item Category Database Builder box in the shop page"
     },
+    "optDevSkillCategoryDbBuilder": {
+        "message": "Yetenek Kategorisi Veritabanı Oluşturucu'yu etkinleştir",
+        "description": "Label for the checkbox that shows the Skill Category Database Builder box in the University Finder page"
+    },
     "optDevAchievementDbBuilder": {
         "message": "Başarım Veritabanı Oluşturucu'yu etkinleştir",
         "description": "Label for the checkbox that shows the Achievement Database Builder box in the character achievements page"
@@ -2971,17 +2975,17 @@
         "message": "Eşya adı:",
         "description": "Label of the search field in the item category searcher box"
     },
-    "itemCategorySearcherRegexLabel": {
+    "categorySearcherRegexLabel": {
         "message": "Düzenli ifade",
-        "description": "Label of the checkbox that makes the item category searcher treat the search text as a regular expression"
+        "description": "Label of the checkbox that makes the item and skill category searchers treat the search text as a regular expression"
     },
-    "itemCategorySearcherMaxLabel": {
+    "categorySearcherMaxLabel": {
         "message": "En fazla sonuç:",
-        "description": "Label of the field setting how many results the item category searcher displays"
+        "description": "Label of the field setting how many results the item and skill category searchers display"
     },
-    "itemCategorySearcherMinChars": {
+    "categorySearcherMinChars": {
         "message": "En az $COUNT$ karakter yazın...",
-        "description": "Shown in the item category searcher box when the search text is too short",
+        "description": "Shown in the item and skill category searcher boxes when the search text is too short",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -2993,9 +2997,9 @@
         "message": "Aramanızla eşleşen eşya yok.",
         "description": "Shown in the item category searcher box when nothing matches"
     },
-    "itemCategorySearcherInvalidRegex": {
+    "categorySearcherInvalidRegex": {
         "message": "Geçersiz düzenli ifade.",
-        "description": "Shown in the item category searcher box when the regular expression cannot be parsed"
+        "description": "Shown in the item and skill category searcher boxes when the regular expression cannot be parsed"
     },
     "itemCategorySearcherMatches": {
         "message": "Eşleşen $TOTAL$ eşyadan $SHOWN$ tanesi gösteriliyor.",
@@ -3019,9 +3023,69 @@
         "message": "Eşya",
         "description": "Column header for the item name in the item category searcher results"
     },
-    "itemCategorySearcherColCategory": {
+    "categorySearcherColCategory": {
         "message": "Kategori",
-        "description": "Column header for the shop category in the item category searcher results"
+        "description": "Column header for the category in the results of the item and skill category searchers"
+    },
+    "optMiscGroupUniversity": {
+        "message": "Üniversite",
+        "description": "Category label in Misc Options for university related features"
+    },
+    "optMiscSkillCategorySearcherEnable": {
+        "message": "Üniversite Arayıcısı'nda yetenek kategorisi arayıcısını göster",
+        "description": "Checkbox label to enable the skill category searcher box on the University Finder page"
+    },
+    "skillCategorySearcherTitle": {
+        "message": "Yetenek Kategorisi Arayıcı",
+        "description": "Title of the skill category searcher box on the University Finder page"
+    },
+    "skillCategorySearcherInfo": {
+        "message": "Bir yeteneğin nerede öğretildiğini bulmak için $CATEGORIES$ kategorideki $SKILLS$ yetenek arasında arama yapın.",
+        "description": "Introductory line of the skill category searcher box",
+        "placeholders": {
+            "skills": {
+                "content": "$1",
+                "example": "197"
+            },
+            "categories": {
+                "content": "$2",
+                "example": "19"
+            }
+        }
+    },
+    "skillCategorySearcherLanguageFallback": {
+        "message": "Yetenek adları oyun dilinizde mevcut değil: İngilizce adlar kullanılıyor.",
+        "description": "Shown in the skill category searcher box when the game language has no skill data"
+    },
+    "skillCategorySearcherSearchLabel": {
+        "message": "Yetenek adı:",
+        "description": "Label of the search field in the skill category searcher box"
+    },
+    "skillCategorySearcherNoMatches": {
+        "message": "Aramanızla eşleşen yetenek yok.",
+        "description": "Shown in the skill category searcher box when nothing matches"
+    },
+    "skillCategorySearcherMatches": {
+        "message": "Eşleşen $TOTAL$ yetenekten $SHOWN$ tanesi gösteriliyor.",
+        "description": "Result summary in the skill category searcher box",
+        "placeholders": {
+            "shown": {
+                "content": "$1",
+                "example": "25"
+            },
+            "total": {
+                "content": "$2",
+                "example": "42"
+            }
+        }
+    },
+    "skillCategorySearcherSelectHint": {
+        "message": "Bir yeteneği öğreten üniversiteleri görmek için yeteneğe tıklayın.",
+        "description": "Hint above the skill category searcher results table"
+    },
+    "skillCategorySearcherColSkill": {
+        "message": "Yetenek",
+        "description": "Column header for the skill name in the skill category searcher results"
     },
     "itemCategoryDbBuilderTitle": {
         "message": "Eşya Kategorisi Veritabanı Oluşturucu (geliştirici)",
@@ -3031,13 +3095,13 @@
         "message": "Geçerli oyun dilindeki tüm mağaza kategorilerini okur ve veritabanı girdisini, item-category-searcher-data.js dosyasına yapıştırılmaya hazır halde hata ayıklama günlüğüne yazdırır.",
         "description": "Introductory line of the developer-only item category database builder box"
     },
-    "itemCategoryDbBuilderButton": {
+    "categoryDbBuilderButton": {
         "message": "Veritabanını oluştur",
-        "description": "Button of the developer-only item category database builder box"
+        "description": "Button of the developer-only category database builder boxes (items and skills)"
     },
-    "itemCategoryDbBuilderProgress": {
+    "categoryDbBuilderProgress": {
         "message": "$CATEGORY$ kategorisi okunuyor ($CURRENT$/$TOTAL$)...",
-        "description": "Progress shown while the item category database builder reads the shop categories",
+        "description": "Progress shown while the shared category database builder reads the categories",
         "placeholders": {
             "category": {
                 "content": "$1",
@@ -3075,9 +3139,9 @@
             }
         }
     },
-    "itemCategoryDbBuilderFailed": {
+    "categoryDbBuilderFailed": {
         "message": "Uyarı: $COUNT$ kategori okunamadı ve çıktıda eksik: $NAMES$",
-        "description": "Shown when some categories failed while the item category database builder was running",
+        "description": "Shown when some categories failed while the shared category database builder was running",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -3089,45 +3153,45 @@
             }
         }
     },
-    "itemCategoryDbBuilderNoLanguage": {
+    "categoryDbBuilderNoLanguage": {
         "message": "Oyun dili belirlenemedi.",
-        "description": "Error shown by the item category database builder when the game language cannot be retrieved"
+        "description": "Error shown by the shared category database builder when the game language cannot be retrieved"
     },
-    "itemCategoryDbBuilderAllTitle": {
+    "categoryDbBuilderAllTitle": {
         "message": "Tüm diller",
-        "description": "Title of the section of the developer-only item category database builder that handles several languages"
+        "description": "Title of the section of the developer-only shared category database builder that handles several languages"
     },
-    "itemCategoryDbBuilderAllInfo": {
+    "categoryDbBuilderAllInfo": {
         "message": "Seçilen her dil için hesabınızın dili değiştirilir ve sonunda geri yüklenir. Bu, işlem bitene kadar açık olan tüm Popmundo sekmelerini etkiler. * ile işaretli diller etkin değildir.",
-        "description": "Explanation shown above the language checklist of the item category database builder"
+        "description": "Explanation shown above the language checklist of the shared category database builder"
     },
-    "itemCategoryDbBuilderBuildAll": {
+    "categoryDbBuilderBuildAll": {
         "message": "Seçilen dilleri oluştur",
-        "description": "Button that builds the item category database for the selected languages"
+        "description": "Button that builds the category database for the selected languages"
     },
-    "itemCategoryDbBuilderDownload": {
+    "categoryDbBuilderDownload": {
         "message": "Veritabanı dosyasını indir",
-        "description": "Button that downloads the generated item category database as a JavaScript file"
+        "description": "Button that downloads the generated category database as a JavaScript file"
     },
-    "itemCategoryDbBuilderRestore": {
+    "categoryDbBuilderRestore": {
         "message": "Dili geri yükle",
-        "description": "Button that restores the game language after an interrupted item category database build"
+        "description": "Button that restores the game language after an interrupted category database build"
     },
-    "itemCategoryDbBuilderRestoreInfo": {
+    "categoryDbBuilderRestoreInfo": {
         "message": "Önceki bir çalıştırma, oyun diliniz geri yüklenmeden önce yarıda kesildi.",
-        "description": "Warning shown by the item category database builder after an interrupted multi-language run"
+        "description": "Warning shown by the shared category database builder after an interrupted multi-language run"
     },
-    "itemCategoryDbBuilderLoadingLanguages": {
+    "categoryDbBuilderLoadingLanguages": {
         "message": "Diller yükleniyor...",
-        "description": "Shown while the item category database builder reads the available game languages"
+        "description": "Shown while the shared category database builder reads the available game languages"
     },
-    "itemCategoryDbBuilderNoneSelected": {
+    "categoryDbBuilderNoneSelected": {
         "message": "En az bir dil seçin.",
-        "description": "Shown when the item category database builder is started without any selected language"
+        "description": "Shown when the shared category database builder is started without any selected language"
     },
-    "itemCategoryDbBuilderLanguageProgress": {
+    "categoryDbBuilderLanguageProgress": {
         "message": "$LANGUAGE$ dili ($CURRENT$/$TOTAL$): $DETAIL$",
-        "description": "Progress shown while the item category database builder reads several languages",
+        "description": "Progress shown while the shared category database builder reads several languages",
         "placeholders": {
             "language": {
                 "content": "$1",
@@ -3147,9 +3211,9 @@
             }
         }
     },
-    "itemCategoryDbBuilderAllDone": {
+    "categoryDbBuilderAllDone": {
         "message": "Tamamlandı: $COUNT$ dil indirmeye hazır (kimlikler: $IDS$). Hesabınızın dili geri yüklendi.",
-        "description": "Shown when the item category database builder has finished reading several languages",
+        "description": "Shown when the shared category database builder has finished reading several languages",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -3161,9 +3225,9 @@
             }
         }
     },
-    "itemCategoryDbBuilderLanguagesFailed": {
+    "categoryDbBuilderLanguagesFailed": {
         "message": "Tamamen okunamayan ve dışarıda bırakılan diller: $NAMES$",
-        "description": "Shown when some languages failed while the item category database builder was running",
+        "description": "Shown when some languages failed while the shared category database builder was running",
         "placeholders": {
             "names": {
                 "content": "$1",
@@ -3171,21 +3235,21 @@
             }
         }
     },
-    "itemCategoryDbBuilderSkipKnown": {
+    "categoryDbBuilderSkipKnown": {
         "message": "Zaten bilinen dilleri atla",
-        "description": "Checkbox of the item category database builder: languages already present in the database are not read again"
+        "description": "Checkbox of the shared category database builder: languages already present in the database are not read again"
     },
-    "itemCategoryDbBuilderMerge": {
+    "categoryDbBuilderMerge": {
         "message": "Verileri birleştir",
-        "description": "Checkbox of the item category database builder: the downloaded file includes the existing database, overridden by the newly read languages"
+        "description": "Checkbox of the shared category database builder: the downloaded file includes the existing database, overridden by the newly read languages"
     },
-    "itemCategoryDbBuilderAllKnown": {
+    "categoryDbBuilderAllKnown": {
         "message": "Seçilen dillerin hepsi zaten veritabanında: okunacak bir şey yok.",
-        "description": "Shown when the item category database builder skips every selected language because they are already known"
+        "description": "Shown when the shared category database builder skips every selected language because they are already known"
     },
-    "itemCategoryDbBuilderLanguagesSkipped": {
+    "categoryDbBuilderLanguagesSkipped": {
         "message": "Atlananlar (zaten biliniyor): $NAMES$.",
-        "description": "Shown when the item category database builder skipped some languages because they are already known",
+        "description": "Shown when the shared category database builder skipped some languages because they are already known",
         "placeholders": {
             "names": {
                 "content": "$1",
@@ -3193,9 +3257,39 @@
             }
         }
     },
-    "itemCategoryDbBuilderRestoreFailed": {
+    "categoryDbBuilderRestoreFailed": {
         "message": "Özgün oyun diliniz geri yüklenemedi: Dili geri yükle düğmesini kullanın veya dil ayarlarından kendiniz belirleyin.",
-        "description": "Error shown when the item category database builder cannot restore the game language"
+        "description": "Error shown when the shared category database builder cannot restore the game language"
+    },
+    "skillCategoryDbBuilderTitle": {
+        "message": "Yetenek Kategorisi Veritabanı Oluşturucu (geliştirici)",
+        "description": "Title of the developer-only box that builds the skill category searcher database"
+    },
+    "skillCategoryDbBuilderInfo": {
+        "message": "Geçerli oyun dilindeki tüm yetenek kategorilerini okur ve veritabanı girdisini, skill-category-searcher-data.js dosyasına yapıştırılmaya hazır halde hata ayıklama günlüğüne yazdırır.",
+        "description": "Introductory line of the developer-only skill category database builder box"
+    },
+    "skillCategoryDbBuilderDone": {
+        "message": "Tamamlandı: $LANGUAGE$ (kimlik $ID$) için $CATEGORIES$ kategoride $SKILLS$ yetenek. Veritabanı girdisi hata ayıklama günlüğünde ve konsolda.",
+        "description": "Shown when the skill category database builder has finished",
+        "placeholders": {
+            "skills": {
+                "content": "$1",
+                "example": "197"
+            },
+            "categories": {
+                "content": "$2",
+                "example": "19"
+            },
+            "language": {
+                "content": "$3",
+                "example": "US English"
+            },
+            "id": {
+                "content": "$4",
+                "example": "2"
+            }
+        }
     },
     "achievementDbBuilderTitle": {
         "message": "Başarım Veritabanı Oluşturucu (geliştirici)",

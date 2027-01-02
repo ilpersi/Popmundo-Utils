@@ -1,8 +1,9 @@
 /**
- * Helpers shared by the developer-only database builders (features/item-category-db-builder.js,
+ * Helpers shared by the developer-only database builders (common/category-db-builder.js,
  * features/achievement-db-builder.js, features/tour-bus-routes-db-builder.js): game language switching,
  * page fetching and file download. The tour bus batch scheduler (features/bus-schedule-helper.js) uses the page
- * fetching, the form selector and the UI helpers too.
+ * fetching, the form selector and the UI helpers too, and the category searchers (common/category-searcher.js) the UI
+ * helpers.
  *
  * @class DbBuilderHelper
  */
@@ -33,6 +34,19 @@ class DbBuilderHelper {
         const node = document.createElement(tag);
         if (text !== undefined) node.textContent = text;
         return node;
+    }
+
+    /**
+     * Finds the innermost div.box of the page containing the given node.
+     *
+     * @static
+     * @param {Node} node
+     * @return {HTMLElement|null}
+     * @memberof DbBuilderHelper
+     */
+    static getContainingBox(node) {
+        const boxes = Array.from(new CssSelectorHelper('div.box').getAll()).filter(box => box.contains(node));
+        return boxes.length ? boxes[boxes.length - 1] : null;
     }
 
     /**

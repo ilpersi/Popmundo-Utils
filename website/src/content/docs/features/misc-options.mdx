@@ -1,6 +1,6 @@
 ---
 title: Misc Options
-description: Display, navigation, shopping, achievement and export helpers, plus diagnostics and community translations.
+description: Display, navigation, shopping, university, achievement and export helpers, plus diagnostics and community translations.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -101,6 +101,28 @@ Item names follow your game language. If they are not available in your language
 says so.
 
 ![The Item Category Searcher box with results](../../../assets/guides/en/misc-options-searcher.png)
+
+## University
+
+| Option | What it changes | Default |
+|---|---|---|
+| **Show skill category searcher in University Finder** | Adds a **Skill Category Searcher** box to the University Finder page, to find where a skill is taught without knowing its category. | Off |
+
+<Steps>
+
+1. Open the **University Finder** page.
+2. In the **Skill Category Searcher** box, type at least two letters of the skill name. The results appear as you type.
+3. Tick **Regular expression** if you want to use a search pattern instead of plain text.
+4. Use **Max results:** to change how many results are listed (1 to 100, 25 by default).
+5. Click a skill. The extension selects its category and then the skill in the game's form for you, and scrolls down to
+   the universities that teach it. The page reloads once or twice while it does so.
+
+</Steps>
+
+Skill names follow your game language. If they are not available in your language, English names are used and the box
+says so.
+
+![The Skill Category Searcher box with results](../../../assets/guides/en/misc-options-skill-searcher.png)
 
 ## Diagnostics
 

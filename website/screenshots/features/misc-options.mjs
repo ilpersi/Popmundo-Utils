@@ -1,8 +1,8 @@
 // Misc Options: the main card of the tab, the Missing achievements box (Achievements page), the
-// Mass Item Sender list (Offer item page) and the Item Category Searcher with results (Shopping
-// Assistant page). The searcher only searches the extension's own list: no result is clicked, so
-// the game's search form is left alone. The Mass Item Sender shot ticks items in the list but
-// never clicks Offer multiple items: nothing is offered.
+// Mass Item Sender list (Offer item page), the Item Category Searcher (Shopping Assistant page) and
+// the Skill Category Searcher (University Finder page) with results. The searchers only search the
+// extension's own lists: no result is clicked, so the game's forms are left alone. The Mass Item
+// Sender shot ticks items in the list but never clicks Offer multiple items: nothing is offered.
 //
 // The Offer item page is the one for another character: give their id on the command line as
 // POPMUNDO_RECIPIENT=<id>, never in a file.
@@ -12,8 +12,28 @@ import { gameUrl } from '../lib/game-page.mjs';
 
 // A word that finds a few guitars in the item names of each game language.
 const SEARCH = { en: 'guitar', pt_BR: 'guitarra', tr: 'gitar' };
+// A word that finds a few skills in the skill names of each game language.
+const SKILL_SEARCH = { en: 'guitar', pt_BR: 'música', tr: 'gitar' };
 
 const parent = id => `#${id} >> xpath=..`;
+
+// A category searcher box with the results of a search.
+const searcherShot = ({ path, option, id, words }) => ({
+  url: ({ host }) => gameUrl(host, path),
+  storage: { [option]: true },
+  ready: `#${id}-search`,
+  async prepare({ page, lang }) {
+    await page.fill(`#${id}-search`, words[lang]);
+    await page.waitForSelector(`#${id} table tbody tr`);
+    await page.mouse.move(0, 0);
+  },
+  async measure({ page }) {
+    return {
+      clip: around([await box(page, `#${id}`)], 10),
+      targets: { search: await box(page, `#${id}-search`), results: await box(page, `#${id} table`) },
+    };
+  },
+});
 
 export default {
   shots: {
@@ -25,6 +45,7 @@ export default {
         display: [parent('progress_bar_percent'), parent('show_msg_helper')],
         sender: parent('mass_item_sender'),
         shopping: parent('item_category_searcher_enable'),
+        university: parent('skill_category_searcher_enable'),
       },
       clip: ['card'],
     }),
@@ -103,24 +124,14 @@ export default {
       },
     },
 
-    searcher: {
-      url: ({ host }) => gameUrl(host, 'Character/ShoppingAssistant'),
-      storage: { item_category_searcher_enable: true },
-      ready: '#pm-item-category-searcher-search',
-      async prepare({ page, lang }) {
-        await page.fill('#pm-item-category-searcher-search', SEARCH[lang]);
-        await page.waitForSelector('#pm-item-category-searcher table tbody tr');
-        await page.mouse.move(0, 0);
-      },
-      async measure({ page }) {
-        return {
-          clip: around([await box(page, '#pm-item-category-searcher')], 10),
-          targets: {
-            search: await box(page, '#pm-item-category-searcher-search'),
-            results: await box(page, '#pm-item-category-searcher table'),
-          },
-        };
-      },
-    },
+    searcher: searcherShot({
+      path: 'Character/ShoppingAssistant', option: 'item_category_searcher_enable',
+      id: 'pm-item-category-searcher', words: SEARCH,
+    }),
+
+    'skill-searcher': searcherShot({
+      path: 'Help/UniversityFinder', option: 'skill_category_searcher_enable',
+      id: 'pm-skill-category-searcher', words: SKILL_SEARCH,
+    }),
   },
 };

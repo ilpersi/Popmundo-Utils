@@ -38,6 +38,14 @@
           "pt_BR": "{msg:optMiscItemCategorySearcherEnable}: descubra em qual categoria de loja um item é vendido.",
           "tr": "{msg:optMiscItemCategorySearcherEnable}: bir eşyanın hangi mağaza kategorisinde satıldığını bulun."
         }
+      },
+      {
+        "target": "university",
+        "text": {
+          "en": "{msg:optMiscSkillCategorySearcherEnable}: find where a skill is taught.",
+          "pt_BR": "{msg:optMiscSkillCategorySearcherEnable}: descubra onde uma habilidade é ensinada.",
+          "tr": "{msg:optMiscSkillCategorySearcherEnable}: bir yeteneğin nerede öğretildiğini bulun."
+        }
       }
     ],
     "tip": {
@@ -122,6 +130,39 @@
       "en": "Click a result: the extension selects its category and item type in the game's search form for you.",
       "pt_BR": "Clique em um resultado: a extensão seleciona a categoria e o tipo de item dele no formulário de busca do jogo para você.",
       "tr": "Bir sonuca tıklayın: uzantı, oyunun arama formunda onun kategorisini ve eşya türünü sizin için seçer."
+    }
+  },
+  "skill-searcher": {
+    "kicker": {
+      "en": "University Finder page",
+      "pt_BR": "Página Busca por Universidades",
+      "tr": "Üniversite Arayıcısı sayfası"
+    },
+    "title": "{msg:skillCategorySearcherTitle}",
+    "steps": [
+      {
+        "target": "search",
+        "badgeSide": "right",
+        "text": {
+          "en": "Type at least two letters of the skill name. The results appear as you type.",
+          "pt_BR": "Digite pelo menos duas letras do nome da habilidade. Os resultados aparecem enquanto você digita.",
+          "tr": "Yetenek adının en az iki harfini yazın. Sonuçlar siz yazarken görünür."
+        }
+      },
+      {
+        "target": "results",
+        "badgeSide": "left",
+        "text": {
+          "en": "Each result shows the category the skill belongs to.",
+          "pt_BR": "Cada resultado mostra a categoria da habilidade.",
+          "tr": "Her sonuç, yeteneğin ait olduğu kategoriyi gösterir."
+        }
+      }
+    ],
+    "tip": {
+      "en": "Click a skill: the extension selects its category and the skill in the game's form for you, and scrolls down to the universities that teach it.",
+      "pt_BR": "Clique em uma habilidade: a extensão seleciona a categoria e a habilidade no formulário do jogo para você, e rola a página até as universidades que a ensinam.",
+      "tr": "Bir yeteneğe tıklayın: uzantı, oyunun formunda kategorisini ve yeteneği sizin için seçer ve sayfayı onu öğreten üniversitelere kaydırır."
     }
   },
   "offer": {

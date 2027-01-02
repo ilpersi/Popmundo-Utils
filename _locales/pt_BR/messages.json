@@ -989,6 +989,10 @@
         "message": "Ativar o Construtor do Banco de Dados de Categorias de Itens",
         "description": "Label for the checkbox that shows the Item Category Database Builder box in the shop page"
     },
+    "optDevSkillCategoryDbBuilder": {
+        "message": "Ativar o Construtor do Banco de Dados de Categorias de Habilidades",
+        "description": "Label for the checkbox that shows the Skill Category Database Builder box in the University Finder page"
+    },
     "optDevAchievementDbBuilder": {
         "message": "Ativar o Construtor do Banco de Dados de Conquistas",
         "description": "Label for the checkbox that shows the Achievement Database Builder box in the character achievements page"
@@ -2971,17 +2975,17 @@
         "message": "Nome do item:",
         "description": "Label of the search field in the item category searcher box"
     },
-    "itemCategorySearcherRegexLabel": {
+    "categorySearcherRegexLabel": {
         "message": "Expressão regular",
-        "description": "Label of the checkbox that makes the item category searcher treat the search text as a regular expression"
+        "description": "Label of the checkbox that makes the item and skill category searchers treat the search text as a regular expression"
     },
-    "itemCategorySearcherMaxLabel": {
+    "categorySearcherMaxLabel": {
         "message": "Máx. de resultados:",
-        "description": "Label of the field setting how many results the item category searcher displays"
+        "description": "Label of the field setting how many results the item and skill category searchers display"
     },
-    "itemCategorySearcherMinChars": {
+    "categorySearcherMinChars": {
         "message": "Digite pelo menos $COUNT$ caracteres...",
-        "description": "Shown in the item category searcher box when the search text is too short",
+        "description": "Shown in the item and skill category searcher boxes when the search text is too short",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -2993,9 +2997,9 @@
         "message": "Nenhum item corresponde à sua busca.",
         "description": "Shown in the item category searcher box when nothing matches"
     },
-    "itemCategorySearcherInvalidRegex": {
+    "categorySearcherInvalidRegex": {
         "message": "Expressão regular inválida.",
-        "description": "Shown in the item category searcher box when the regular expression cannot be parsed"
+        "description": "Shown in the item and skill category searcher boxes when the regular expression cannot be parsed"
     },
     "itemCategorySearcherMatches": {
         "message": "Mostrando $SHOWN$ de $TOTAL$ itens correspondentes.",
@@ -3019,9 +3023,69 @@
         "message": "Item",
         "description": "Column header for the item name in the item category searcher results"
     },
-    "itemCategorySearcherColCategory": {
+    "categorySearcherColCategory": {
         "message": "Categoria",
-        "description": "Column header for the shop category in the item category searcher results"
+        "description": "Column header for the category in the results of the item and skill category searchers"
+    },
+    "optMiscGroupUniversity": {
+        "message": "Universidade",
+        "description": "Category label in Misc Options for university related features"
+    },
+    "optMiscSkillCategorySearcherEnable": {
+        "message": "Mostrar o buscador de categorias de habilidades na Busca por Universidades",
+        "description": "Checkbox label to enable the skill category searcher box on the University Finder page"
+    },
+    "skillCategorySearcherTitle": {
+        "message": "Buscador de Categorias de Habilidades",
+        "description": "Title of the skill category searcher box on the University Finder page"
+    },
+    "skillCategorySearcherInfo": {
+        "message": "Busque entre $SKILLS$ habilidades em $CATEGORIES$ categorias para descobrir onde uma habilidade é ensinada.",
+        "description": "Introductory line of the skill category searcher box",
+        "placeholders": {
+            "skills": {
+                "content": "$1",
+                "example": "197"
+            },
+            "categories": {
+                "content": "$2",
+                "example": "19"
+            }
+        }
+    },
+    "skillCategorySearcherLanguageFallback": {
+        "message": "Os nomes das habilidades não estão disponíveis no idioma do seu jogo: serão usados os nomes em inglês.",
+        "description": "Shown in the skill category searcher box when the game language has no skill data"
+    },
+    "skillCategorySearcherSearchLabel": {
+        "message": "Nome da habilidade:",
+        "description": "Label of the search field in the skill category searcher box"
+    },
+    "skillCategorySearcherNoMatches": {
+        "message": "Nenhuma habilidade corresponde à sua busca.",
+        "description": "Shown in the skill category searcher box when nothing matches"
+    },
+    "skillCategorySearcherMatches": {
+        "message": "Mostrando $SHOWN$ de $TOTAL$ habilidades correspondentes.",
+        "description": "Result summary in the skill category searcher box",
+        "placeholders": {
+            "shown": {
+                "content": "$1",
+                "example": "25"
+            },
+            "total": {
+                "content": "$2",
+                "example": "42"
+            }
+        }
+    },
+    "skillCategorySearcherSelectHint": {
+        "message": "Clique em uma habilidade para ver as universidades que a ensinam.",
+        "description": "Hint above the skill category searcher results table"
+    },
+    "skillCategorySearcherColSkill": {
+        "message": "Habilidade",
+        "description": "Column header for the skill name in the skill category searcher results"
     },
     "itemCategoryDbBuilderTitle": {
         "message": "Construtor do Banco de Dados de Categorias de Itens (desenvolvedor)",
@@ -3031,13 +3095,13 @@
         "message": "Lê todas as categorias da loja no idioma atual do jogo e imprime a entrada do banco de dados no log de depuração, pronta para ser colada em item-category-searcher-data.js.",
         "description": "Introductory line of the developer-only item category database builder box"
     },
-    "itemCategoryDbBuilderButton": {
+    "categoryDbBuilderButton": {
         "message": "Construir banco de dados",
-        "description": "Button of the developer-only item category database builder box"
+        "description": "Button of the developer-only category database builder boxes (items and skills)"
     },
-    "itemCategoryDbBuilderProgress": {
+    "categoryDbBuilderProgress": {
         "message": "Lendo a categoria $CATEGORY$ ($CURRENT$/$TOTAL$)...",
-        "description": "Progress shown while the item category database builder reads the shop categories",
+        "description": "Progress shown while the shared category database builder reads the categories",
         "placeholders": {
             "category": {
                 "content": "$1",
@@ -3075,9 +3139,9 @@
             }
         }
     },
-    "itemCategoryDbBuilderFailed": {
+    "categoryDbBuilderFailed": {
         "message": "Aviso: $COUNT$ categorias não puderam ser lidas e estão ausentes da saída: $NAMES$",
-        "description": "Shown when some categories failed while the item category database builder was running",
+        "description": "Shown when some categories failed while the shared category database builder was running",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -3089,45 +3153,45 @@
             }
         }
     },
-    "itemCategoryDbBuilderNoLanguage": {
+    "categoryDbBuilderNoLanguage": {
         "message": "Não foi possível determinar o idioma do jogo.",
-        "description": "Error shown by the item category database builder when the game language cannot be retrieved"
+        "description": "Error shown by the shared category database builder when the game language cannot be retrieved"
     },
-    "itemCategoryDbBuilderAllTitle": {
+    "categoryDbBuilderAllTitle": {
         "message": "Todos os idiomas",
-        "description": "Title of the section of the developer-only item category database builder that handles several languages"
+        "description": "Title of the section of the developer-only shared category database builder that handles several languages"
     },
-    "itemCategoryDbBuilderAllInfo": {
+    "categoryDbBuilderAllInfo": {
         "message": "Para cada idioma selecionado, o idioma da sua conta é alterado e depois restaurado ao final. Isso afeta todas as abas abertas do Popmundo até que a execução termine. Os idiomas marcados com * estão inativos.",
-        "description": "Explanation shown above the language checklist of the item category database builder"
+        "description": "Explanation shown above the language checklist of the shared category database builder"
     },
-    "itemCategoryDbBuilderBuildAll": {
+    "categoryDbBuilderBuildAll": {
         "message": "Construir idiomas selecionados",
-        "description": "Button that builds the item category database for the selected languages"
+        "description": "Button that builds the category database for the selected languages"
     },
-    "itemCategoryDbBuilderDownload": {
+    "categoryDbBuilderDownload": {
         "message": "Baixar arquivo do banco de dados",
-        "description": "Button that downloads the generated item category database as a JavaScript file"
+        "description": "Button that downloads the generated category database as a JavaScript file"
     },
-    "itemCategoryDbBuilderRestore": {
+    "categoryDbBuilderRestore": {
         "message": "Restaurar idioma",
-        "description": "Button that restores the game language after an interrupted item category database build"
+        "description": "Button that restores the game language after an interrupted category database build"
     },
-    "itemCategoryDbBuilderRestoreInfo": {
+    "categoryDbBuilderRestoreInfo": {
         "message": "Uma execução anterior foi interrompida antes de o idioma do seu jogo ser restaurado.",
-        "description": "Warning shown by the item category database builder after an interrupted multi-language run"
+        "description": "Warning shown by the shared category database builder after an interrupted multi-language run"
     },
-    "itemCategoryDbBuilderLoadingLanguages": {
+    "categoryDbBuilderLoadingLanguages": {
         "message": "Carregando idiomas...",
-        "description": "Shown while the item category database builder reads the available game languages"
+        "description": "Shown while the shared category database builder reads the available game languages"
     },
-    "itemCategoryDbBuilderNoneSelected": {
+    "categoryDbBuilderNoneSelected": {
         "message": "Selecione pelo menos um idioma.",
-        "description": "Shown when the item category database builder is started without any selected language"
+        "description": "Shown when the shared category database builder is started without any selected language"
     },
-    "itemCategoryDbBuilderLanguageProgress": {
+    "categoryDbBuilderLanguageProgress": {
         "message": "Idioma $LANGUAGE$ ($CURRENT$/$TOTAL$): $DETAIL$",
-        "description": "Progress shown while the item category database builder reads several languages",
+        "description": "Progress shown while the shared category database builder reads several languages",
         "placeholders": {
             "language": {
                 "content": "$1",
@@ -3147,9 +3211,9 @@
             }
         }
     },
-    "itemCategoryDbBuilderAllDone": {
+    "categoryDbBuilderAllDone": {
         "message": "Concluído: $COUNT$ idiomas estão prontos para download (ids: $IDS$). O idioma da sua conta foi restaurado.",
-        "description": "Shown when the item category database builder has finished reading several languages",
+        "description": "Shown when the shared category database builder has finished reading several languages",
         "placeholders": {
             "count": {
                 "content": "$1",
@@ -3161,9 +3225,9 @@
             }
         }
     },
-    "itemCategoryDbBuilderLanguagesFailed": {
+    "categoryDbBuilderLanguagesFailed": {
         "message": "Idiomas que não puderam ser lidos por completo e foram deixados de fora: $NAMES$",
-        "description": "Shown when some languages failed while the item category database builder was running",
+        "description": "Shown when some languages failed while the shared category database builder was running",
         "placeholders": {
             "names": {
                 "content": "$1",
@@ -3171,21 +3235,21 @@
             }
         }
     },
-    "itemCategoryDbBuilderSkipKnown": {
+    "categoryDbBuilderSkipKnown": {
         "message": "Ignorar idiomas já conhecidos",
-        "description": "Checkbox of the item category database builder: languages already present in the database are not read again"
+        "description": "Checkbox of the shared category database builder: languages already present in the database are not read again"
     },
-    "itemCategoryDbBuilderMerge": {
+    "categoryDbBuilderMerge": {
         "message": "Mesclar dados",
-        "description": "Checkbox of the item category database builder: the downloaded file includes the existing database, overridden by the newly read languages"
+        "description": "Checkbox of the shared category database builder: the downloaded file includes the existing database, overridden by the newly read languages"
     },
-    "itemCategoryDbBuilderAllKnown": {
+    "categoryDbBuilderAllKnown": {
         "message": "Todos os idiomas selecionados já estão no banco de dados: nada para ler.",
-        "description": "Shown when the item category database builder skips every selected language because they are already known"
+        "description": "Shown when the shared category database builder skips every selected language because they are already known"
     },
-    "itemCategoryDbBuilderLanguagesSkipped": {
+    "categoryDbBuilderLanguagesSkipped": {
         "message": "Ignorados (já conhecidos): $NAMES$.",
-        "description": "Shown when the item category database builder skipped some languages because they are already known",
+        "description": "Shown when the shared category database builder skipped some languages because they are already known",
         "placeholders": {
             "names": {
                 "content": "$1",
@@ -3193,9 +3257,39 @@
             }
         }
     },
-    "itemCategoryDbBuilderRestoreFailed": {
+    "categoryDbBuilderRestoreFailed": {
         "message": "Não foi possível restaurar o idioma original do seu jogo: use o botão Restaurar idioma ou defina-o nas configurações de idioma.",
-        "description": "Error shown when the item category database builder cannot restore the game language"
+        "description": "Error shown when the shared category database builder cannot restore the game language"
+    },
+    "skillCategoryDbBuilderTitle": {
+        "message": "Construtor do Banco de Dados de Categorias de Habilidades (desenvolvedor)",
+        "description": "Title of the developer-only box that builds the skill category searcher database"
+    },
+    "skillCategoryDbBuilderInfo": {
+        "message": "Lê todas as categorias de habilidades no idioma atual do jogo e imprime a entrada do banco de dados no log de depuração, pronta para ser colada em skill-category-searcher-data.js.",
+        "description": "Introductory line of the developer-only skill category database builder box"
+    },
+    "skillCategoryDbBuilderDone": {
+        "message": "Concluído: $SKILLS$ habilidades em $CATEGORIES$ categorias para $LANGUAGE$ (id $ID$). A entrada do banco de dados está no log de depuração e no console.",
+        "description": "Shown when the skill category database builder has finished",
+        "placeholders": {
+            "skills": {
+                "content": "$1",
+                "example": "197"
+            },
+            "categories": {
+                "content": "$2",
+                "example": "19"
+            },
+            "language": {
+                "content": "$3",
+                "example": "US English"
+            },
+            "id": {
+                "content": "$4",
+                "example": "2"
+            }
+        }
     },
     "achievementDbBuilderTitle": {
         "message": "Construtor do Banco de Dados de Conquistas (desenvolvedor)",
