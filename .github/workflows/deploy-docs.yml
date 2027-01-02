@@ -1,0 +1,45 @@
+# Builds the documentation site in website/ (Astro Starlight) and publishes it to GitHub Pages at
+# https://ilpersi.github.io/Popmundo-Utils/. It only runs when started by hand from the Actions tab.
+# Follows the official Astro guide: https://docs.astro.build/en/guides/deploy/github/
+name: Deploy docs site
+
+on:
+  workflow_dispatch:
+
+# The build job only reads the repository. The deploy job asks for the Pages permissions it needs below.
+permissions:
+  contents: read
+
+# One deployment at a time. A run that is already deploying is never cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Installs the dependencies from website/package-lock.json, builds the site and uploads website/dist/ as the
+      # Pages artifact
+      - name: Build the site
+        uses: withastro/action@v6
+        with:
+          path: website
+          node-version: 24
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Needed by actions/deploy-pages: pages to create the deployment, id-token to prove where it comes from
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
