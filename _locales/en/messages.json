@@ -1051,6 +1051,14 @@
         "message": "Options",
         "description": "In-game sidebar menu item that opens the options page"
     },
+    "menuDocumentation": {
+        "message": "Documentation",
+        "description": "In-game sidebar menu item that opens the documentation site"
+    },
+    "menuDocumentationUrl": {
+        "message": "https://ilpersi.github.io/Popmundo-Utils/",
+        "description": "Address of the documentation site in this language. Languages the site does not have use the English address"
+    },
     "menuReportIssue": {
         "message": "Report an Issue",
         "description": "In-game sidebar menu item that opens the GitHub issue tracker"

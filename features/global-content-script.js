@@ -265,7 +265,7 @@ function fastCharSwitch(autoClick = false) {
  * @param {string} install_type - The result of chrome.management.getSelf() method. Used to enable developer options.
  */
 function renderIngameMenu(install_type) {
-    const LAST_BOX_PATH = "//div[@id='ppm-sidemenu']//div[last()][contains(@class, 'box')]";
+    const LAST_BOX_PATH = "//div[@id='ppm-sidemenu']//div[1][contains(@class, 'box')]";
 
     let divBoxHelper = new XPathHelper(LAST_BOX_PATH);
     let divBoxResult = divBoxHelper.getUnorderedNodeSnapshot(document);
@@ -328,6 +328,19 @@ function renderIngameMenu(install_type) {
         newLI.appendChild(newA);
         // Options Link - END
 
+        // Documentation Link - START
+        let newLIDocs = document.createElement('li');
+        newUL.appendChild(newLIDocs);
+
+        let newADocs = document.createElement('a');
+        // The address is a message too, so that each language opens its own version of the site
+        newADocs.setAttribute('href', chrome.i18n.getMessage('menuDocumentationUrl'));
+        newADocs.setAttribute('target', '_blank');
+        newADocs.textContent = chrome.i18n.getMessage('menuDocumentation');
+
+        newLIDocs.appendChild(newADocs);
+        // Documentation Link - END
+
         // Report Issue Link - START
         let newLIIssue = document.createElement('li');
         newUL.appendChild(newLIIssue);
@@ -340,7 +353,7 @@ function renderIngameMenu(install_type) {
         newLIIssue.appendChild(newAIssue);
         // Report Issue Link - END
 
-        divNode.parentNode.insertBefore(newDiv, divNode.nextSibling);
+        divNode.parentNode.insertBefore(newDiv, divNode);
 
     }
 
